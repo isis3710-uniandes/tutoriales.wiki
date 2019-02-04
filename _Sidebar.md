@@ -13,4 +13,4 @@
 
 * [Introducción](%5BReact%5D-Introducción)
 
-[FAQ](faq)
+[FAQ](FAQ)

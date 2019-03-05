@@ -67,9 +67,9 @@ ReactDOM.render(<Job/>, document.getElementById("root"));
 
 - Si ahora ingresa en un navegador a la url `http://localhost:3001`, podrá ver la página "estática" constuida en React.
 
-- Finalmente, ingrese a la carpeta `front`, modifique el archivo `package.json` e incluya esta nueva línea: `"proxy": "http://localhost:3001",`. Esto permitirá que todas las las peticiones que se hagan en el cliente y que tengan la forma "/ruta", serán resueltas en el servidor que corre en el puerto 3001.
+- Finalmente, ingrese a la carpeta `front`, modifique el archivo `package.json` e incluya esta nueva línea: `"proxy": "http://localhost:3001",`. Esto permitirá que todas las peticiones que se hagan en el cliente y que tengan la forma "/ruta", serán resueltas en el servidor que corre en el puerto 3001.
 
- 
+
 
 
 

@@ -8,8 +8,8 @@
 
 ```json
 "scripts": {
-    "start": "nodemon ./bin/www"
-  },
+  "start": "nodemon ./bin/www"
+},
 ```
 
 - Con `nodemon` el servidor se actualizará de forma automática cada vez que haya un cambio en los archivos del proyecto.
@@ -36,13 +36,13 @@ var port = normalizePort(process.env.PORT || '3001');
 import React from 'react';
 
 export default class Job extends React.Component {
-	render() {
-		return (
-			<div>
-				This is a job offer.
-			</div>
-		);
-	}
+  render() {
+    return (
+      <div>
+        This is a job offer.
+      </div>
+    );
+  }
 }
 
 ```
@@ -78,10 +78,10 @@ ReactDOM.render(<Job/>, document.getElementById("root"));
 
 ```javascript
 state = {
-	"name": 	"Asesor comercial de hipermercado",
-	"company":  "Schneider Electric", 
-	"salary":   "$4.5 a $5.5 millones",
-	"city":     "Bogotá, Colombia"
+  "name": "Asesor comercial de hipermercado",
+  "company": "Schneider Electric", 
+  "salary": "$4.5 a $5.5 millones",
+  "city":  "Bogotá, Colombia"
 }
 ```
 
@@ -89,25 +89,25 @@ state = {
 
 ```javascript
 renderState(){
-	return (
-		<div>
-			<h2>{this.state.name}</h2>
-			<h3>{this.state.company}</h3>
-			<h4>{this.state.salary}</h4>
-			<h5>{this.state.city}</h5>
-		</div>
-	);
+  return (
+    <div>
+      <h2>{this.state.name}</h2>
+      <h3>{this.state.company}</h3>
+      <h4>{this.state.salary}</h4>
+      <h5>{this.state.city}</h5>
+    </div>
+  );
 }
 ```
 - Modifique el método `render` para hacer el llamado al método `renderState`
 
 ```javascript
 render() {
-	return (
-		<div>
-			{this.renderState()}
-		</div>
-	);
+  return (
+    <div>
+      {this.renderState()}
+    </div>
+  );
 }
 ```
 
@@ -121,30 +121,30 @@ import Job from "./job";
 
 export default class JobsList extends React.Component {
 
-	state = { 
-		"offers": [
-			{
-				"name": 	"Asesor comercial de hipermercado",
-				"company":  "Schneider Electric", 
-				"salary":   "$4.5 a $5.5 millones",
-				"city":     "Bogotá, Colombia"
-			}, 
-			{
-				"name": 	"Desarrollador de software",
-				"company":  "Google Inc.", 
-				"salary":   "$20 a 25 millones",
-				"city":     "Palo Alto, CA, USA"
-			},
-		]
-	};
+  state = { 
+  	"offers": [
+  	{
+  	  "name": "Asesor comercial de hipermercado",
+  	  "company": "Schneider Electric", 
+  	  "salary": "$4.5 a $5.5 millones",
+  	  "city": "Bogotá, Colombia"
+    }, 
+    {
+      "name": "Desarrollador de software",
+      "company": "Google Inc.", 
+      "salary": "$20 a 25 millones",
+      "city": "Palo Alto, CA, USA"
+      },
+    ]
+  };
 
-	render() {
-		return (
-			<div>
-				{this.state.offers.map( (e,i) => <Job key={i}/>)}
-			</div>
-		);
-	}
+  render() {
+  	return (
+  	  <div>
+  	    {this.state.offers.map( (e,i) => <Job key={i}/>)}
+      </div>
+    );
+  }
 }
 ```
 
@@ -163,11 +163,11 @@ ReactDOM.render(<JobsList/>, document.getElementById("root"));
 
 ```javascript
 render() {
-	return (
-		<div>
-			{this.state.offers.map( (e,i) => <Job key={i} offer={e}/>)}
-		</div>
-	);
+  return (
+    <div>
+	  {this.state.offers.map( (e,i) => <Job key={i} offer={e}/>)}
+    </div>
+  );
 }
 ```
 
@@ -177,10 +177,10 @@ render() {
 
 ```javascript
 state = {
-	"name": 	this.props.offer.name,
-	"company":  this.props.offer.company,
-	"salary":   this.props.offer.salary,
-	"city":     this.props.offer.city
+  "name": this.props.offer.name,
+  "company": this.props.offer.company,
+  "salary": this.props.offer.salary,
+  "city":  this.props.offer.city
 };
 ```
 

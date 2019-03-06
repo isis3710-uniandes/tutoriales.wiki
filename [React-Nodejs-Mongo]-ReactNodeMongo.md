@@ -122,7 +122,7 @@ import Job from "./job";
 export default class JobsList extends React.Component {
 
 	state = { 
-		offers: [
+		"offers": [
 			{
 				"name": 	"Asesor comercial de hipermercado",
 				"company":  "Schneider Electric", 

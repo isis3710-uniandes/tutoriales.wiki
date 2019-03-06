@@ -15,6 +15,6 @@
 #### React
 
 * [Introducción](%5BReact%5D-Introducción)
-* [Node.js, Express y React](%5BReact%5D-Front-Back)
+* [Node.js, Express y React](%5BReact%5D-Integración-Front-Back)
 
 [FAQ](faq)

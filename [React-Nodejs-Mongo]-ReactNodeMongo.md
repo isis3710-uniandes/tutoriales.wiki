@@ -196,6 +196,6 @@ state = {
 
 ```javascript
 router.get('/jobOffers', function(req, res) {
-  //Incluya acá la conexión a la BD, obtenga la colección y retorne un JSON a la vista
+  //Obtenga la colección de la BD y retorne un JSON a la vista
 }); 
 ```

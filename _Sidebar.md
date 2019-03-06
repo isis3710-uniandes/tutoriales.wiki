@@ -15,7 +15,6 @@
 #### React
 
 * [Introducción](%5BReact%5D-Introducción)
-* [Node.js, Express y React](%5BReact-Nodejs-Mongo%5D-ReactNodeMongo)
-
+* [Node.js, Express y React](%5BReact%5D-Front-Back)
 
 [FAQ](faq)

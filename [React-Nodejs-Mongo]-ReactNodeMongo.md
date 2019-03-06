@@ -11,12 +11,15 @@
     "start": "nodemon ./bin/www"
   },
 ```
+
+- Con `nodemon` el servidor se actualizará de forma automática cada vez que haya un cambio en los archivos del proyecto.
+
 - Abra al archivo `bin/www` y modifique la línea 15 para que el servidor escuche peticiones en el puerto 3001
 
 ```javascript
 var port = normalizePort(process.env.PORT || '3001');
 ```
-- Ejecute `npm start`. Esto iniciará un servidor web para el back. Compruebe que todo está correcto ingresando a http://localhost:3001. Aparecerá una página con el mensaje "Express - Welcome to Express".
+- Ejecute `npm start`. Esto iniciará un servidor web para el back. Todo está correcto si al ingresar a http://localhost:3001 aparece una página con el mensaje "Express - Welcome to Express".
 
 
 ## Configuración del front
@@ -170,7 +173,7 @@ render() {
 
 - De este modo, al componente `Job` se le está definiendo una propiedad denominada `offer`, que tiene como valor un objeto en el array `offers` de `state`.
 
-- Modifique el objeto state en el archivo job.js, así:
+- Modifique el objeto state en el archivo `job.js`, así:
 
 ```javascript
 state = {
@@ -185,11 +188,11 @@ state = {
 
 ## Reto
 
-- Modificar el archivo jobsList.js, para traer la lista de ofertas desde una colección en una base de datos MongoDB. 
+- Modificar el archivo `jobsList.js`, para traer la lista de ofertas desde una colección en una base de datos MongoDB. 
 
-- Para ello, modifique el back para tener una ruta de la forma /jobOffers que se encargue de retornar al front un JSON con el listado de ofertas.
+- Para ello, modifique el back con el fin de tener una ruta de la forma /jobOffers que se encargue de retornar al cliente un JSON con el listado de ofertas.
 
-- Inicie creeando un nuevo endpoint en el archivo routes/index.js, así:
+- Inicie creeando un nuevo endpoint en el archivo `routes/index.js`, así:
 
 ```javascript
 router.get('/jobOffers', function(req, res) {

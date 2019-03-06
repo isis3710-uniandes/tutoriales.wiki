@@ -96,7 +96,7 @@ renderState(){
 	);
 }
 ```
--Modifique el método `render` para hacer el llamado al método `renderState`
+- Modifique el método `render` para hacer el llamado al método `renderState`
 
 ```javascript
 render() {
@@ -110,7 +110,7 @@ render() {
 
 ## Creando una lista de ofertas
 
--Cree en la carpeta `front/src/components` un archivo denominado `jobsList.js`, con el siguiente código:
+- Cree en la carpeta `front/src/components` un archivo denominado `jobsList.js`, con el siguiente código:
 
 ```javascript
 import React from 'react';
@@ -156,7 +156,7 @@ import JobsList from "./components/jobsList";
 ReactDOM.render(<JobsList/>, document.getElementById("root"));
 ```
 
--En este momento, se deberá estar mostrando en el front dos ofertas. Sin embargo ambas tienen la misma información. Lo ideal es que la información de las ofertas detalladas en el objeto `state` del archivo `jobsList.js` sea la que se muestre en el front. Para ello, modifique el método `render` en `jobsList.js` así:
+- En este momento, se deberá estar mostrando en el front dos ofertas. Sin embargo ambas tienen la misma información. Lo ideal es que la información de las ofertas detalladas en el objeto `state` del archivo `jobsList.js` sea la que se muestre en el front. Para ello, modifique el método `render` en `jobsList.js` así:
 
 ```javascript
 render() {

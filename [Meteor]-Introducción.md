@@ -1,3 +1,3 @@
 Meteor es una plataforma para desarrollo de aplicaciones multi-plataforma y que además están diseñadas para ejecutar código tanto del lado del cliente como del lado del servidor.
 
-A diferencia de los temas cubiertos previamente, Meteor se instala directamente sobre el sistema operativo. En la [web oficial](https://www.meteor.com/install) podrá encontrar los detalles de la instalación dependiendo del sistema operativo utilizado.
+Similar a Node.js, Meteor se instala directamente sobre el sistema operativo. En la [web oficial](https://www.meteor.com/install) podrá encontrar los detalles de la instalación dependiendo del sistema operativo utilizado.

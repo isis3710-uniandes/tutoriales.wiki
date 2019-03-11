@@ -82,9 +82,7 @@ router.post('/jobOffer', function(req, res) {
 });
 ```
 
-Para completar el Reto No. 2, es importante hacer lo siguiente:
-
-* Crear un nuevo componente de React que se encargue de mostrar un formulario para ingresar las nuevas ofertas de trabajo
+Para completar el Reto No. 2, es importante crear un nuevo componente de React que se encargue de mostrar un formulario para ingresar las nuevas ofertas de trabajo.
 
 Esta es una posible alternativa para construir el formulario:
 
@@ -132,11 +130,11 @@ handleSubmit = (event) => {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(this.state)
-    }).then(res=>{
+  }).then(res=>{
       this.props.action();
-    });
+  });
 
-    event.preventDefault();
+  event.preventDefault();
 }
 ```
 

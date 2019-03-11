@@ -1,6 +1,18 @@
-Para conectarse con MongoDB desde React puede optar por crear una función `connect` que recibe como parámetro un `callback`. De este modo, cada vez que tenga una conexión exitosa con la base de datos puede ejectuar una función determinada.
+## Herramientas
 
-Antes de implementar la función, debe hacer la instalación del módulo mongodb (`npm install mongodb --save`).
+* Instalar el módulo mongodb (`npm install mongodb --save`).
+
+* Instalar MongoBD (https://www.mongodb.com/download-center/community).
+
+* Instalar Mongo Compass (https://www.mongodb.com/products/compass).
+
+## Procedimiento
+
+Para conectarse con MongoDB desde React puede optar por crear un módulo que se encarge de gestionar la conexión y de realizar las operaciones necesarias.
+
+Para ello, en el directorio raiz del proyecto back cree una carpeta `lib` y dentro de ella cree el archivo `connection.js`.
+
+En este archivo defina una función `connect` que recibe como parámetro un `callback`. De este modo, cada vez que tenga una conexión exitosa con la base de datos puede ejectuar una función determinada.
 
 ```javascript
 function connect(callback){
@@ -23,11 +35,11 @@ function connect(callback){
 }
 ```
 
-La función anterior se está conectando a un servidor de bases de datos Mongo que está instalado en el equipo local y que escucha peticiones en el puerto 27017.
+La función anterior se está conectando a un servidor Mongo que está instalado en el equipo local y que escucha peticiones en el puerto 27017.
 
 Si la conexión es exitosa, se selecciona la base de datos denominada `dbEmploymentApp`, y luego se selecciona la colección `joboffers`.
 
-Finalmente, al callback se le pasan como parámetros la conexión cliente (esto es importante para cerrar la conexión luego de utilizarla), y la colección que en este caso contiene las ofertas de trabajo.
+Finalmente, al callback se le pasan como parámetros la conexión cliente (esto es importante para cerrar la conexión luego de utilizarla), y la colección, que en este caso contiene las ofertas de trabajo.
 
 El código que se presenta a continuación se encarga de obtener todas las ofertas de trabajo de la BD, de convertirlas en un array y de pasar el resultado como parámetro de un callback.
 
@@ -43,6 +55,13 @@ function getJobOffers(callback){
   });
 }
 ```
+
+No olvide al final del archivo connection.js exportar los métodos que ha creado:
+
+```
+module.exports = { connect, getJobOffers}; 
+```
+
 ## Reto No. 1
 
 Modifique el archivo `routes\index.js` para que cuando el cliente haga una petición GET de la forma http://localhost:3001/jobOffer, el servidor le envíe como resultado las ofertas de trabajo almacenadas en la colección de la BD.

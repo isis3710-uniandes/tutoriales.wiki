@@ -1,4 +1,6 @@
-En primer lugar ejecute el siguiente comando el cual creará la estructura básica de la aplicación:
+En este tutorial se creará una aplicación para visualizar un reporte semanal del clima.
+
+Para comenzar, ejecute el siguiente comando el cual creará la estructura básica de la aplicación:
 
 ```
 meteor create WeatherApp
@@ -27,7 +29,6 @@ Por defecto, el comando de creación de aplicaciones no instala las dependencias
 
 ```meteor npm install --save react react-dom```
 
-
 Con Meteor usted puede optar por usar Blaze y React de forma simultánea dentro de la misma aplicación. Sin embargo, en este tutorial no están cubiertos temas referentes al uso de Blaze. Para remover Blaze e indicar a Meteor el uso de templates HTML estáticos ejecute los siguientes comandos:
 
 ```
@@ -38,7 +39,7 @@ meteor add static-html
 
 Luego, elimine todo el contenido de la carpeta `client` y cree dos archivos (`main.html` y `main.js`) con el siguiente contenido:
 
-** main.html
+* main.html
 
 ```html
 <head>
@@ -52,9 +53,9 @@ Luego, elimine todo el contenido de la carpeta `client` y cree dos archivos (`ma
 </body>
 ```
 
-En este fragmento de código se le está indicando a la aplicación que debe crear un elemento `div` con el id `root` y que sobre este se renderizará todo el código dispuesto en el archivo `../imports/ui/WeekForecast.js`. 
+En este fragmento de código se le está indicando a la aplicación que debe crear un elemento `div` con el id `root` y que sobre este elemento se renderizará todo el código dispuesto en el archivo `../imports/ui/WeekForecast.js`. 
 
-** main.js
+* main.js
 
 ```javascript
 import React from "react";
@@ -80,19 +81,19 @@ export default class WeekForecast extends Component {
 
   getDays() {
     return [
-      { _id: 1, dayName: "Sun", minTemp: 20, maxTemp:40, status:"Mostly sunny"},
-      { _id: 2, dayName: "Mon", minTemp: 20, maxTemp:42, status:"Nice day" },
-      { _id: 3, dayName: "Tue", minTemp: 30, maxTemp:46, status:"Spring like" },
-      { _id: 4, dayName: "Wed", minTemp: 38, maxTemp:52, status:"Rain showers" },
-      { _id: 5, dayName: "Thu", minTemp: 42, maxTemp:52, status:"Warm pm shower" },
-      { _id: 6, dayName: "Fri", minTemp: 26, maxTemp:40, status:"Brigth colder" },
-      { _id: 7, dayName: "Sat", minTemp: 20, maxTemp:38, status:"Chilly" }
+      { _id: 1, dayName: "Sun", minTemp: 20, maxTemp: 40, status: "Mostly sunny"},
+      { _id: 2, dayName: "Mon", minTemp: 20, maxTemp: 42, status: "Nice day" },
+      { _id: 3, dayName: "Tue", minTemp: 30, maxTemp: 46, status: "Spring like" },
+      { _id: 4, dayName: "Wed", minTemp: 38, maxTemp: 52, status: "Rain showers" },
+      { _id: 5, dayName: "Thu", minTemp: 42, maxTemp: 52, status: "Warm pm shower" },
+      { _id: 6, dayName: "Fri", minTemp: 26, maxTemp: 40, status: "Brigth colder" },
+      { _id: 7, dayName: "Sat", minTemp: 20, maxTemp: 38, status: "Chilly" }
     ];
   }
 
   renderDays(){
     return this.getDays().map((d) => (
-      <DayForecast key={d._id} day={d} />
+      <DayForecast key={d._id} report={d} />
     ));
   }
 
@@ -113,7 +114,7 @@ export default class WeekForecast extends Component {
 }
 ``` 
 
-Como se puede observar, la funcionalidad básica de la aplicación involucra listar al usuario un conjunto de pronósticos de tiempo para cada día. Para ello, la aplicación React hace uso de un componente adicional llamado `DayForecast.js` el cuál es el encargado de construir el pronóstico individual diario partir de la información transmitida desde el componente principal.
+Como se puede observar, la funcionalidad básica de la aplicación involucra listar al usuario el pronóstico semanal. Para ello, la aplicación React hace uso de un componente adicional llamado `DayForecast.js` el cuál es el encargado de construir el pronóstico diario partir de la información transmitida desde el componente principal.
 
 ** DayForecast.js
 
@@ -124,10 +125,10 @@ export default class DayForecast extends Component {
   render() {
     return (
       <div className="col-sm">
-        <p>{this.props.day.dayName}</p>
-        <p>{this.props.day.minTemp}</p>
-        <p>{this.props.day.maxTemp}</p>
-        <p>{this.props.day.status}</p>
+        <p>{this.props.report.dayName}</p>
+        <p>{this.props.report.minTemp}</p>
+        <p>{this.props.report.maxTemp}</p>
+        <p>{this.props.report.status}</p>
       </div>
     );
   }

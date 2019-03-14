@@ -12,8 +12,5 @@ Desde un sistema operativo Windows, con una instalación previa de [Chocolatery]
 ```
 choco install meteor 
 ```
-## Contenido
-
-
 * [Aplicación Meteor-React](%5BMeteor%5D-Aplicación-Meteor-React)
 * [Uso de MongoDB](%5BMeteor%5D-Uso-de-MongoDB)

@@ -80,7 +80,10 @@ Si todo va bien, a medida de que ingresa nuevos documentos por medio de la conso
 
 ### Reto
 
-Modifique la apariencia de la página para mostrar, no solo información textual sino también grafíca. Tome como ejemplo [este reporte del tiempo ](https://i.imgur.com/PwVzLOg.png) (tomado de http://www.fox5dc.com).
+* Modifique la apariencia de la página para mostrar, no solo información textual sino también grafíca. Tome como ejemplo [este reporte del tiempo ](https://i.imgur.com/PwVzLOg.png) (tomado de http://www.fox5dc.com).
+
+* Cambie el componente principal de la aplicación por uno denominado MonthForecast. Este componente deberá mostrar el pronóstico del tiempo mensual.
+
 <!--
 ### Reto 
 * Continue desarrollando el tutorial de Meteor dispuesto en la [página oficial](https://www.meteor.com/tutorials/react/forms-and-events) cubriendo los aspectos de creación, actualización y eliminación de documentos desde la interfaz de usuario.

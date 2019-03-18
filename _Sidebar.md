@@ -21,5 +21,9 @@
 * [Introducción](%5BMeteor%5D-Introducción)
 * [Aplicación Meteor-React](%5BMeteor%5D-Aplicación-Meteor-React)
 * [Uso de MongoDB](%5BMeteor%5D-Uso-de-MongoDB)
+------
+#### Diseño
+* [Card sorting](%5BDesign%5D-Card-Sorting)
+* [Draw.io](%5BDesign%5D-DrawIO)
 
 [FAQ](faq)

@@ -6,5 +6,5 @@ Esta wiki incluye los conceptos básicos, ejemplos y ejercicios relacionados con
 
 También contiene información adicional sobre:
 
-* [Design](%Design%5D-Card-Sorting)
-* [Design](%Design%5D-DrawIO)
+* [Card Sorting](%5BDesign%5D-Card-Sorting)
+* [Draw.io](%5BDesign%5D-DrawIO)

@@ -172,4 +172,12 @@ function main () {
 main();
 ``` 
 
+Dentro de la función `main()` se inicializa la aplicación y se especifican dos endpoints:
+- POST /login: Debe ser usado para enviar los datos de autenticación (usuario y contraseña) en formato JSON el cuerpo de solicitud. Dentro de la respuesta, si los datos proporcionados por el cliente son correctos, se retornará el token que deberá ser almacenado por el cliente en local o session storage. 
+- GET /: Endpoint genérico el cuál incluye una cadena de handlers a ser ejecutados en cascada durante su llamado. El primero corresponde a la verificación del token, si es adecuado la aplicación procederá a llamar la siguiente función de la cadena.
+
+Este tutorial no incluye la conexión con bases de datos para realizar la verificación del nombre de usuario y contraseña, por lo que al iniciar la aplicación solo estará habilitado para generar tokens usando `admin` y `password` como credenciales.
+
+Adicionalmente, durante el llamado al método jwt.sign() se están especificando 3 parámetros. El primero corresponde al payload en formato JSON a ser usado para generar el token. En este caso solo se está enviando el nombre de usuario, pero usted adicionalmente puede incluir la contraseña así como información adicional para hacer más robusta la generación. El segundo parámetro corresponde a la secret key de la que ya hemos hablado previamente y que debe ser especificada en la variable de entorno o el archivo `config.js`. El tercer parámetro corresponde a configuraciones adicionales para la generación del token, en este caso solo estamos especificando el tiempo de expiración. Para mayor detalle con respecto a las opciones de configuración disponibles puede consultar la [documentación oficial](https://github.com/auth0/node-jsonwebtoken).
+
 

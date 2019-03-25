@@ -25,6 +25,7 @@
 #### Diseño
 * [Card sorting](%5BDesign%5D-Card-Sorting)
 * [Draw.io](%5BDesign%5D-DrawIO)
+------
 #### Autenticación
 * [JWT](%5BAutenticación%5D-JWT)
 

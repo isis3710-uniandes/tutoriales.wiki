@@ -28,5 +28,9 @@
 #### Diseño
 * [Card sorting](%5BDesign%5D-Card-Sorting)
 * [Draw.io](%5BDesign%5D-DrawIO)
+------
+#### Internacionalización
+* [React Intl](%5BInternacionalizacion%5D-React-Intl)
+
 
 [FAQ](faq)

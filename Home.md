@@ -9,3 +9,4 @@ También contiene información adicional sobre:
 
 * [Card Sorting](%5BDesign%5D-Card-Sorting)
 * [Draw.io](%5BDesign%5D-DrawIO)
+* [React Intl](%5BInternacionalizacion%5D-React-Intl)

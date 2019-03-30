@@ -45,7 +45,7 @@ Luego modifique la celda de la tabla en la que se muestra la fecha:
 </td>
 ```
 
-#Retos
+## Retos
 
 1. Incluya en la fecha de publicación el tiempo que ha transcurrido desde la publicación de la oferta, por ejemplo: `Wednesday, March 27, 2019 (3 days ago)`.
 
@@ -54,7 +54,7 @@ Luego modifique la celda de la tabla en la que se muestra la fecha:
 3. Incluya la palabra `millions` en los valores que representan el salario. Tenga en cuenta la pluralización según el caso `2.5 millions, 1 million`.
 
 
-#Localizando otras cadenas de texto
+## Localizando otras cadenas de texto
 
 Hasta el momento, las demás cadenas, por ejemplo, los encabezados de la tabla están definidos directamente sobre los componentes. Sin embargo, lo ideal es que estos cambien de acuerdo con el idioma del navegador o con las preferencias del usuario. 
 
@@ -109,7 +109,7 @@ En este ejemplo, se cambia el encabezado de la columna Position (archivo jobsLis
 </th>
 ```
 
-#Retos
+## Retos
 
 1. Determine dinámicamente el idioma del navegador y cambie tanto los mensajes como la localización que se pasan como parámetros al componente IntlProvider.
 

@@ -120,7 +120,3 @@ Cuando solucione los retos propuestos, haga commit y push a sus cambios, haga un
 
 
 
-
-
-
-

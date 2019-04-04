@@ -14,7 +14,7 @@ Para ello se usará la API provista por `https://newsapi.org`. [Regístrese en l
 
 ### Pasos
 
-Modifique el archivo `src/index.html` y coloque allí la _starter template_ provista por bootstrap. Asegúrese de incluir luego de la etiqueta <body> la etiqueta  <app-root></app-root>. Este será el lugar que ocupe el componente principal de la página.
+Modifique el archivo `src/index.html` y coloque allí la _starter template_ provista por bootstrap. Asegúrese de incluir luego de la etiqueta `<body>` la etiqueta  `<app-root></app-root>`. Este será el lugar que ocupe el componente principal de la página.
 
 ```html
 <!doctype html>

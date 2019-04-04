@@ -4,6 +4,8 @@ Desde una consola ingrese el comando `npm install -g @angular/cli`.
 
 Para crear un nuevo proyecto Angular ingrese `ng new News`. 
 
+Asegúrese de indicar que no desea agregar una ruta angular y deje CSS como el formato para las hojas de estilo.
+
 Para ejectutar, vaya a la carpeta News e ingrese `ng serve`. Esto iniciará un servidor web que escucha peticiones en el puerto 4200.
 
 ### Sobre la aplicación
@@ -51,7 +53,7 @@ Modifique el archivo `src/app/app.component.html` para que en la página princip
 ```
 Este cambio debe mostar un error por consola indicando que `'app-news-list' is not a known element`.
 
-Para corregir el error, importe el módulo NewsModule en `src/app/app.module.ts` y agregue el módulo al arreglo `imports` así:
+Para corregir el error, importe el módulo SourceModule en `src/app/app.module.ts` y agregue el módulo al arreglo `imports` así:
 
 ```typescript
 import { BrowserModule } from "@angular/platform-browser";
@@ -73,7 +75,7 @@ import { SourceModule } from "./source/source.module";
 export class AppModule { }
 ```
 
-Luego, exporte el componente `NewsListComponent` en el archivo `src/app/source/source.module.ts` así:
+Luego, exporte el componente `SourceListComponent` en el archivo `src/app/source/source.module.ts` así:
 
 ```typescript
 import { NgModule } from '@angular/core';
@@ -144,7 +146,7 @@ export class SourceListComponent implements OnInit {
 }
 ```
 
-Finalmente, se debe modificar la vista para mostrar los datos obtenidos desde el servicio. Edite el archivo `src/app/news/news-list/news-list.component.html`.
+Finalmente, se debe modificar la vista para mostrar los datos obtenidos desde el servicio. Edite el archivo `src/app/source/source-list/source-list.component.html`.
 
 ```html
 <div class="container">

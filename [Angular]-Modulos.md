@@ -10,7 +10,7 @@ Para ejectutar, vaya a la carpeta News e ingrese `ng serve`. Esto iniciará un s
 
 Se va a construir una aplicación que mostrará un conjunto de fuentes de noticias. Cuando el usuario haga clic sobre una fuente, se debe desplegar el listado de noticias de esa fuente.
 
-Para ello se usará la API provista por `https://newsapi.org`. Regístrese en la página y obtenga su _ApiKey_.
+Para ello se usará la API provista por `https://newsapi.org`. [Regístrese en la página newsapi.org](https://newsapi.org) y obtenga su _ApiKey_.
 
 ### Pasos
 
@@ -53,7 +53,7 @@ Este cambio debe mostar un error por consola indicando que `'app-news-list' is n
 
 Para corregir el error, importe el módulo NewsModule en `src/app/app.module.ts` y agregue el módulo al arreglo `imports` así:
 
-```
+```typescript
 import { BrowserModule } from "@angular/platform-browser";
 import { NgModule } from "@angular/core";
 
@@ -75,7 +75,7 @@ export class AppModule { }
 
 Luego, exporte el componente `NewsListComponent` en el archivo `src/app/source/source.module.ts` así:
 
-```
+```typescript
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SourceListComponent } from './source-list/source-list.component';
@@ -93,7 +93,7 @@ Ahora se requiere obtener los datos de la Api. Para ello se debe crear un servic
 
 Modifique el archivo `src/source/source.service.ts` así:
 
-```
+```typescript
 import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
@@ -116,7 +116,7 @@ export class SourceService {
 
 Modifique el componente `src/app/source/source-list.component.ts` para que pueda conectarse al servicio y traer los datos.
 
-```
+```typescript
 import { Component, OnInit } from "@angular/core";
 
 import { SourceService } from "../source.service";
@@ -146,7 +146,7 @@ export class SourceListComponent implements OnInit {
 
 Finalmente, se debe modificar la vista para mostrar los datos obtenidos desde el servicio. Edite el archivo `src/app/news/news-list/news-list.component.html`.
 
-```
+```html
 <div class="container">
   <div class="row">
     <div class="col-sm-6">
@@ -175,7 +175,7 @@ Para mostar las noticias de una fuente en particular se require crear un nuevo c
 
 Modifique el archivo `src/cource/source-list/source-list.component.html` para incluir la directiva `<router-outlet></router-outlet>`. En esta directiva se mostrarán las noticias de la fuente seleccionada.
 
-```
+```html
 <div class="container">
   <div class="row">
     <div class="col-sm-6">
@@ -205,7 +205,7 @@ Modifique el archivo `src/cource/source-list/source-list.component.html` para in
 
 Modifique `src/app/app.module.ts` para incluir el detalle de las rutas.
 
-```
+```typescript
 import { BrowserModule } from "@angular/platform-browser";
 import { NgModule } from "@angular/core";
 import { HttpClientModule } from "@angular/common/http";
@@ -238,7 +238,7 @@ export class AppModule { }
 
 Modifique `src/app/source/source.module.ts` para que pueda usar la directiva `routerLink`:
 
-```
+```typescript
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { SourceListComponent } from "./source-list/source-list.component";
@@ -257,7 +257,7 @@ export class SourceModule { }
 
 Modifique el servicio para crear un nuevo método que obtenga las noticias de una fuente específica.
 
-```
+```typescript
 import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
@@ -329,5 +329,3 @@ Finalmente modifique src/source/source-detail/source-detail.component.html
 	</div>
 </div>
 ```
-
-

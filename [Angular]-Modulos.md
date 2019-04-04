@@ -115,6 +115,7 @@ export class SourceService {
   }
 }
 ```
+No olvide colocar en la constante key la llave que obtuvo al registrarse en la pagina NewsApi.
 
 Modifique el componente `src/app/source/source-list.component.ts` para que pueda conectarse al servicio y traer los datos.
 

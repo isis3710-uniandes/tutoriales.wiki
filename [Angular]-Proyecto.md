@@ -56,10 +56,11 @@ Este cambio debe mostar un error por consola indicando que `'app-news-list' is n
 Para corregir el error, importe el módulo SourceModule en `src/app/app.module.ts` y agregue el módulo al arreglo `imports` así:
 
 ```typescript
-import { BrowserModule } from "@angular/platform-browser";
-import { NgModule } from "@angular/core";
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { HttpClientModule } from '@angular/common/http';
 
-import { AppComponent } from "./app.component";
+import { AppComponent } from './app.component';
 import { SourceModule } from "./source/source.module";
 
 @NgModule({
@@ -67,12 +68,13 @@ import { SourceModule } from "./source/source.module";
     AppComponent
   ],
   imports: [
-    BrowserModule, SourceModule
+    BrowserModule, SourceModule, HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+
 ```
 
 Luego, exporte el componente `SourceListComponent` en el archivo `src/app/source/source.module.ts` así:

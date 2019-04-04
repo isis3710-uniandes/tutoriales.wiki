@@ -24,7 +24,7 @@
 ------
 #### Angular
 * [Introducción](%5BAngular%5D-Introducción)
-* [Módulos](%5BAngular%5D-Modulos)
+* [Proyecto](%5BAngular%5D-Proyecto)
 ------
 #### Autenticación
 * [JWT](%5BAutenticación%5D-JWT)

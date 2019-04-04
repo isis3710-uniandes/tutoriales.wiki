@@ -26,7 +26,7 @@ Modifique el archivo `src/index.html` y coloque allí la _starter template_ prov
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-
+	<base href="/">
     <title>News App</title>
   </head>
   <body>
@@ -98,9 +98,7 @@ import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 
-import { Source } from "./source";
-
-const key = "e75e7b4d1d1c46d6b4dcc11b035c46b5";
+const key = ""; //Coloque aquí la Key que obtuvo al registrarse
 const sourceEndpoint = "https://newsapi.org/v2/sources?apiKey=" + key;
 
 @Injectable({
@@ -170,3 +168,166 @@ Finalmente, se debe modificar la vista para mostrar los datos obtenidos desde el
   </div>
 </div>
 ```
+
+### Mostrar detalles
+
+Para mostar las noticias de una fuente en particular se require crear un nuevo componente: `ng generate component source/source-detail`.
+
+Modifique el archivo `src/cource/source-list/source-list.component.html` para incluir la directiva `<router-outlet></router-outlet>`. En esta directiva se mostrarán las noticias de la fuente seleccionada.
+
+```
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody *ngFor="let source of sources">
+          <tr>
+            <td>
+              <a routerLink="/source/{{source.id}}" >{{source.name}} </a> 
+            </td>
+            <td> {{source.description}} </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-sm-6">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
+```
+
+Modifique `src/app/app.module.ts` para incluir el detalle de las rutas.
+
+```
+import { BrowserModule } from "@angular/platform-browser";
+import { NgModule } from "@angular/core";
+import { HttpClientModule } from "@angular/common/http";
+import { RouterModule, Routes} from "@angular/router";
+
+
+import { AppComponent } from "./app.component";
+import { SourceModule } from "./source/source.module";
+import { SourceDetailComponent } from "./source/source-detail/source-detail.component";
+
+const appRoutes: Routes = [
+  { path: "source/:id", component: SourceDetailComponent }
+];
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule, SourceModule, HttpClientModule, RouterModule.forRoot(
+      appRoutes,
+      { enableTracing: false } // <-- debugging purposes only
+    )
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
+
+Modifique `src/app/source/source.module.ts` para que pueda usar la directiva `routerLink`:
+
+```
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { SourceListComponent } from "./source-list/source-list.component";
+import { SourceDetailComponent } from "./source-detail/source-detail.component";
+import { RouterModule} from "@angular/router";
+
+@NgModule({
+  declarations: [SourceListComponent, SourceDetailComponent],
+  imports: [
+    CommonModule, RouterModule
+  ],
+  exports: [SourceListComponent]
+})
+export class SourceModule { }
+```
+
+Modifique el servicio para crear un nuevo método que obtenga las noticias de una fuente específica.
+
+```
+import { Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Observable } from "rxjs";
+
+const key = ""; //Coloque aquí la Key que obtuvo al registrarse
+const sourceEndpoint = "https://newsapi.org/v2/sources?apiKey=" + key;
+const headlinesEndpoint = "https://newsapi.org/v2/top-headlines?apiKey=" + key;
+
+
+@Injectable({
+  providedIn: "root"
+})
+export class SourceService {
+
+  constructor(private http: HttpClient) { }
+
+  getSources(): Observable<any> {
+    return this.http.get(sourceEndpoint);
+  }
+
+  getDetails(id: string): Observable<any> {
+    return this.http.get(headlinesEndpoint + "&sources=" + id);
+  }
+}
+```
+
+Incluya el siguiente código en el archivo `src/app/source/source-detail/source-detail.component.ts`:
+
+```typescript
+import { Component, OnInit } from "@angular/core";
+import { ActivatedRoute, ParamMap } from "@angular/router";
+
+import { SourceService} from "../source.service";
+import { Observable } from "rxjs";
+
+@Component({
+  selector: "app-source-detail",
+  templateUrl: "./source-detail.component.html",
+  styleUrls: ["./source-detail.component.css"]
+})
+export class SourceDetailComponent implements OnInit {
+
+  constructor(
+  	private route: ActivatedRoute, private service: SourceService) { }
+
+  detail: any = {};
+
+  ngOnInit() {
+    this.route.params.subscribe(routeParams => {
+    	this.service.getDetails(routeParams.id).subscribe(cls => {
+    		console.log(cls);
+    		this.detail = cls;
+    	});
+    });
+  }
+}
+```
+
+Finalmente modifique src/source/source-detail/source-detail.component.html
+
+```html
+<h3>News</h3>
+<div *ngFor="let article of detail.articles">
+	<div class="card" style="width: 18rem;">
+	  <img src="{{article.urlToImage}}" class="card-img-top" alt="...">
+	  <div class="card-body">
+	    <h5 class="card-title">{{article.title}}</h5>
+	  </div>
+	</div>
+</div>
+```
+
+

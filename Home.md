@@ -4,7 +4,7 @@ Esta wiki incluye los conceptos básicos, ejemplos y ejercicios relacionados con
 * [React](%5BReact%5D-Introducción)
 * [Meteor](%5BMeteor%5D-Introducción)
 * [Angular](%5BAngular%5D-Introducción)
-* [JWT](%5BAutenticación%5D-JWT)
+* [JWT](%5BAutenticación%5D-JWT) - [Auth0](%5BAutenticación%5D-Auth0)
 
 También contiene información adicional sobre:
 

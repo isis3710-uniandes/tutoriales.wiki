@@ -266,4 +266,7 @@ export const makeMainRoutes = () => {
 }
 ```
 
+### Reto
 
+* Modifique el código anterior para que esté en la capacidad de manejar al menos dos perfiles de usuario los cuales permitirán tener acceso a diferentes vistas.
+* Implemente una interfaz para la creación de nuevos usuarios. Estos usuarios deberán estar en la capacidad de conectar la aplicación con sus cuentas de Google, Facebook o Github.

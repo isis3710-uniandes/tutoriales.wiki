@@ -1,4 +1,4 @@
-Esta wiki incluye los conceptos básicos, ejemplos y ejercicios relacionados con algunas de las tecnologías que se cubrirán en el curso **ISIS-3710 Programación con Tecnologías Web** en la Universidad de los Andes. Las tecnologías incluidas son:
+Esta Wiki incluye los conceptos básicos, ejemplos y ejercicios relacionados con algunas de las tecnologías que se cubrirán en el curso **ISIS-3710 Programación con Tecnologías Web** en la Universidad de los Andes. Las tecnologías incluidas son:
 * [Bootstrap](%5BBootstrap%5D-Introducción)
 * [Node.js](%5BNode.js%5D-Introducción)
 * [React](%5BReact%5D-Introducción)

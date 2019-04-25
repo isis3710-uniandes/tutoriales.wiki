@@ -1,12 +1,12 @@
 JWT es un estándar para compartir información entre un cliente y un servidor de forma segura. El mecanismo de trabajo es el siguiente:
 - El cliente realiza una solicitud de autenticación al servidor enviando, en la mayoría de los casos, un usuario y una contraseña.
 - El servidor valida que los datos de autenticación coincidan con sus registros, genera un token y lo retorna al usuario en forma de cadena de texto.
-- El cliente debe asegurarse de almacenar ese token para futuras solicitudes a través de mecanismos como _local storage_ o _session storage.
+- El cliente debe asegurarse de almacenar ese token para futuras solicitudes a través de mecanismos como _local storage_ o _session storage_.
 - En futuras solicitudes, el servidor verificará que el token proporcionado por el cliente coincida con el generado previamente durante la etapa de login.
 
-Para realizar este tutorial debe crear una nueva aplicación Express: `express --view=pug jwt`. 
+Para realizar este tutorial debe crear una nueva aplicación con Node.js y Express: `express --view=pug jwt`. 
 
-Ingrese a la nueva carpeta generada e instale las dependecias. 
+Ingrese a la nueva carpeta generada e instale las dependencias. 
 
 Para integrar JWT en su aplicación Node.js debe instalar el paquete `jsonwebtoken` mediante NPM: `npm install jsonwebtoken`. 
 

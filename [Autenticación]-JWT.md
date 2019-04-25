@@ -8,7 +8,7 @@ Para realizar este tutorial debe crear una nueva aplicación con Node.js y Expre
 
 Ingrese a la nueva carpeta generada e instale las dependencias. 
 
-Para integrar JWT en su aplicación Node.js debe instalar el paquete `jsonwebtoken` mediante NPM: `npm install jsonwebtoken`. 
+Para integrar JWT en su aplicación Node.js debe instalar el paquete `jsonwebtoken` mediante `npm install jsonwebtoken`. 
 
 En un ambiente real, debe crear una variable de entorno la cual debe contener una _secret key_ única que será usada para la generación y validación de tokens. En este tutorial, por facilidad almacenaremos la _secret key_ en un archivo dentro de la aplicación llamado `config.js`:
 
@@ -31,31 +31,29 @@ let checkToken = ( req, res, next ) => {
   // Los headers son automáticamente convertidos a lowercase
   let token = req.headers[ 'x-access-token' ] || req.headers[ 'authorization' ];
   
-  // Si el token incluye el prefijo 'Bearer ', este debe ser removido
-  if( token.startsWith( 'Bearer ' ) ) {
-    token = token.slice( 7, token.length );
-  }
-
   // Si existe algún valor para el token, se analiza
   // de lo contrario, un mensaje de error es retornado
   if( token ) {
 
-    // Llama la función verify del paquete jsonwebtoken que se encarga de realizar la validación del token con el secret proporcionado
-    jwt.verify( token, config.secret, ( err, decoded ) => {
+    // Si el token incluye el prefijo 'Bearer ', este debe ser removido
+    if ( token.startsWith( 'Bearer ' ) ) {
+        token = token.slice(7, token.length );
+        // Llama la función verify del paquete jsonwebtoken que se encarga de realizar la validación del token con el secret proporcionado
+        jwt.verify( token, config.secret, ( err, decoded ) => {
       
-      // Si no pasa la validación, un mensaje de error es retornado
-      // de lo contrario, permite a la solicitud continuar
-      if( err ) {
-        return res.json( {
-          success: false,
-          message: 'Token is not valid'
-        } );
-      } else {
-        req.decoded = decoded;
-        next();
-      }
-    } );
-
+        // Si no pasa la validación, un mensaje de error es retornado
+        // de lo contrario, permite a la solicitud continuar
+        if( err ) {
+          return res.json( {
+            success: false,
+            message: 'Token is not valid'
+          } );
+        } else {
+          req.decoded = decoded;
+          next();
+        }
+      } );
+    }
   } else {
     
     return res.json( {

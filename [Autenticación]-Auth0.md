@@ -327,7 +327,7 @@ export const makeMainRoutes = () => {
 
 Este es el conenido del archivo `src/Home/Home.js`:
 
-```
+```javascript
 import React, { Component } from 'react';
 
 class Home extends Component {

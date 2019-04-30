@@ -149,12 +149,20 @@ import createHistory from 'history/createBrowserHistory'
 export default createHistory()
 ```
 
-
+Cree un archivo denominado `src/index.js` con el siguiente código:
 
 ```javascript
-import createHistory from 'history/createBrowserHistory'
+import ReactDOM from 'react-dom';
+import './index.css';
+import 'bootstrap/dist/css/bootstrap.css';
+import { makeMainRoutes } from './routes';
 
-export default createHistory()
+const routes = makeMainRoutes();
+
+ReactDOM.render(
+  routes,
+  document.getElementById('root')
+);
 ```
 Creando el anterior servicio ya estará habilitado para controlar la autenticación del usuario desde el script principal de la aplicación. Para ello modifique el archivo `src/App.js` así:
 

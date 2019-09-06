@@ -10,7 +10,7 @@
 
 Desde una consola ingresar el siguiente comando:
 
-`mongoimport --db population --collection countries --file .\countriesall.json --jsonArray`
+`mongoimport --db basededatos --collection coleccion --file .\archivo.json --jsonArray`
 
 ### Conexión a la base de datos dede Node.js
 

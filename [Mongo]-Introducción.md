@@ -1,6 +1,6 @@
 ### Herramientas
 
--Instalar el módulo mongodb (npm install mongodb --save).
+-Instalar el módulo mongodb con el comando `npm install mongodb --save`.
 
 -Instalar MongoBD (https://www.mongodb.com/download-center/community).
 

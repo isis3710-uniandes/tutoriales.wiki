@@ -9,4 +9,14 @@
 ### Conexión a la base de datos
 
 ```javascript
+const MongoClient = require('mongodb').MongoClient;
+
 var conn = MongoClient.connect('mongodb://localhost:27017/',  {useNewUrlParser: true, useUnifiedTopology: true });
+
+conn.then(client=>{
+    client.db("Population").collection("cities").find({}).toArray((err, data)=>{
+        console.log(data);
+    });
+});
+
+```

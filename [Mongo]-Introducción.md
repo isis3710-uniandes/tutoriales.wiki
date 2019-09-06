@@ -6,7 +6,13 @@
 
 -Instalar Mongo Compass (https://www.mongodb.com/products/compass).
 
-### Conexión a la base de datos
+### Importar un JSON a una colección
+
+Desde una consola ingresar el siguiente comando:
+
+`mongoimport --db population --collection countries --file .\countriesall.json --jsonArray`
+
+### Conexión a la base de datos dede Node.js
 
 ```javascript
 const MongoClient = require('mongodb').MongoClient;
@@ -20,3 +26,4 @@ conn.then(client=>{
 });
 
 ```
+

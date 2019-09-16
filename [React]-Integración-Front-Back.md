@@ -1,8 +1,12 @@
 ## Configuración del back
 
+- Instale Express generator con el comando `npm install express-generator`
+
 - Ejecute el comando `express --view=pug app-back`. Esto creará una nueva carpeta que contiene la estructura de un nuevo proyecto en express.
 
 - Ingrese a la carpeta `app-back` y ejecute `npm install` para instalar las dependencias necesarias.
+
+- Instale nodemon con el comando `npm install nodemon`
 
 - Abra el archivo packcage.json y modifique el atributo `scripts` de la siguiente forma:
 

@@ -1,4 +1,4 @@
-Para comenzar, ejecute el siguiente comando el cual creará la estructura básica de la aplicación:
+Para comenzar, ejecute el siguiente comando el cual creará la estructura básica de una aplicación en Meteor:
 
 ```
 meteor create myapp
@@ -14,7 +14,7 @@ meteor
 
 Podrá ingresar a la aplicación mediante la URL [http://localhost:3000](http://localhost:3000).
 
-Borre todo el contenido de la carpeta client y cree un archivo `main.html` con el siguiente contenido:
+Borre todo el contenido de la carpeta _client_ y cree un archivo `main.html` con el siguiente contenido:
 
 ```html
 <head>
@@ -32,7 +32,7 @@ import './main.html';
 ```
 ### Plantillas
 
-Meteor usa Blaze como motor de plantillas. Las plantillas se escriben usando el lenguaje Spacebars. Vamos a modificar el archivo `main.html` para incluir una nueva plantilla.
+Meteor usa Blaze como motor de plantillas. Las plantillas se escriben usando el lenguaje Spacebars. Modifique el archivo `main.html` para incluir una nueva plantilla.
 
 ```html
 <head>
@@ -100,13 +100,13 @@ Para usar los helpers predefinidos de una plantilla, edite el archivo `main.js` 
 ```javascript
 import './main.html';
 
-  Template.profile.created = ()=>{
-    console.log("Created the profile template");
-  }
+Template.profile.created = ()=>{
+  console.log("Created the profile template");
+}
 
-  Template.profile.rendered = ()=>{
-    console.log("Rendered the profile template");
-  }
+Template.profile.rendered = ()=>{
+  console.log("Rendered the profile template");
+}
 ```
 Ahora puede agregar un nuevo helper que se encagará de retornar un string.
 
@@ -121,7 +121,7 @@ Template.profile.helpers({
 });
 ```
 
-Para usar el helper, modifique el archivo main.html así:
+Para usar el helper, modifique el archivo `main.html` así:
 
 ```html
 <head>

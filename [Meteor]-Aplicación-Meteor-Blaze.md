@@ -221,7 +221,7 @@ Ahora modifique el archivo `main.html` así:
 
 ### Manejando eventos
 
-Ahora se va a agregar un evento a una plantilla. En este ejemplo se incluye un botón que mostrará un número aleatorio cada vez que se le hace click. Para esto necesitamos agregar el módulo session al proyecto. En la consola ejecute: `meteor add session`.
+Ahora se va a agregar un evento a una plantilla. En este ejemplo se incluye un botón que mostrará un número aleatorio cada vez que se le hace click. Para esto necesitamos agregar el módulo _session_ al proyecto. En la consola ejecute: `meteor add session`.
 
 Modifique el arhcivo `main.js` así:
 
@@ -249,3 +249,109 @@ Ahora modifique el archivo `main.html` así:
     {{randomHelper}}
 </template>
 ```
+
+### Usando colecciones en Meteor
+
+Para usar colecciones de Mongo en Meteor, en el directorio raiz se debe crear un archivo para que sea accesible tanto por el cliente como por el servidor. Llame a este archivo `collections.js`, e incluya el siguiente contenido:
+
+```javascript
+Profiles = new Mongo.Collection("profiles");
+
+export default Profiles;
+```
+
+Modifique el archivo `/server/main.js` para almacenar un conjunto de perfiles en la colección definida previamente:
+
+```javascript
+import { Meteor } from 'meteor/meteor';
+import Profiles from "../collections";
+
+Meteor.startup(() => {
+  if (Profiles.find().count() === 0) {
+    console.log("There are no profiles");
+    let dummyProfiles = [
+      { name: "Ana Toledo", age: 50 },
+      { name: "Maribel Gómez", age: 40 },
+      { name: "Carlos Torres", age: 60 },
+      { name: "Andrea Cadena", age: 65 },
+    ];
+
+    dummyProfiles.forEach(e => {
+      Profiles.insert(e);
+    })
+  }
+});
+```
+
+Modifique el archivo `/client/main.js` para crear un _helper_ que se encargue de traer la colección:
+
+```javascript
+Template.profile.helpers({
+    
+    /*other helpers*/
+    
+    profilesCollection: () => {
+        return Profiles.find({});
+    }
+});
+```
+
+Ahora modifique el archivo `/client/main.html` para crear mostar los datos de la colección.
+
+```html
+<head>
+    <title>My first app in meteor</title>
+</head>
+
+<body>
+    <h1>Using templates</h1>
+    {{> profile}}
+</body>
+
+<template name="profile">
+    {{#each profilesCollection}}
+    {{name}} {{age}}
+    {{/each}}
+</template>
+```
+
+
+### Reto
+
+Crear una aplicación en Meteor que permita registrar los eventos organizados por la Universidad.
+
+De cada evento se requiere el nombre, una descripción, el responsable, una fecha de inicio, una fecha final y una ubicación.
+
+Cuando se registra el evento este debe quedar almacenado en una colección de Mongo y el listado de eventos publicados debe actualizarce automáticamente.
+
+Para esto requiere:
+
+* Crear una nueva plantilla en la que debe ubicar el formulario
+* El formulario tendrá dos cajas de texto: una para el nombre y otra para la edad
+* El formulario tendrá un botón para enviar los datos
+* Crear un nuevo helper para la plantilla 
+
+```javascript
+'submit form': (event) => {
+
+}
+```
+
+Para evitar que la página se recargue totalmente cuando se envían los datos del formulario, incluir dentro del helper la instrucción `event.preventDefault();`.
+
+Los datos del formulario se obtienen en la propiedad `event.target`.
+
+Por ejemplo, con el siguiente código se obtienen los datos de la caja de texto con el nombre _name_.
+
+```javascript
+const target = event.target;
+const name = target.name.value;
+```
+
+Para insertar los datos en la colección puede llamar a `Profiles.insert()` pasando como parámetro el objeto para insertar.
+
+
+
+
+
+

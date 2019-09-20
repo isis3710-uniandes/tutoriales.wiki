@@ -348,10 +348,6 @@ const target = event.target;
 const name = target.name.value;
 ```
 
-Para insertar los datos en la colección puede llamar a `Profiles.insert()` pasando como parámetro el objeto para insertar.
-
-
-
-
+Para insertar los datos en la colección puede llamar al método `Profiles.insert()` pasando como parámetro el objeto para insertar.
 
 

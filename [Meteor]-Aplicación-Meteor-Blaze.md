@@ -337,17 +337,14 @@ Para esto requiere:
 }
 ```
 
-Para evitar que la página se recargue totalmente cuando se envían los datos del formulario, incluir dentro del helper la instrucción `event.preventDefault();`.
-
-Los datos del formulario se obtienen en la propiedad `event.target`.
-
-Por ejemplo, con el siguiente código se obtienen los datos de la caja de texto con el nombre _name_.
+* Para evitar que la página se recargue totalmente cuando se envían los datos del formulario, incluir dentro del _helper_ la instrucción `event.preventDefault();`.
+* Los datos del formulario se obtienen en la propiedad `event.target`. Por ejemplo, con el siguiente código se obtienen los datos de la caja de texto con el nombre _name_.
 
 ```javascript
 const target = event.target;
 const name = target.name.value;
 ```
 
-Para insertar los datos en la colección puede llamar al método `Profiles.insert()` pasando como parámetro el objeto para insertar.
+* Para insertar los datos en la colección puede llamar al método `Profiles.insert()` pasando como parámetro el objeto para insertar.
 
 

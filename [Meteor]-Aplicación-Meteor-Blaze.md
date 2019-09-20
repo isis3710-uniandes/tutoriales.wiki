@@ -30,7 +30,7 @@ Dentro de la misma carpeta _client_ cree el archivo `main.js` con el siguiente c
 ```javascript
 import './main.html';
 ```
-###Plantillas
+### Plantillas
 
 Meteor usa Blaze como motor de plantillas. Las plantillas se escriben usando el lenguaje Spacebars. Vamos a modificar el archivo `main.html` para incluir una nueva plantilla.
 
@@ -51,7 +51,7 @@ Meteor usa Blaze como motor de plantillas. Las plantillas se escriben usando el 
 
 En el fragmento anterior se está creando una plantilla denominada _profile_, la cual se incluye en el cuerpo de la página principal.
 
-###Pasando datos a las plantillas
+### Pasando datos a las plantillas
 
 En el siguiente ejemplo, el nombre y la edad para el perfil se van a pasar como parámetros a la plantilla al momento de su inclusión:
 
@@ -70,7 +70,7 @@ En el siguiente ejemplo, el nombre y la edad para el perfil se van a pasar como 
 </template>
 ```
 
-###Usando condicionales en las plantillas
+### Usando condicionales en las plantillas
 
 En el siguiente ejemplo, solo se mostrará el párrafo correspondiente a la edad, si ese parámetro fue pasado a la plantilla. Compruebe esto quitando el parámetro _age_ del llamado a la plantilla.
 
@@ -91,7 +91,7 @@ En el siguiente ejemplo, solo se mostrará el párrafo correspondiente a la edad
 </template>
 ```
 
-###Usando helpers
+### Usando helpers
 
 Cada plantilla puede tener funciones (denominadas _helpers_). Existen dos funciones predefinidas que son llamadas cuando la plantilla es creada y renderizada.
 
@@ -133,16 +133,12 @@ Para usar el helper, modifique el archivo main.html así:
 </body>
 
 <template name="profile">
-    <p>Name: {{name}}</p>
-    {{#if age}}
-    <p>Age: {{age}}</p>
-    {{/if}}
     {{exampleHelper}}
 </template>
 ```
 
 
-###Iterando sobre un array
+### Iterando sobre un array
 
 En el siguiente ejemplo se usará un helper que retorna un array. Usando el block helper {{#each}} se hará una iteración sobre el array para mostrar los datos. Para ello, modifique el archivo `main.js` así:
 
@@ -225,7 +221,31 @@ Ahora modifique el archivo `main.html` así:
 
 ### Manejando eventos
 
-Ahora se va a agregar un evento a una plantilla. En este ejemplo se agregará un botón que mostrará un número aleatorio cada vez que se le hace click.
+Ahora se va a agregar un evento a una plantilla. En este ejemplo se incluye un botón que mostrará un número aleatorio cada vez que se le hace click. Para esto necesitamos agregar el módulo session al proyecto. En la consola ejecute: `meteor add session`.
 
+Modifique el arhcivo `main.js` así:
 
+```javascript
+Template.profile.helpers({
+  /* Other helpers */
+  randomHelper: () => {
+        return Session.get("randomNumber");
+    }
+});
 
+Template.profile.events({
+    'click button': (e, i) => {
+        console.log("Button clicked");
+        Session.set("randomNumber", Math.random(0, 99));
+    }
+});
+```
+
+Ahora modifique el archivo `main.html` así:
+
+```html
+<template name="profile">
+    <button>Random</button>
+    {{randomHelper}}
+</template>
+```

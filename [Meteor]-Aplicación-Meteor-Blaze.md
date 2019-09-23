@@ -286,6 +286,10 @@ Meteor.startup(() => {
 Modifique el archivo `/client/main.js` para crear un _helper_ que se encargue de traer la colección:
 
 ```javascript
+import Profiles from "../collections";
+
+/*other imports and methods */
+
 Template.profile.helpers({
     
     /*other helpers*/
@@ -327,7 +331,7 @@ Cuando se registra el evento este debe quedar almacenado en una colección de Mo
 Para esto requiere:
 
 * Crear una nueva plantilla en la que debe ubicar el formulario
-* El formulario tendrá dos cajas de texto: una para el nombre y otra para la edad
+* El formulario tendrá seis cajas de texto para cada elemento del evento
 * El formulario tendrá un botón para enviar los datos
 * Crear un nuevo helper para la plantilla 
 

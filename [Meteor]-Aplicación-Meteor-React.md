@@ -53,7 +53,7 @@ Luego, elimine todo el contenido de la carpeta `client` y cree dos archivos (`ma
 </body>
 ```
 
-En este fragmento de código se le está indicando a la aplicación que debe crear un elemento `div` con el id `root` y que sobre este elemento se renderizará todo el código dispuesto en el archivo `../imports/ui/WeekForecast.js`. 
+En este fragmento de código se le está indicando a la aplicación que debe crear un elemento `div` con el id `root` y que sobre este elemento se renderizará la aplicación.
 
 * main.js
 
@@ -69,8 +69,7 @@ Meteor.startup(() => {
 });
 ```
 
-Usted debe crear manualmente la ruta `../imports/ui/`  el archivo `WeekForecast.js` incluyendo el siguiente fragmento de código:
-
+Usted debe crear manualmente la carpeta `imports/ui/`, y allí incluir el archivo `WeekForecast.js` que contiene el siguiente fragmento de código:
 
 ```javascript
 import React, { Component } from "react";
@@ -92,9 +91,7 @@ export default class WeekForecast extends Component {
   }
 
   renderDays(){
-    return this.getDays().map((d) => (
-      <DayForecast key={d._id} report={d} />
-    ));
+    return this.getDays().map(d => <DayForecast key={d._id} report={d} />);
   }
 
   render() {
@@ -114,7 +111,7 @@ export default class WeekForecast extends Component {
 }
 ``` 
 
-Como se puede observar, la funcionalidad básica de la aplicación involucra listar al usuario el pronóstico semanal. Para ello, la aplicación React hace uso de un componente adicional llamado `DayForecast.js` el cuál es el encargado de construir el pronóstico diario partir de la información transmitida desde el componente principal.
+Como puede observar, la funcionalidad básica de la aplicación involucra listar al usuario el pronóstico semanal. Para ello, la aplicación React hace uso de un componente adicional llamado `DayForecast.js` el cuál es el encargado de construir el pronóstico diario partir de la información transmitida desde el componente principal.
 
 ** DayForecast.js
 

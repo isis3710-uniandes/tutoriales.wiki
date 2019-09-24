@@ -11,7 +11,7 @@ export const Forecast = new Mongo.Collection('forecast');
 Posteriormente, diríjase al archivo `server/main.js` y añada la siguiente línea.
 
 ```javascript
-import '../imports/api/forecast.js';
+import Forecast from '../imports/api/forecast.js';
 ```
 
 Al importar el archivo encargado de crear la conexión en el archivo principal del lado del servidor, se habilitará la creación e intercambio de información entre el cliente y la base de datos de forma transparente y sin requerir de código adicional.
@@ -22,7 +22,7 @@ Para poder usar esta funcionalidad debe agregar un nuevo componente a la aplicac
 meteor add react-meteor-data
 ```
 
-Finalmente, debe modificar el archivo `imports/ui/WeekForecast.js` para que React consulte MongoDB y disponga la información en la interfaz de usuario.
+Finalmente, debe modificar el archivo `imports/ui/WeekForecast.js` para que el componente de React consulte MongoDB y disponga la información en la interfaz de usuario.
 
 ```javascript
 import React, { Component } from "react";

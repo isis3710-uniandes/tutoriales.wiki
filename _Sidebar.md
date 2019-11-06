@@ -42,7 +42,8 @@
 * [React Intl](%5BInternacionalizacion%5D-React-Intl)
 ------
 #### PWA
-* [Introducción}](%5BPWA%5D-Introducción)
+* [PWA con Angular](%5BPWA%5D-Angular)
+* [PWA con React](%5BPWA%5D-React)
 
 #### Visualization
 * [Visualization](%5BVisualization%5D-D3)

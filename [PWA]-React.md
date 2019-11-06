@@ -77,7 +77,7 @@ Recompile la aplicación para un entorno de producción y visualice los resultad
 
 Para garantizar que siempre se puede visualizar algo en la página así se pierda conexión, modifique el método componentDidMount del componente así:
 
-```
+```javascript
 componentDidMount() {
   if (!navigator.onLine) {
       if (localStorage.getItem('joke') === null)

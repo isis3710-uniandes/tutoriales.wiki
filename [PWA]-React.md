@@ -1,18 +1,18 @@
 ### Herramientas
 
-En este tutorial se creará una versión inicial de una PWA. Para ello se necesita tener previamente instalado Angular `npm install -g @angular/cli`) y un servidor web (`npm install -g http-server`).
+En este tutorial se creará una versión inicial de una PWA en react. Para ello se necesita tener previamente instalado un servidor web (`npm install -g http-server`).
 
 Las pruebas se harán con las herramientas de desarrollo de Google Chrome. 
 
 ### Inicio
 
-Cree un nuevo proyecto Angular con `ng new jokesapp`.
+Cree un nuevo proyecto Angular con `create-react-app jokesapp`.
 
-Ingrese a la carpeta `jokesapp` y compile la aplicación para un entorno de producción con el comando `ng build --prod`. Esto debe crear una nueva carpeta denominada `dist/jokesapp`.
+Ingrese a la carpeta `jokesapp` y compile la aplicación para un entorno de producción con el comando `npm run build`. Esto debe crear una nueva carpeta denominada `build/`.
 
 Ingrese a esa carpeta y ejecute un servidor web en ella con el comando `http-server -o`.
 
-Esto desplegará en el browser la aplicación por defecto provista por Angular. 
+Esto desplegará en el browser la aplicación por defecto provista por React. 
 
 Abra las herramientas de desarrollo de su navegador y verifique en la pestaña Application que aún no hay soporte para PWA (ver opción _Service Workers_).
 
@@ -21,55 +21,27 @@ Para comprobarlo, marque la casilla _Offline_, y deberá ver el _Downsaur_.
 
 ### Agregando soporte para PWA
 
-Ingrese a la consola y ejecute el comando `ng add @angular/pwa`. Esto deberá agregar varios archivos a su proyecto. Por ejemplo: `src/manifest.json`, `ngsw-confing.json`. También la carpeta `src/assets/icons`, junto con la actualización de los archivos `angular.json`, `package.json`, `src/app/app.module.ts` y `src/index.html`.
+Vaya al archivo `src/index.js` y cambie la línea 12 por `serviceWorker.register();` 
 
 Recompile la aplicación para un entorno de producción, inicie el servidor web y mire el comportamiento en las herramientas de desarrollo. Debe ver que ya existe un Service Worker, y si pone el navegador fuera de línea, la applicación continúa apareciendo en el cache de navegador.
 
 ### Manejando updates
 
-Modifique el archivo `src/app.component.html`, por ejemplo, cambiando el encabezado de primer nivel así:  `<h1>¡¡¡ Welcome to {{ title }}!!!</h1>`.
+Modifique el archivo `public/index.html`, por ejemplo, cambiando el títulod e la página.
 
 Recompile la aplicación para un entorno de producción, inicie el servidor web y es posible que la página no se actualice a la nueva versión. Por tanto es necesario forzar la limpieza del cache y hacer un _hard reload_ de la página. Para esto, haga click derecho en el ícono de actualización que está en la parte izquierda de la barra de direcciones. 
-
-Para forzar la actualización de la aplicación modifique el archivo `src/app/app.component.ts` asi:
-
-```
-import { Component } from '@angular/core';
-import { SwUpdate } from "@angular/service-worker";
-
-@Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
-})
-export class AppComponent {
-  title = 'pwa';
-
-  constructor(updates: SwUpdate){
-  	updates.available.subscribe(event => {
-  		updates.activateUpdate().then(() => {
-  			document.location.reload();
-      });
-  	});
-  }
-}
-```
-
-Luego de esto, realice alguna modificación a `src/app.component.html`. Recompile la aplicación para un entorno de producción, inicie el servidor web y espere unos segundos para ver la actualización de la página. 
-
 
 ### Agregando funcionalidades adicionales
 
 Tomando como referencia lo visto en las clases anteriores, realice lo siguiente:
 
-* Cree un nuevo módulo denominado `joke`.
-* Cree un nuevo componente denominado `joke-item`
-* Cree un nuevo servicio para conectarse con este endpoint: https://api.chucknorris.io/jokes/random, el cual retorna un objeto que contiene un chiste aleatorio sobre Chuck Norris
-* En la vista del componente `joke-item` muestre el valor obtenido en el objeto retornado por el servicio, en su atributo `value`.
-* Asegúrese de importar y exportar los módulos, componentes y servicios requeridos.
+* Cree un nuevo componente denominado `joke`
+* En el estado del componente, cree un atributo denominado `joke: ""`
+* En el método componentDidMount del componente, haga un fetch al endpoint: https://api.chucknorris.io/jokes/random, el cual retorna un objeto que contiene un chiste aleatorio sobre Chuck Norris
+* Cambie el estado del componente, asignando al atributo `joke` lo retornado por _fetch_ en el atributo `value`.
+* En la vista del componente incluya un encabezado de primer nivel en que se muestre el valor del atributo `joke` del estado. 
 
-
-Para dar soporte final a la interacción sin conexión, modifique el archivo `index.html` y agregue está línea en el encabezado:
+Modifique el archivo `public/index.html` y agregue está línea en el encabezado:
 
 ```
 <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
@@ -78,12 +50,11 @@ Para dar soporte final a la interacción sin conexión, modifique el archivo `in
 Incluya el siguiente código en el archivo `styles.css`:
 
 ```css
-body, html {
-	height: calc(100% - 4em);
-}
-
 body {
-	background: brown;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: brown;
 	color: #fff;
 	text-align: center;
 	display: grid;
@@ -92,27 +63,51 @@ body {
 	font-size: 3em;
 	padding: 2em;
 }
+
+body, html {
+	height: calc(100% - 4em);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+```
+Recompile la aplicación para un entorno de producción y visualice los resultados.
+
+Para garantizar que siempre se puede visualizar algo en la página así se pierda conexión, modifique el método componentDidMount del componente así:
+
+```
+componentDidMount() {
+  if (!navigator.onLine) {
+      if (localStorage.getItem('joke') === null)
+          this.setState({ joke: "loading..." })
+      else
+          this.setState({ joke: localStorage.getItem('joke') });
+  }
+
+  fetch("https://api.chucknorris.io/jokes/random")
+    .then(res => {
+        return res.json();
+    }).then(res => {
+        this.setState({ joke: res.value });
+        localStorage.setItem('joke', res.value);
+    });
+}
 ```
 
-Modifique el archivo `src/ngsw-config.json` así:
+Recompile la aplicación para un entorno de producción y visualice los resultados.
 
+### Reto
 
-```
- "dataGroups": [{
-    "name": "jokes-api",
-    "urls": ["https://api.chucknorris.io/jokes/random"],
-    "cacheConfig":  {
-      "strategy": "freshness",
-      "maxSize": 20,
-      "maxAge" : "1h",
-      "timeout": "5s"
-    }
-  }]
-```
+Usando el api de Marvel (https://developer.marvel.com/) desarrolle una aplicación en React que mueste información sobre los personales de marvel (https://gateway.marvel.com:443/v1/public/characters?).
 
-Recompile la aplicación para un entorno de producción, inicie el servidor web y espere unos segundos para ver la actualización de la página. 
+Recuerde que en la URL del endpoint debe pasar 3 parámetros:
 
-Finalmente, ponga el navegador fuera de línea y actualice la página para ver el comportamiento.
+* ts: una cadena de texto
+* hash: el hash md5 de la concatenación del ts, la llave privada y la llave pública. hash = md5 (ts + private key + public key)
+* apikey: la llave pública
+
 
 
 

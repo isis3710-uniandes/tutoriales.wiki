@@ -27,7 +27,7 @@ Recompile la aplicación para un entorno de producción, inicie el servidor web 
 
 ### Manejando updates
 
-Modifique el archivo `public/index.html`, por ejemplo, cambiando el títulod e la página.
+Modifique el archivo `public/index.html`, por ejemplo, cambiando el título de la página.
 
 Recompile la aplicación para un entorno de producción, inicie el servidor web y es posible que la página no se actualice a la nueva versión. Por tanto es necesario forzar la limpieza del cache y hacer un _hard reload_ de la página. Para esto, haga click derecho en el ícono de actualización que está en la parte izquierda de la barra de direcciones. 
 

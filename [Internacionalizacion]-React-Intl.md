@@ -47,11 +47,9 @@ Luego modifique la celda de la tabla en la que se muestra la fecha:
 
 ## Retos
 
-1. Incluya en la fecha de publicación el tiempo que ha transcurrido desde la publicación de la oferta, por ejemplo: `Wednesday, March 27, 2019 (3 days ago)`.
+1. Agregue a la tabla una nueva columna que represente el número de visitas a la oferta. Localice el formato de ese número para aparezcan los separadores de miles, por ejemplo `134` o `1,250`.
 
-2. Agregue a la tabla una nueva columna que represente el número de visitas a la oferta. Localice el formato de ese número para aparezcan los separadores de miles, por ejemplo `134` o `1,250`.
-
-3. Incluya la palabra `millions` en los valores que representan el salario. Tenga en cuenta la pluralización según el caso `2.5 millions, 1 million`.
+2. Incluya la palabra `millions` en los valores que representan el salario. Tenga en cuenta la pluralización según el caso `2.5 millions, 1 million`.
 
 
 ## Localizando otras cadenas de texto
@@ -74,18 +72,10 @@ Cree una carpeta denominada ```src/locales```. Incluya 2 archivos `en.json` y `e
 ```
 Este archivo contiene las traducciones en español las cadenas que representan los encabezados de las columnas.
 
-Modifique el archivo `index.js` e incluya el módulo `addLocale` así:
+Modifique el archivo `index.js` así:
 
 ```
-import {IntlProvider, addLocaleData} from 'react-intl';
-```
-Importe y agregue los formatos de localización para español, y también importe las cadenas traducidas al español:
-
-```
-import esLocaleData from 'react-intl/locale-data/es';
 import localeEsMessages from "./locales/es";
-
-addLocaleData(esLocaleData);
 ```
 
 Cambie el formato de localización por defecto e incluye el atributo ```messages``` en el componente ```IntlProvider```:
@@ -116,7 +106,3 @@ En este ejemplo, se cambia el encabezado de la columna Position (archivo jobsLis
 2. Reemplaze todas las cadenas estáticas por componentes FormattedMessage.
 
 Cuando solucione los retos propuestos, haga commit y push a sus cambios, haga un release en su repositorio y envíe el zip como respuesta a la actividad de Sicua.
-
-
-
-

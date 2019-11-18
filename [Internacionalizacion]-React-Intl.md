@@ -89,7 +89,7 @@ ReactDOM.render(
 ```
 Esto hará que el formato de la fecha cambie.
 
-Para cambiar una cadena en particular use el componente FormattedMessage pasándole el parámetro id con la cadena requerida. 
+Para cambiar una cadena en particular use el componente `<FormattedMessage>` pasándole el parámetro id con la cadena requerida. 
 
 En este ejemplo, se cambia el encabezado de la columna Position (archivo jobsList.js).
 
@@ -104,5 +104,9 @@ En este ejemplo, se cambia el encabezado de la columna Position (archivo jobsLis
 1. Determine dinámicamente el idioma del navegador y cambie tanto los mensajes como la localización que se pasan como parámetros al componente IntlProvider.
 
 2. Reemplaze todas las cadenas estáticas por componentes FormattedMessage.
+
+3. Modifique las cadena million y millions por millón y millones respectivamente cuando el idioma del navegador sea español   
+
+4. Cambie el color de fondo del encabezado de la tabla (light para español y dark para inglés) 
 
 Cuando solucione los retos propuestos, haga commit y push a sus cambios, haga un release en su repositorio y envíe el zip como respuesta a la actividad de Sicua.

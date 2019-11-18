@@ -32,9 +32,9 @@ Con D3 se pueden seleccionar objetos del DOM de forma similar a como se hace con
 ```javascript
 const canvas = d3.select("#canvas");
 
-canvas.append("ul");
+const ul = canvas.append("ul");
 
-canvas.append("li").text("Item No. 1");
+ul.append("li").text("Item No. 1");
 ```
 
 ### Inclusión de elementos dinámicamente
@@ -43,21 +43,32 @@ canvas.append("li").text("Item No. 1");
 const canvas = d3.select("#canvas");
 
 const data = [
-    {name: "Juan", age: 3},
-    {name: "Jose", age: 3},
-    {name: "Majo", age: 3},
-    {name: "Sandra", age: 3}
+    { name: "Juan", age: 3 },
+    { name: "Jose", age: 3 },
+    { name: "María", age: 3 },
+    { name: "Sandra", age: 3 }
 ];
 
-canvas.append("ul");
+const ul = canvas.append("ul");
 
-data.forEach(d => canvas.append("li").text(d.name));
+data.forEach(d => ul.append("li").text(d.name));
 ```
 
 ### Data binding
 
 ```javascript
-const li = canvas.selectAll("li").data(data);
+const canvas = d3.select("#canvas");
+
+const data = [
+    { name: "Juan", age: 3 },
+    { name: "Jose", age: 3 },
+    { name: "María", age: 3 },
+    { name: "Sandra", age: 3 }
+];
+
+const ul = canvas.append("ul");
+
+const li = ul.selectAll("li").data(data);
 
 li.enter()
     .append("li")

@@ -15,4 +15,4 @@ También contiene información adicional sobre:
 * [React Intl](%5BInternacionalizacion%5D-React-Intl)
 * [PWA en Angular](%5BPWA%5D-Angular)
 * [PWA en React](%5BPWA%5D-React)
-* [Visualization](%5BVisualization%5D-D3)
+<!--* [Visualization](%5BVisualization%5D-D3)-->

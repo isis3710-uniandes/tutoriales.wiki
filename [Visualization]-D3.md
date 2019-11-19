@@ -44,15 +44,19 @@ const canvas = d3.select("#canvas");
 
 const data = [
     { name: "Juan", age: 3 },
-    { name: "Jose", age: 3 },
-    { name: "María", age: 3 },
-    { name: "Sandra", age: 3 }
+    { name: "Fernanda", age: 16 },
+    { name: "María", age: 7 },
+    { name: "Sandra", age: 35 }
 ];
 
 const ul = canvas.append("ul");
 
 data.forEach(d => ul.append("li").text(d.name));
 ```
+
+### Reto No. 1
+
+A partir de la constante data del ejemplo anterior, construya una tabla para visualizar los datos. La tabla debe contener encabezado y cuerpo. 
 
 ### Data binding
 
@@ -61,9 +65,9 @@ const canvas = d3.select("#canvas");
 
 const data = [
     { name: "Juan", age: 3 },
-    { name: "Jose", age: 3 },
-    { name: "María", age: 3 },
-    { name: "Sandra", age: 3 }
+    { name: "Fernanda", age: 16 },
+    { name: "María", age: 7 },
+    { name: "Sandra", age: 35 }
 ];
 
 const ul = canvas.append("ul");
@@ -75,20 +79,42 @@ li.enter()
     .text(d => d.name);
 ```
 
+### Crear figuras geométricas
+
+```javascript
+const canvas = d3.select("#canvas");
+
+const svg = canvas.append("svg");
+
+svg.attr("width", 800);
+svg.attr("heigth", 800);
+
+svg.append("rect")
+    .attr("x", 10)
+    .attr("y", 10)
+    .attr("width", 100)
+    .attr("height", 100)
+    .style("fill", "steelblue");
+
+```
+
+### Reto No. 2
+
+Uniendo los conceptos de data binding y figuras geométricas, cree una gráfica de barras. Cada barra representa una persona y la altura representa la edad.
+
 ## Barras con ejes
 
 ```javascript
 const canvas = d3.select("#canvas");
 
 const data = [
-    {name: "Juan", age: 13},
-    {name: "Jose", age: 30},
-    {name: "Majo", age: 23},
-    {name: "Sandra", age: 13},
-    {name: "Juan1", age: 3},
-    {name: "Jose1", age: 30},
-    {name: "Majo1", age: 23},
-    {name: "Sandra1", age: 13}
+    {name: "Juan", age: 3},
+    {name: "Orlando", age: 39},
+    {name: "María", age: 7},
+    {name: "Sandra", age: 35},
+    {name: "Fernanda", age: 16},
+    {name: "Maribel", age: 45},
+    {name: "Sofía", age: 6}
 ];
 
 const width = 700;
@@ -132,3 +158,15 @@ g.append("g")
 .call(d3.axisLeft(y));
 
 ```
+
+### Reto No. 3
+
+A partir de los datos de [este json](https://gist.githubusercontent.com/josejbocanegra/d3b9e9775ec3a646603f49bc8d3fb90f/raw/32ae14e50a4daaaaa27152b00178cb13d9e9685f/population.json), usar la librería d3 para crear una gráfica de barras horizontales, que en el eje x represente el número de refugiados y en el eje y el pais de procedencia.
+
+Para facilitar la consulta de los datos puede usar la siguiente función:
+
+```
+d3.json("url").then(data => {
+    console.log(data);
+});
+

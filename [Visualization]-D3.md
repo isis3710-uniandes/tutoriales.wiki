@@ -161,12 +161,23 @@ g.append("g")
 
 ### Reto No. 3
 
-A partir de los datos de [este json](https://gist.githubusercontent.com/josejbocanegra/d3b9e9775ec3a646603f49bc8d3fb90f/raw/32ae14e50a4daaaaa27152b00178cb13d9e9685f/population.json), usar la librería d3 para crear una gráfica de barras horizontales, que en el eje x represente el número de refugiados y en el eje y el pais de procedencia.
+A partir de los datos de [este json](https://gist.githubusercontent.com/josejbocanegra/d3b9e9775ec3a646603f49bc8d3fb90f/raw/3a39300c2a2ff8644a52e22228e900251ec5880a/population.json), usar la librería d3 para crear una gráfica de barras horizontales, que en el eje x represente el número de refugiados y en el eje y el pais de procedencia.
 
 Para facilitar la consulta de los datos puede usar la siguiente función:
 
-```
+```javascript
 d3.json("url").then(data => {
     console.log(data);
 });
+```
 
+
+### Reto No. 4
+
+A partir de los datos de [este json](https://gist.githubusercontent.com/josejbocanegra/000e838b77c6ec8e5d5792229c1cdbd0/raw/83cd9161e28e308ef8c5363e217bad2b6166f21a/countries.json), usar la librería d3 para crear una gráfica con las siguientes características:
+
+1. En el eje x se muestra el poder adquisitivo
+2. En el eje y se muestra la expectiva de vida
+3. Cada pais es representado como un círculo, y su radio es proporcional a la cantidad de habitantes.
+
+Suba un archivo .js como respuesta a cada reto en la actividad de Sicua.

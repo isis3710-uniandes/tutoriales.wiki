@@ -28,12 +28,6 @@ d3.select("#start").on("click", function () {
         .transition()
         .attr("x", 250);
 });
-
-d3.select("#reset").on("click", function () {
-    rectangle
-        .transition()
-        .attr("x", 50);
-});
 ```
 
 Reto 1: incluir un botón "Reset" que deje el cuadrado en la posición inicial

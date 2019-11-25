@@ -262,3 +262,28 @@ const data = [
 ];
 ```
 
+Reto 5: incluya la gráfica y la animación como un componente de React.
+
+
+La visualización del componente la puede hacer de la siguiente forma:
+
+```javascript
+
+componentDidMount() {
+    const data = [2, 4, 2, 6, 8]
+    this.drawChart(data)
+}
+
+drawChart(data) {
+    const svg = d3.select(this.refs.canvas)
+    //código de la gráfica
+}
+
+render() {
+        return (
+            <div ref="canvas">
+
+            </div>
+        );
+    }
+```

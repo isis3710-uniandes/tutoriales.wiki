@@ -47,5 +47,6 @@
 
 #### Visualization
 * [Visualization](%5BVisualization%5D-D3)
+* [Animaciones](%5BAnimacion%5D-D3)
 
 [FAQ](faq)

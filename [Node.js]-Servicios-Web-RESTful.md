@@ -1,3 +1,11 @@
+### Comandos para iniciar un nuevo proyecto en Express:
+
+1. npm install -g express-generator: esto instala el generador de express
+2. express projectname: esto crea un nuevo proyecto
+3. npm install: instala las dependencias
+4. npm start: inicia el servidor de express
+
+
 En las secciones anteriores se explicó brevemente como crear un servidor web que estuviera en la capacidad de aceptar solicitudes mediante el protocolo `http`. Una capa de abstracción superior estándar la industria son los servicios web [RESTful](https://en.wikipedia.org/wiki/Representational_state_transfer), un estilo arquitectural que define la forma en la que interoperan los sistemas de computadores en internet. A través de RESTful, dos computadores están en la capacidad de compartir recursos web usando un uniforme y predeterminado conjunto de operaciones [stateless](https://en.wikipedia.org/wiki/Stateless_protocol).
 
 Como ya se mencionó, los servicios web RESTful están basados en `http`. De este protocolo se sabe que para lograr la conexión entre dos computadores se requiere de una IP o nombre de dominio y un puerto: `http://<dominio>:<puerto>/`. Cada computador o servidor puede tener a disposición múltiples recursos que se acceden especificando un path y un método de acceso: `<metodo>: http://<dominio>:<puerto>/<resource-id>`. Este path es también conocido como [URI](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) y debe ser único entre todos los recursos disponibles en el servidor.

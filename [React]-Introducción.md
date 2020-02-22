@@ -235,7 +235,7 @@ import Tweets from "./Tweets";
 ReactDOM.render(<Tweets />, document.getElementById("root"));
 ```
 
-## Imprimir varios hijos dependiendo del estado del componente
+## Renderizar varios hijos dependiendo del estado del componente
 
 ```javascript
 import React, { Component } from "react";

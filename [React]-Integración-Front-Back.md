@@ -62,7 +62,7 @@ import Job from "./components/Job";
 ReactDOM.render(<Job/>, document.getElementById("root"));
 
 ```
-- Ejecute el comando `npm start`. Esto iniciará un nuevo servidor web que escucha peticiones en el puerto 3000. Se deberá abrir una nueva ventana del browser con la url `http://localhost:3000/` que mostrará el mensaje "This is a job offer".
+- Ingrese a la carpeta front `cd front` y ejecute el comando `npm start`. Esto iniciará un nuevo servidor web que escucha peticiones en el puerto 3000. Se deberá abrir una nueva ventana del browser con la url `http://localhost:3000/` que mostrará el mensaje "This is a job offer".
 
 - Hasta el momento se tiene un servidor que se está ejecutando en el puerto 3001 y un cliente se está ejecutando en el puerto 3000
 
@@ -114,6 +114,10 @@ render() {
   );
 }
 ```
+
+Dentro de la carpeta front ejecute nuevamente `npm run build`, y en el navegador vaya a `http://locahost:3001`. 
+
+De ahora en adelante, cada vez que haga un cambio en el front, debe ejecutar `npm run build`.
 
 ## Creando una lista de ofertas
 
@@ -204,18 +208,44 @@ renderOffer() {
 
 - Modificar el archivo `Jobs.js`, para traer la lista de ofertas desde una colección en una base de datos MongoDB. 
 
-- Para ello, modifique el back con el fin de tener una ruta de la forma `/offers` que se encargue de retornar al cliente un JSON con el listado de ofertas.
-
-- Inicie creeando un nuevo archivo `routes/offers.js`, así:
+- Para esto cree la conexión con la base de datos, creando en el back un archivo denominado `db/Mongolib.js` con el siguiente contenido:
 
 ```javascript
-router.get('/', function(req, res) {
-  Mongolib.getDatabase(db => {
+var express = require('express');
+var router = express.Router();
+const Mongolib = require("../db/Mongolib");
+
+/* GET home page. */
+router.get('/', function (req, res, next) {
+    Mongolib.getDatabase(db => {
         Mongolib.findDocuments(db, docs => {
             res.send(docs);
         })
     })
-}); 
+});
+
+module.exports = router;
+```
+
+- Agrege la libería `mongodb` al back ejecutando el comando `npm install mongodb`.
+
+- Modifique el back con el fin de tener una ruta de la forma `/offers` que se encargue de retornar al cliente un JSON con el listado de ofertas. Inicie creeando un nuevo archivo `routes/offers.js`, con el siguiente contenido:
+
+```javascript
+var express = require('express');
+var router = express.Router();
+const Mongolib = require("../db/Mongolib");
+
+/* GET home page. */
+router.get('/', function (req, res, next) {
+    Mongolib.getDatabase(db => {
+        Mongolib.findDocuments(db, docs => {
+            res.send(docs);
+        })
+    })
+});
+
+module.exports = router;
 ```
 
 Luego, modifique el archivo `app.js` e incluya estas dos líneas:
@@ -229,7 +259,7 @@ app.use('/offers', offersRouter);
 
 ```
 
-Modifique el archivo `Jobs.js` así:
+- Ahora vaya al front y modifique el archivo `Jobs.js` así:
 
 ```javascript
 import React from 'react';

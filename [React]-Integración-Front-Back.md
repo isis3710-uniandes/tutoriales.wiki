@@ -238,7 +238,7 @@ import Job from "./Job";
 export default class Jobs extends React.Component {
 
   componentDidMount() {
-    const url = "http://localhost:3001/offers";
+    const url = "/offers";
     fetch(url)
       .then(res => {
         return res.json();

@@ -2,6 +2,7 @@
 
 #### HTML
 * [Introducción](%5BHTML%5D-Introducción)
+* [Principales elementos](%5BHTML%5D-Elementos)
 
 #### Bootstrap
 * [Introducción](%5BBootstrap%5D-Introducción)

@@ -4,13 +4,18 @@ HTML es el acrónimo de HyperText Markup Language o lenguaje de marcado hipertex
 
 #### Títulos
 
-Etiquetas desde `<h1>` hasta `<h6>`
+Etiquetas desde `<h1>` hasta `<h6>`.
+
+La etiqueta `<h1>` tiene más jerarquía que la etiqueta `<h6>`
 
 #### Párrafos
 
-Se crean con la etiqueta `<p>`
+Se crean con la etiqueta `<p>`.
 
 #### Listas
+
+`<ul>` para crear listas de viñetas
+
 #### Enlaces
 #### Imágenes
 

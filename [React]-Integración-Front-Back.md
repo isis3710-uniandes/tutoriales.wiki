@@ -2,7 +2,7 @@
 
 - Instale Express generator con el comando `npm install express-generator`
 
-- Ejecute el comando `express --view=pug app-back`. Esto creará una nueva carpeta que contiene la estructura de un nuevo proyecto en express.
+- Ejecute el comando `express app-back`. Esto creará una nueva carpeta que contiene la estructura de un nuevo proyecto en express.
 
 - Ingrese a la carpeta `app-back` y ejecute `npm install` para instalar las dependencias necesarias.
 
@@ -28,13 +28,13 @@ var port = normalizePort(process.env.PORT || '3001');
 
 ## Configuración del front
 
-- Estando dentro de la carpeta `app-back` ejectute el comando `create-react-app front`. Esto crea una nueva carpeta en la que se va a desarrollar el proyecto del front.
+- Estando dentro de la carpeta `app-back` ejectute el comando `npx create-react-app front`. Esto crea una nueva carpeta en la que se va a desarrollar el proyecto del front.
 
 - Borre todo el contenido de la carpeta `front/src`.
 
 - Cree dentro de `front/src` una nueva carpeta denominada `components`.
 
-- Cree un nuevo archivo en `front/src/components` denominado `job.js` e incluya el siguiente código:
+- Cree un nuevo archivo en `front/src/components` denominado `Job.js` e incluya el siguiente código:
 
 ```javascript
 import React from 'react';
@@ -57,7 +57,7 @@ export default class Job extends React.Component {
 import React from "react";
 import ReactDOM from "react-dom";
 
-import Job from "./components/job";
+import Job from "./components/Job";
 
 ReactDOM.render(<Job/>, document.getElementById("root"));
 
@@ -78,7 +78,7 @@ ReactDOM.render(<Job/>, document.getElementById("root"));
 
 ## Ajustando el componente Job
 
-- Cada oferta de trabajo deberá indicar el nombre de la oferta, el nombre de la compañía, el salario ofertado y la ciudad de la oferta. Para ello se debe crear un objeto `state` en  `job.js`, con los siguientes atributos:
+- Cada oferta de trabajo deberá indicar el nombre de la oferta, el nombre de la compañía, el salario ofertado y la ciudad de la oferta. Para ello se debe crear un objeto `state` en `Job.js`, con los siguientes atributos:
 
 ```javascript
 state = {
@@ -89,10 +89,10 @@ state = {
 }
 ```
 
-- Incluya un método `renderState` para que se encargue de formatear los valores de cada uno de los atributos del objeto `state`.
+- Incluya un método `renderOffer` para que se encargue de formatear los valores de cada uno de los atributos del objeto `state`.
 
 ```javascript
-renderState(){
+renderOffer(){
   return (
     <div>
       <h2>{this.state.name}</h2>
@@ -103,13 +103,13 @@ renderState(){
   );
 }
 ```
-- Modifique el método `render` para hacer el llamado al método `renderState`
+- Modifique el método `render` para hacer el llamado al método `renderOffer`
 
 ```javascript
 render() {
   return (
     <div>
-      {this.renderState()}
+      {this.renderOffer()}
     </div>
   );
 }
@@ -117,11 +117,11 @@ render() {
 
 ## Creando una lista de ofertas
 
-- Cree en la carpeta `front/src/components` un archivo denominado `jobsList.js`, con el siguiente código:
+- Cree en la carpeta `front/src/components` un archivo denominado `Jobs.js`, con el siguiente código:
 
 ```javascript
 import React from 'react';
-import Job from "./job";
+import Job from "./Job";
 
 export default class JobsList extends React.Component {
 
@@ -152,18 +152,18 @@ export default class JobsList extends React.Component {
 }
 ```
 
-- Modifique el archivo front/src/index.js así:
+- Modifique el archivo `front/src/index.js` así:
 
 ```javascript
 import React from "react";
 import ReactDOM from "react-dom";
 
-import JobsList from "./components/jobsList";
+import Jobs from "./components/Jobs";
 
-ReactDOM.render(<JobsList/>, document.getElementById("root"));
+ReactDOM.render(<Jobs/>, document.getElementById("root"));
 ```
 
-- En este momento, se deberá estar mostrando en el front dos ofertas. Sin embargo ambas tienen la misma información. Lo ideal es que la información de las ofertas detalladas en el objeto `state` del archivo `jobsList.js` sea la que se muestre en el front. Para ello, modifique el método `render` en `jobsList.js` así:
+- En este momento, se deberá estar mostrando en el front dos ofertas. Sin embargo ambas tienen la misma información. Lo ideal es que la información de las ofertas detalladas en el objeto `state` del archivo `Jobs.js` sea la que se muestre en el front. Para ello, modifique el método `render` en `Jobs.js` así:
 
 ```javascript
 render() {
@@ -177,29 +177,86 @@ render() {
 
 - De este modo, al componente `Job` se le está definiendo una propiedad denominada `offer`, que tiene como valor un objeto en el array `offers` de `state`.
 
-- Modifique el objeto state en el archivo `job.js`, así:
+- Modifique el objeto state en el archivo `Job.js` y el método `renderOffer`, así:
 
 ```javascript
 state = {
-  "name": this.props.offer.name,
-  "company": this.props.offer.company,
-  "salary": this.props.offer.salary,
-  "city":  this.props.offer.city
+  "offer": this.props.offer
 };
+
+//
+
+renderOffer() {
+  return (
+    <div>
+      <h2>{this.state.offer.name}</h2>
+      <h3>{this.state.offer.company}</h3>
+      <h4>{this.state.offer.salary}</h4>
+      <h5>{this.state.offer.city}</h5>
+    </div>
+  );
+}
 ```
 
 - En este caso, los valores para cada uno de los atributos del objeto `state`, se traen de la propiedad `offer` (`this.props.offer`). 
 
 ## Reto
 
-- Modificar el archivo `jobsList.js`, para traer la lista de ofertas desde una colección en una base de datos MongoDB. 
+- Modificar el archivo `Jobs.js`, para traer la lista de ofertas desde una colección en una base de datos MongoDB. 
 
-- Para ello, modifique el back con el fin de tener una ruta de la forma /jobOffers que se encargue de retornar al cliente un JSON con el listado de ofertas.
+- Para ello, modifique el back con el fin de tener una ruta de la forma `/offers` que se encargue de retornar al cliente un JSON con el listado de ofertas.
 
-- Inicie creeando un nuevo endpoint en el archivo `routes/index.js`, así:
+- Inicie creeando un nuevo archivo `routes/offers.js`, así:
 
 ```javascript
-router.get('/jobOffers', function(req, res) {
-  //Obtenga la colección de la BD y retorne un JSON a la vista
+router.get('/', function(req, res) {
+  Mongolib.getDatabase(db => {
+        Mongolib.findDocuments(db, docs => {
+            res.send(docs);
+        })
+    })
 }); 
+```
+
+Luego, modifique el archivo `app.js` e incluya estas dos líneas:
+
+```javascript
+var offersRouter = require("./routes/offers");
+
+//
+
+app.use('/offers', offersRouter);
+
+```
+
+Modifique el archivo `Jobs.js` así:
+
+```javascript
+import React from 'react';
+import Job from "./Job";
+
+export default class Jobs extends React.Component {
+
+  componentDidMount() {
+    const url = "http://localhost:3001/offers";
+    fetch(url)
+      .then(res => {
+        return res.json();
+      }).then(offers => {
+        this.setState({ offers })
+      })
+  }
+
+  state = {
+    "offers": []
+  };
+
+  render() {
+    return (
+      <div>
+        {this.state.offers.map((e, i) => <Job key={i} offer={e} />)}
+      </div>
+    );
+  }
+}
 ```

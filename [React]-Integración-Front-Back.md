@@ -208,23 +208,39 @@ renderOffer() {
 
 - Modificar el archivo `Jobs.js`, para traer la lista de ofertas desde una colección en una base de datos MongoDB. 
 
-- Para esto cree la conexión con la base de datos, creando en el back un archivo denominado `db/Mongolib.js` con el siguiente contenido:
+- Para esto cree la conexión con la base de datos, agregando en el back un archivo denominado `db/Mongolib.js` con el siguiente contenido:
 
 ```javascript
-var express = require('express');
-var router = express.Router();
-const Mongolib = require("../db/Mongolib");
+const MongoClient = require('mongodb').MongoClient;
+const assert = require('assert');
 
-/* GET home page. */
-router.get('/', function (req, res, next) {
-    Mongolib.getDatabase(db => {
-        Mongolib.findDocuments(db, docs => {
-            res.send(docs);
-        })
-    })
-});
+const url = 'mongodb://localhost:27017';
 
-module.exports = router;
+const dbName = 'job';
+
+const client = new MongoClient(url, { useUnifiedTopology: true });
+
+const getDatabase = (callback) => {
+    client.connect(function (err) {
+        assert.equal(null, err);
+        console.log("Connected successfully to server");
+
+        const db = client.db(dbName);
+
+        callback(db, client);
+    });
+}
+
+const findDocuments = function (db, callback) {
+    const collection = db.collection('offers');
+    collection.find({}).toArray(function (err, docs) {
+        assert.equal(err, null);
+        callback(docs);
+    });
+}
+
+exports.getDatabase = getDatabase;
+exports.findDocuments = findDocuments;
 ```
 
 - Agrege la libería `mongodb` al back ejecutando el comando `npm install mongodb`.

@@ -6,17 +6,51 @@ HTML es el acrónimo de HyperText Markup Language o lenguaje de marcado hipertex
 
 Etiquetas desde `<h1>` hasta `<h6>`.
 
+<h1> Este es un título de primer nivel </h1>
+
+<h5> Este es un título de quinto nivel nivel </h5>
+
 La etiqueta `<h1>` tiene más jerarquía que la etiqueta `<h6>`
 
 #### Párrafos
 
 Se crean con la etiqueta `<p>`.
 
+<p>Este es un párrafo</p>
+
 #### Listas
 
-`<ul>` para crear listas de viñetas
+`<ul>` para crear listas de viñetas.
+
+```html
+<ul>
+    <li>Elemento A</li>
+    <li>Elemento B</li>
+    <li>Elemento C</li>
+</ul>
+```
+
+`<ol>` para crear listas ordenadas.
+
+```html
+<ol>
+    <li>Primer elemento</li>
+    <li>Segundo elemento</li>
+    <li>Tercer elemento</li>
+</ol>
+```
+
+`<dl>` para crear listas de definiciones.
+
+```html
+<dl>
+    <dt>Término 1</dt>
+    <dd>Definición del término 1</dd>
+    <dt>Término 2</dt>
+    <dd>Definición del término 2</dd>
+</dl>
+```
 
 #### Enlaces
-#### Imágenes
 
-### Encabezado del documento
+`<a>` para crear enlaces

@@ -204,9 +204,9 @@ renderOffer() {
 
 - En este caso, los valores para cada uno de los atributos del objeto `state`, se traen de la propiedad `offer` (`this.props.offer`). 
 
-## Reto
+## Conexión con una base de datos Mongo
 
-- Modificar el archivo `Jobs.js`, para traer la lista de ofertas desde una colección en una base de datos MongoDB. 
+- El objetivo es modificar el archivo `Jobs.js`, para traer la lista de ofertas desde una colección en una base de datos MongoDB. 
 
 - Para esto cree la conexión con la base de datos, agregando en el back un archivo denominado `db/Mongolib.js` con el siguiente contenido:
 

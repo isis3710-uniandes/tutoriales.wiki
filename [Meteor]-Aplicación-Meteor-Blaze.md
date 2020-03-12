@@ -270,10 +270,10 @@ Meteor.startup(() => {
   if (Profiles.find().count() === 0) {
     console.log("There are no profiles");
     let dummyProfiles = [
-      { name: "Ana Toledo", age: 50 },
-      { name: "Maribel Gómez", age: 40 },
-      { name: "Carlos Torres", age: 60 },
-      { name: "Andrea Cadena", age: 65 },
+      { name: "Mariela Garcia", age: 50 },
+      { name: "Fabio Garcia", age: 40 },
+      { name: "Gustavo Garcia", age: 60 },
+      { name: "Elvia Garcia", age: 65 },
     ];
 
     dummyProfiles.forEach(e => {

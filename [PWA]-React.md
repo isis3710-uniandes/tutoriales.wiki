@@ -100,7 +100,7 @@ Recompile la aplicación para un entorno de producción y visualice los resultad
 
 ### Reto
 
-Usando el api de Marvel (https://developer.marvel.com/) desarrolle una aplicación en React que mueste información sobre los personales de marvel (https://gateway.marvel.com:443/v1/public/characters?).
+Usando el api de Marvel (https://developer.marvel.com/) desarrolle una aplicación en React que mueste información sobre los personajes de marvel (https://gateway.marvel.com:443/v1/public/characters?).
 
 Recuerde que en la URL del endpoint debe pasar 3 parámetros:
 

@@ -48,6 +48,10 @@
 #### PWA
 * [PWA con Angular](%5BPWA%5D-Angular)
 * [PWA con React](%5BPWA%5D-React)
+------
+#### Testing
+* [Testing en React](%5BTesting%5D-Testing-in-React)
+
 
 #### Visualization
 * [Visualization](%5BVisualization%5D-D3)

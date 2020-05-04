@@ -156,3 +156,54 @@ it("Checkbox status and label changes when clicked", () => {
 });
 ```
 
+## Reto No. 1
+
+Probar el comportamiento de un componente denominado Like. Este componente está conformado por: (i) un párrafo que muestra el número de likes de una publicación en el formato "Likes: 0"; (ii) un botón "Likes" que incrementa en 1 el número de likes; y (iii) un botón "Dislike" que decrementa en 1 el número de likes. 
+
+Este es el código del componente:
+
+```
+import React, { Component } from "react";
+
+class Button extends Component {
+  state = {
+    likes: 0,
+  };
+
+  handleIncrement = () => {
+    this.setState({ likes: this.state.likes + 1 });
+  };
+
+  handleDecrement = () => {
+    this.setState({ likes: this.state.likes - 1 });
+  };
+
+  render() {
+    return (
+      <div>
+        <p>Likes: {this.state.likes}</p>
+        <button id="increment" onClick={this.handleIncrement}>
+          Like
+        </button>
+        <button id="decrement" onClick={this.handleDecrement}>
+          {" "}
+          Dislike
+        </button>
+      </div>
+    );
+  }
+}
+
+export default Button;
+```
+
+### Pruebas
+
+Pruebe lo siguiente:
+
+1. Que por defecto, el componente muestra en el párrafo el valor "Likes: 0"
+2. Que cuando se hace clic en el botón `Like`, el número de likes se incremente en uno
+3. Que cuando se hace clic en el botón `Dislike` el número de likes se decrementa en uno
+
+
+

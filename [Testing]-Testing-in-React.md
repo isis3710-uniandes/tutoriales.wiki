@@ -123,10 +123,15 @@ afterEach(() => {
   container = null;
 });
 
-it("Defaults to Inactive label", () => {
-  const label = container.querySelector("label");
-  expect(label.textContent).toBe("Inactive");
+describe("Testing Checkbox component", () => {
+
+	it("Defaults to Inactive label", () => {
+	  const label = container.querySelector("label");
+	  expect(label.textContent).toBe("Inactive");
+	});
+
 });
+
 ```
 
 Ejecute la prueba con `npm test`.
@@ -134,6 +139,7 @@ Ejecute la prueba con `npm test`.
 La siguiente prueba verifica que el checkbox esté desmarcado por defecto:
 
 ```
+//...
 it("Checkbox inactive by default", () => {
   const checkbox = container.querySelector("input");
   expect(checkbox.checked).toBe(false);

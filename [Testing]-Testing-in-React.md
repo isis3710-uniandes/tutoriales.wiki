@@ -165,7 +165,7 @@ Este es el código del componente:
 ```
 import React, { Component } from "react";
 
-class Button extends Component {
+class Like extends Component {
   state = {
     likes: 0,
   };
@@ -194,7 +194,7 @@ class Button extends Component {
   }
 }
 
-export default Button;
+export default Like;
 ```
 
 ### Pruebas

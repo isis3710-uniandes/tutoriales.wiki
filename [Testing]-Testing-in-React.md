@@ -197,7 +197,7 @@ class Like extends Component {
 export default Like;
 ```
 
-### Pruebas
+### Retos
 
 Pruebe lo siguiente:
 

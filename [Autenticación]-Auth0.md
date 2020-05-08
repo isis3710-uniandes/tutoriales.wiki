@@ -24,7 +24,10 @@ Se debe permitir a React que redireccione el navegador de forma automática teni
 
 
 ```javascript
-npm install react-router-dom @auth0/auth0-spa-js
+// src/utils/history.js
+
+import { createBrowserHistory } from "history";
+export default createBrowserHistory();
 ```
 
 ### React wrapper 

@@ -54,10 +54,6 @@ const ul = canvas.append("ul");
 data.forEach(d => ul.append("li").text(d.name));
 ```
 
-### Reto No. 1
-
-A partir de la constante data del ejemplo anterior, construya una tabla para visualizar los datos. La tabla debe contener encabezado y cuerpo. 
-
 ### Data binding
 
 ```javascript
@@ -98,9 +94,6 @@ svg.append("rect")
 
 ```
 
-### Reto No. 2
-
-Uniendo los conceptos de data binding y figuras geométricas, cree una gráfica de barras. Cada barra representa una persona y la altura representa la edad.
 
 ## Barras con ejes
 
@@ -159,7 +152,8 @@ g.append("g")
 
 ```
 
-### Reto No. 3
+
+### Reto No. 1
 
 A partir de los datos de [este json](https://gist.githubusercontent.com/josejbocanegra/d3b9e9775ec3a646603f49bc8d3fb90f/raw/3a39300c2a2ff8644a52e22228e900251ec5880a/population.json), usar la librería d3 para crear una gráfica de barras horizontales, que en el eje x represente el número de refugiados y en el eje y el pais de procedencia.
 
@@ -172,7 +166,7 @@ d3.json("url").then(data => {
 ```
 
 
-### Reto No. 4
+### Reto No. 2
 
 A partir de los datos de [este json](https://gist.githubusercontent.com/josejbocanegra/000e838b77c6ec8e5d5792229c1cdbd0/raw/83cd9161e28e308ef8c5363e217bad2b6166f21a/countries.json), usar la librería d3 para crear una gráfica con las siguientes características:
 

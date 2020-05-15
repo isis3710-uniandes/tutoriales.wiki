@@ -23,8 +23,13 @@ d3.select("#start").on("click", function () {
 });
 ```
 
-Reto 1: incluir un botón "Reset" que deje el cuadrado en la posición inicial
+### Botón para resetear
 
+```
+d3.select("#reset").on("click", function () {
+  rectangle.transition().attr("x", 50);
+});
+```
 
 ### Cambio de tamaño
 
@@ -57,10 +62,6 @@ d3.select("#reset").on("click", function () {
 });
 ```
 
-
-Reto 2: incluir un botón "Reset" que deje el cuadrado en la posición inicial con el tamaño inicial
-
-
 ### Cambio de opacidad
 
 ```javascript
@@ -92,8 +93,6 @@ d3.select("#reset").on("click", function () {
         .attr("x", 50);
 });
 ```
-
-Reto 3: crear una animación para un círculo en el que cambie de tamaño, de posición y color.
 
 ### Delay en el inicio de la transición
 
@@ -159,7 +158,6 @@ d3.select("#reset").on("click", function () {
         .attr("x", 50);
 });
 ```
-
 
 ### Easing
 
@@ -241,22 +239,20 @@ d3.select("#reset").on("click", function () {
 });
 ```
 
-Reto 4: hacer una gráfica de barras, en la que el eje x represente a cada ciudad dentro del arreglo data, y la altura de la barra sea el dato w2005. Incluya un botón y una transición para que se tomen como referencia los dato w2006. En la transición cambie el color de las barras.
+Reto No. 1: hacer una gráfica de barras, en la que el eje x represente a cada ciudad dentro del arreglo `data`, y la altura de la barra sea el dato `index2005`. Incluya un botón y una transición para que se tome como referencia el dato `index2006`. En la transición cambie el color de las barras.
 
 ```javascript
 const data = [
-    { name: "Medellín", w2005: 3, w2006: 33 },
-    { name: "Cali", w2005: 39, w2006: 45 },
-    { name: "Bogotá", w2005: 7, w2006: 31 },
-    { name: "Pereira", w2005: 35, w2006: 36 },
-    { name: "Bucaramanga", w2005: 16, w2006: 23 },
-    { name: "Cúcuta", w2005: 45, w2006: 45 },
-    { name: "Armenia", w2005: 6, w2006: 16 }
+    { name: "Medellín", index2005: 3, index2006: 33 },
+    { name: "Cali", index2005: 39, index2006: 45 },
+    { name: "Bogotá", index2005: 7, index2006: 31 },
+    { name: "Pereira", index2005: 35, index2006: 36 },
+    { name: "Bucaramanga", index2005: 16, index2006: 23 },
+    { name: "Cúcuta", index2005: 45, index2006: 45 },
+    { name: "Armenia", index2005: 6, index2006: 16 }
 ];
 ```
-
-Reto 5: incluya la gráfica y la animación como un componente de React.
-
+Reto No. 2: incluya la gráfica y la animación como un componente de React.
 
 La visualización del componente la puede hacer de la siguiente forma:
 

@@ -16,7 +16,7 @@ const rectangle = svg.append("rect")
     .attr("width", 50)
     .attr("height", 50);
 
-d3.select("#canvas").on("click", function () {
+d3.select("#start").on("click", function () {
     rectangle
         .transition()
         .attr("x", 250);

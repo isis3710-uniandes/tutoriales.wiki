@@ -257,22 +257,25 @@ Reto No. 2: incluya la gráfica y la animación como un componente de React.
 La visualización del componente la puede hacer de la siguiente forma:
 
 ```javascript
+import React, { Component } from "react";
+import * as d3 from "d3";
 
-componentDidMount() {
-    const data = [2, 4, 2, 6, 8]
-    this.drawChart(data)
+class Animation extends Component {
+  componentDidMount() {
+    const data = [2, 4, 2, 6, 8];
+    this.drawChart(data);
+  }
+
+  drawChart(data) {
+    const canvas = d3.select(this.refs.canvas);
+  }
+
+  render() {
+    return <div ref="canvas"></div>;
+  }
 }
 
-drawChart(data) {
-    const svg = d3.select(this.refs.canvas)
-    //código de la gráfica
-}
-
-render() {
-        return (
-            <div ref="canvas">
-
-            </div>
-        );
-    }
+export default Animation;
 ```
+
+Recuerde instalar la librería como dependencia del proyecto con el comando `npm install d3`

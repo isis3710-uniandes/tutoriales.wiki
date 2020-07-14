@@ -1,6 +1,9 @@
 [Home](home)
 
 #### HTML
+* [Configuración del ambiente de trabajo](Configuracion)
+
+#### HTML
 * [Introducción](%5BHTML%5D-Introducción)
 * [Principales elementos](%5BHTML%5D-Elementos)
 

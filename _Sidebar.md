@@ -1,6 +1,6 @@
 [Home](home)
 
-#### HTML
+#### Configuración ambiente
 * [Configuración del ambiente de trabajo](Configuracion)
 
 #### HTML

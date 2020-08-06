@@ -6,7 +6,7 @@
 
 #### HTML
 
-- [Principales elementos](%5BHTML%5D-Elementos)
+- [Recursos sobre html](HTML)
 
 #### CSS
 

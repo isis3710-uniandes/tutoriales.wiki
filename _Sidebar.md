@@ -10,8 +10,7 @@
 
 #### CSS
 
-- [CSS 1](%5BCSS%5D-1)
-- [CSS 2](%5BCSS%5D-2)
+- [Recursos sobre CSS](CSS)
 
 #### Bootstrap
 

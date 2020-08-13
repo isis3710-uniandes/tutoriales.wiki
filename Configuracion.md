@@ -8,3 +8,5 @@ Para realizar los diferentes tutoriales de este curso, se propone la siguiente c
 * En VSCode instale las extensiones:
     * Prettier - Code formatter by Esben Petersen
     * Simple React Snippets by Burkle Holland
+    * Bracket Pair Colorizer by CoenraadS
+    * Live Server by Ritwick Dey

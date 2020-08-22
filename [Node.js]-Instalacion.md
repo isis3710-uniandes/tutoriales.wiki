@@ -2,18 +2,18 @@
 
 ##  Node.js
 
-Primero instalamos Node.js https://nodejs.org/en/ 
+Instalamos [Node.js](https://nodejs.org/en/)
 
-Seleccionamos la versión que dice _**“Recommended for most users”**_. La diferencia entre LTS (Long Term Support) y la Actual, es que la versión LTS tiene por lo menos soporte durante 16 meses, mientras que la versión Actual solo tiene soporte durante 8 meses con features y actualizaciones siendo realizadas constantemente. Por lo cual, se considera mejor utilizar la versión LTS cuando se quiere una aplicación estable y escoger la versión Actual cuando se pueda actualizar la app constantemente o solo vayan a utilizar Node.js en las herramientas del front-end. 
+Seleccionamos la versión que dice _**“LTS - Recommended for most users”**_. La diferencia entre una versión _LTS_ (Long Term Support) y una _Actual_, es que la versión LTS tiene por lo menos soporte durante 16 meses, mientras que la versión Actual solo tiene soporte durante 8 meses con features y actualizaciones constantes. Por lo cual, se considera mejor utilizar la versión LTS. 
 
-Procedemos con la instalación de Node.js **muy importante añadir Node.js a las variables de entorno, esta es una opción que viene en el instalador. Si no lo hicieron se añade como cualquier otra variable de entorno dependiendo en donde hayan instalado Node.**
+Procedemos con la instalación de Node.js. Es importante añadir Node.js al PATH en las variables de entorno. Esta es una opción que viene en el instalador. Si no lo hicieron durante la intalación, se añade como cualquier otra variable de entorno dependiendo en donde hayan instalado Node.
 
-Realizamos el siguiente comando en cualquier command prompt: _**"node -v”**_ si aparece la versión de Node, habremos instalado correctamente Node.js. Con la instalación de Node.js habremos también instalado npm, que puede ser verificado con la línea _**“npm -v"**_. En caso de no ver la versión y haber seguidos todos los pasos, reiniciamos el computador.
+Ejecutamos el siguiente comando en cualquier command prompt: _**"node -v”**_ si aparece la versión de Node, habremos instalado correctamente Node.js. Con la instalación de Node.js habremos también instalado el gestor de paquetes `npm`, que puede ser verificado con la línea _**“npm -v"**_.
 
 ![Node -v](https://i.imgur.com/646gws0.png)
 
 ```diff
-! Nota: Por recomendación del curso se recomienda utilizar Yarn y no npm (Yarn es de Facebook y React también, entonces tienen mejor compatibilidad). 
+! Nota: Tmbién se puede utilizar Yarn en lugar de npm.
 ```
 _**Instalamos las dependencias de prettier y eslint (esto se hace por cada proyecto, para esto se paran en la carpeta root del proyecto y abren una terminal ahí)**_
 

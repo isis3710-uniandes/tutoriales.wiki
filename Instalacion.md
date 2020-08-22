@@ -1,6 +1,6 @@
 # Instalación Node.js, ESLint y Prettier
 
-* Node.js
+##  Node.js
 
 Primero instalamos Node.js https://nodejs.org/en/ 
 

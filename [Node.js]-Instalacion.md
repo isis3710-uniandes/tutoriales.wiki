@@ -15,22 +15,23 @@ Ejecutamos el siguiente comando en cualquier command prompt: _**"node -v”**_ s
 ```diff
 ! Nota: Tmbién se puede utilizar Yarn en lugar de npm.
 ```
-_**Instalamos las dependencias de prettier y eslint (esto se hace por cada proyecto, para esto se paran en la carpeta root del proyecto y abren una terminal ahí)**_
+Instalamos las dependencias de prettier y eslint. Esto se hace por cada proyecto. Para esto se paran en la carpeta root del proyecto y abren una terminal.
 
-Para npm: En el proyecto que deseamos instalar ESLint, corremos _**“npm i prettier eslint-config-prettier –save-dev” **_
+* Para npm: en el proyecto que deseemos instalar ESLint, ejecutamos _**“npm i prettier eslint-config-prettier –save-dev” **_
 
-Para Yarn: En el proyecto que deseamos instalar ESLint, corremos _**“yarn add --dev prettier eslint-config-prettier”**_
+* Para Yarn: en el proyecto que deseamos instalar ESLint, ejecutamos _**“yarn add --dev prettier eslint-config-prettier”**_
 
-## Instalación ESLint para Visual Studio Code (Errores o warnings señalados en el código)
+## Instalación ESLint para Visual Studio Code
 
 Abrimos el Marketplace de Visual studio code
 
 ![market place](https://i.imgur.com/NXvrycQ.png)
 
-Buscamos ESLint (de dirk baeumer) y lo instalamos
-Ahora en nuestra carpeta del proyecto (en root) creamos un archivo **_“.eslintrc.json”_** , en este archivo van las configuraciones de eslint.
+Buscamos ESLint v. 2.1.8 (de Dirk Naeumer) y lo instalamos.
 
-Aunque se pueden añadir muchas configuraciones, una configuración utilizada en el curso es la siguiente:
+Ahora en nuestra carpeta del proyecto (en root) creamos un archivo denominado **_“.eslintrc.json”_**. En este archivo van las configuraciones de eslint.
+
+Aunque se pueden añadir varias configuraciones, una configuración recomendada es la siguiente:
 
 ```
 {
@@ -61,10 +62,10 @@ Aunque se pueden añadir muchas configuraciones, una configuración utilizada en
 
 ```
 
-Dado el caso en que utilicen mac, deberán cambiar la línea **linebreak-style**  donde dice **windows **a **unix**.
+Dado el caso en que utilicen MacOS, deberán cambiar el valor de atributo **linebreak-style** de **windows** a **unix**.
 
 ```diff
-+ Importante: Reiniciamos VS code. A veces no es necesario pero algunas veces falla por este motivo por lo cual es mejor hacerlo. El plugin del Marketplace se queda para siempre, las direcciones de npm y yarn se tienen que hacer por cada proyecto (a menos que lo instalen global, sin embargo, muchos proyectos tienen diferentes ESLint y prettier diferentes por lo cual no es recomendado).
++ Importante: Reiniciamos VS code. El plugin del Marketplace permanece en el IDE, no obstante los comandos para npm o yarn se tienen que hacer por cada proyecto (a menos que lo instalen global, sin embargo, muchos proyectos tienen diferentes ESLint y prettier diferentes por lo cual no es recomendado).
 ```
 
 ## Instalación prettier para Visual Studio Code (Identación y beautify del código)

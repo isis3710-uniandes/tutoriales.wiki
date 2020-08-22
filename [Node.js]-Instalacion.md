@@ -19,7 +19,7 @@ Instalamos las dependencias de prettier y eslint. Esto se hace por cada proyecto
 
 * Para npm: en el proyecto que deseemos instalar ESLint, ejecutamos _**“npm i prettier eslint-config-prettier –save-dev” **_
 
-* Para Yarn: en el proyecto que deseamos instalar ESLint, ejecutamos _**“yarn add --dev prettier eslint-config-prettier”**_
+* Para Yarn: en el proyecto que deseamos instalar ESLint, ejecutamos _**“yarn add --dev prettier eslint-config-prettier” **_
 
 ## Instalación ESLint para Visual Studio Code (Marcado de errores)
 

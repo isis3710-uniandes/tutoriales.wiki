@@ -21,7 +21,7 @@ Instalamos las dependencias de prettier y eslint. Esto se hace por cada proyecto
 
 * Para Yarn: en el proyecto que deseamos instalar ESLint, ejecutamos _**“yarn add --dev prettier eslint-config-prettier”**_
 
-## Instalación ESLint para Visual Studio Code
+## Instalación ESLint para Visual Studio Code (Marcado de errores)
 
 Abrimos el Marketplace de Visual studio code
 
@@ -68,16 +68,15 @@ Dado el caso en que utilicen MacOS, deberán cambiar el valor de atributo **line
 + Importante: Reiniciamos VS code. El plugin del Marketplace permanece en el IDE, no obstante los comandos para npm o yarn se tienen que hacer por cada proyecto (a menos que lo instalen global, sin embargo, muchos proyectos tienen diferentes ESLint y prettier diferentes por lo cual no es recomendado).
 ```
 
-## Instalación prettier para Visual Studio Code (Identación y beautify del código)
-
+## Instalación prettier para Visual Studio Code (Identación y _beautify_ del código)
 
 1. Abrimos el marketplace de visual studio code
 
 ![Market place](https://i.imgur.com/GCZeX4G.png)
 
-2. Buscar prettier e instalarlo (Prettier – Code formatter)
+2. Buscar Prettier e instalarlo (Prettier – Code formatter)
 
-3. Poner prettier como default formatter.
+3. Poner Prettier como default formatter.
 
 Para esto oprimimos Ctrl/cmd + shift + p -> Buscamos “Settings” y seleccionamos la opción: Preferences: Open Settings (JSON).
 
@@ -97,7 +96,7 @@ Poner las siguientes líneas de código
 
 ```
 
-El editor.defaultFormatter aplicará para todos los lenguajes, si quieren poner lenguaje por lenguaje los ponen entre brackets tal y como esta javascript ([html], [css], etc…)
+El editor.defaultFormatter aplicará para todos los lenguajes. Si quieren poner lenguaje por lenguaje los ponen entre brackets: ([html], [css], etc…)
 
 Para identar cada vez que se guarde un archivo se realiza lo siguiente: 
 
@@ -125,7 +124,7 @@ En este archivo van las configuraciones de prettier, para efectos del curso una 
 ```
 
 ```diff
-+ Importante: Reiniciamos VS code. A veces no es necesario pero algunas veces falla por este motivo por lo cual es mejor hacerlo. El plugin del Marketplace se queda para siempre, las direcciones de npm y yarn se tienen que hacer por cada proyecto (a menos que lo instalen global, sin embargo, muchos proyectos tienen diferentes ESLint y prettier diferentes por lo cual no es recomendado).
++ Importante: Reiniciamos VS code.
 ```
 
 Si hicieron todo el procedimiento correcto, podrán ver errores en los archivos javascript del proyecto y al hacer CTRL/CMD + SHIFT + F verán como se reorganiza su código o al guardarlo. 

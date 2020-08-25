@@ -40,7 +40,7 @@ Sin embargo, en Javascript, los console.log() se ven de la siguiente manera:
 ![Console.log() asincrónico](https://imgur.com/tuYiZaO.png)
 
 La asincronía puede llegar a tener varios beneficios, como el desempeño de la aplicación. Sin embargo, puede ser desastrosa si no se maneja debidamente. En el anterior caso, nunca hubiéramos recibido correctamente el valor de **x**, pues este es retornado (en este caso imprimido) antes de que se obtenga la información del servicio externo.
-Para arreglar el anterior problema, existen 3 soluciones distintas. Por simplicidad, los llamaremos opción _**callback**_, opción_ **Promise **_y opción _**async/await**_.
+Para arreglar el anterior problema, existen 3 soluciones distintas. Por simplicidad, los llamaremos opción _**callback**_, opción _**Promise**_ y opción _**async/await**_.
 Las tres soluciones hacen exactamente lo mismo. Sin embargo, se han creado distintas notaciones para resolver el error del ejemplo anteriormente mencionado (Siendo callback el más viejo y async/await el más nuevo).
 
 # Opción Callback
@@ -52,8 +52,8 @@ En esta opción pasaremos una función como parámetro a otra función, para lue
 
 Se cambiaron varias partes del código, entonces veamos qué significa cada parte cambiada y la nueva función _**callback**_
 
-1. La función externa, en este caso _**start()**_, recibe un nuevo argumento(parámetro) llamado _**callback **_(este parámetro se puede llamar como se desee, pero por notación y simplicidad es mejor llamarlo así). 
-2. La función _**callback**_ que pasamos como parámetro llama de vuelta el valor_** x **_
+1. La función externa, en este caso _**start()**_, recibe un nuevo argumento(parámetro) llamado _**callback**_(este parámetro se puede llamar como se desee, pero por notación y simplicidad es mejor llamarlo así). 
+2. La función _**callback**_ que pasamos como parámetro llama de vuelta el valor _**x**_
 3. Recibimos el llamado de la función como parámetro (en Javascript es posible que las funciones tengan funciones como argumentos y pueden ser retornadas por otra función). En este caso recibimos un solo parámetro del _**callback**_ del paso 2, que fue _**x**_ (ahora llamado _**res**_) e imprimimos el valor. 
 
 Ahora bien, el _**console.log(“Terminado” , x)**_ sigue sin estar sincrónico, por lo cual este se imprimirá antes de  _**res**_ ¿Significa esto que está mal? **No**, nuestro objetivo es obtener la información del servicio externo y retornar ese valor. Ya que tenemos la información en _**res**_, podemos hacer lo que queramos con la información obtenida.
@@ -83,7 +83,7 @@ prepararPasta(pastaHecha => {
 
 # Opción promesas
 
-Para evitar el _**callback hell**_, se utilizan **promesas**. Esta opción es distinta en donde se **crea una promesa y se** **retorna una promesa** cuando todo el código termine, sin embargo, tiene la misma lógica del callback por dentro. La creación de una promesa recibe dos argumentos, _**resolve y reject**_, aunque estos dos nombres pueden variar lo importante es su significado. El primer parámetro sirve como _**callback **_cuando la promesa fue cumplida satisfactoriamente y el segundo cuando ocurrió un error. Es decir, o recibimos un value o recibimos un error.
+Para evitar el _**callback hell**_, se utilizan **promesas**. Esta opción es distinta en donde se **crea una promesa y se** **retorna una promesa** cuando todo el código termine, sin embargo, tiene la misma lógica del callback por dentro. La creación de una promesa recibe dos argumentos, _**resolve y reject**_, aunque estos dos nombres pueden variar lo importante es su significado. El primer parámetro sirve como _**callback**_ cuando la promesa fue cumplida satisfactoriamente y el segundo cuando ocurrió un error. Es decir, o recibimos un value o recibimos un error.
 Para crear una promesa solo debemos tener la siguiente sintaxis
 
 ```
@@ -168,15 +168,15 @@ Con el ejercicio de la pasta
 
 # ¿Qué es asíncrono y qué no?
 
-* Las funciones de alto nivel son síncronas: Funciones que obtienen funciones como argumento y utilizan las funciones recibidas o retornan una función.
-Las funciones que son aceptadas como argumento son funciones callback.
+* Las funciones de alto nivel son _**síncronas**_ : Funciones que obtienen funciones como argumento y utilizan las funciones recibidas o retornan una función.
+Las funciones que son aceptadas como argumento son funciones _**callback**_.
 Funciones de alto nivel que ya deberían conocer: if, for, forEach, while, funciones sobre arrays (.map, .reduce, .sort, etc..). Para más información sobre funciones de alto nivel: http://web.archive.org/web/20120828191718/http://www.spheredev.org/wiki/Higher-order_programming_in_JavaScript
 
 Las funciones de alto nivel son un aspecto de programación funcional:
 http://www.slideshare.net/tmont/introduction-to-functional-programming-in-javascript
 
-* Los llamados a servicios externos son asíncronos (todos los llamados de peticiones HTTP como Ajax, fetch, módulo HTTP de angular, etc…)
+* Los llamados a servicios externos son _**asíncronos**_ (todos los llamados de peticiones HTTP como Ajax, fetch, módulo HTTP de angular, etc…)
 
-* Los llamados a bases de datos (aunque las bases de datos sean locales) son asíncronos. MongoDB maneja las promesas por nosotros (retornando promesas por cada llamado), pero aún así no deja de ser asíncrono.
+* Los llamados a bases de datos (aunque las bases de datos sean locales) son _**asíncronos**_ . MongoDB maneja las promesas por nosotros (retornando promesas por cada llamado), pero aún así no deja de ser asíncrono.
 
 

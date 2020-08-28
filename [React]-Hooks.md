@@ -30,3 +30,14 @@ function App() {
 
 export default App;
 ```
+
+Cree un archivo `src/index.js` con el siguiente contenido:
+
+```javascript
+import React from "react";
+import ReactDOM from "react-dom";
+
+import App from "./app";
+
+ReactDOM.render(<App />, document.getElementById("root"));
+```

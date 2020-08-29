@@ -1,14 +1,14 @@
 ## Hooks en React
 
-Para crear una aplicación con react use el comando `npx create-react-app my-app`
+Los hooks en React son una aproximación para reducir la complejidad que implica el crear componentes como parte de funciones. 
 
-Si usa VS Code, instalar la extensión Simple React Snippets (by Burke Holland)
+Los dos hooks más útiles son State y Effect, los cuales los abordaremos en las siguientes secciones.
 
 ## Componente como una función
 
-Borre todo el contenido de la carpeta `src`.
+Para usar los hooks, los componentes los escribiremos no como clases sino como funciones. 
 
-Cree un archivo `src/app.js` con el siguiente contenido:
+Cree un nuevo proyecto, borre todo el contenido de la carpeta `src` y cree un archivo `src/app.js` con el siguiente contenido:
 
 ```javascript
 import React, { useState } from "react";

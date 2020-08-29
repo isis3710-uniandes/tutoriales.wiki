@@ -14,21 +14,27 @@ Cree un archivo `src/app.js` con el siguiente contenido:
 import React, { useState } from "react";
 
 function App() {
-  let [name, setName] = useState("Maria");
+  let [author, setAuthor] = useState("John Doe");
+  let [content, setContent] = useState("React is a JS library for UI");
+  let [likes, setLikes] = useState(25);
 
   let handleClick = () => {
-    setName("Juan");
+    setLikes((likes = likes + 1));
   };
 
   return (
     <div>
-      <h1>Hola mundo {name}</h1>
-      <button onClick={handleClick}>Saludar</button>
+      <h1>Post</h1>
+      <h2>Author: {author}</h2>
+      <h2>Content: {content}</h2>
+      <h2>Likes: {likes}</h2>
+      <button onClick={handleClick}>Like</button>
     </div>
   );
 }
 
 export default App;
+
 ```
 
 Cree un archivo `src/index.js` con el siguiente contenido:

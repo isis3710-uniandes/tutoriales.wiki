@@ -1,8 +1,8 @@
 ## Hooks en React
 
-Los hooks en React son una aproximación para reducir la complejidad que implica el crear componentes como parte de funciones. 
+Los hooks en React son una aproximación para reducir la complejidad que implica el crear componentes como clases. 
 
-Los dos hooks más útiles son State y Effect, los cuales los abordaremos en las siguientes secciones.
+Los dos hooks más útiles son _State_ y _Effect_, los cuales los abordaremos en las siguientes secciones.
 
 ## Componente como una función
 
@@ -42,6 +42,10 @@ import App from "./app";
 
 ReactDOM.render(<App />, document.getElementById("root"));
 ```
+
+En el ejemplo, a diferencia de los componentes basados en clases, no tenemos un objeto state, sino que usamos dos variables que son las que devuelven el hoot useState. La primera variable representa aquella en la que almacenaremos el estado, y la segunda es una función que se invoca para modificar el valor de ese estado. _setState_ recibe como parámetro el valor inicial del estado. 
+
+Como pueden observar en el ejemplo, ya no es necesario el uso de operador `this.state` para obtener el valor de un estado; simplemente con referenciar a la variable tenemos acceso al valor del estado. 
 
 ## Renderizado condicional
 

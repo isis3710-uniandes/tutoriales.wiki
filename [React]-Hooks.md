@@ -47,3 +47,34 @@ import App from "./app";
 
 ReactDOM.render(<App />, document.getElementById("root"));
 ```
+
+## Renderizado condicional
+
+```javascript
+import React, { useState } from "react";
+
+function App() {
+  let [author, setAuthor] = useState("John Doe");
+  let [content, setContent] = useState("React is a JS library for UI");
+  let [likes, setLikes] = useState(25);
+
+  let handleClick = () => {
+    setLikes((likes = likes + 1));
+  };
+
+  let renderLikes = () => (likes === 0 ? "Give us a like" : likes);
+
+  return (
+    <div>
+      <h1>Post</h1>
+      <h2>Author: {author}</h2>
+      <h2>Content: {content}</h2>
+      <h2>Likes: {renderLikes()}</h2>
+      <button onClick={handleClick}>Like</button>
+    </div>
+  );
+}
+
+export default App;
+```
+

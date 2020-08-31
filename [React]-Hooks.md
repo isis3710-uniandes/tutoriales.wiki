@@ -108,3 +108,75 @@ function App() {
 
 export default App;
 ```
+
+## Renderizar varios hijos dependiendo del estado del componente padre
+
+Componente Tweets: `src/tweets.js`:
+
+```javascript
+import React, { useState } from "react";
+import { Button, Form } from "react-bootstrap";
+
+import Tweet from "./tweet";
+
+function Tweets() {
+  let [tweets, setTweets] = useState([
+    {
+      author: "John Doe",
+      content: "React is a JS library for UI",
+      likes: 0,
+      tags: ["tag1", "tag2", "tag3"],
+      id: 1,
+    },
+    {
+      author: "Annie Hall",
+      content: "React is a JS library for UI",
+      likes: 20,
+      tags: ["tag1", "tag2", "tag3"],
+      id: 2,
+    },
+    {
+      author: "Albert Roger",
+      content: "React is a JS library for UI",
+      likes: 25,
+      tags: ["tag1", "tag2", "tag3"],
+      id: 3,
+    },
+  ]);
+
+  let renderTweets = () => {
+    return tweets.map((item, i) => (
+      <div>
+        <Tweet key={i + 1} data={item} />
+      </div>
+    ));
+  };
+
+  return (
+    <div className="p-4">
+      {renderTweets()}
+    </div>
+  );
+}
+
+export default Tweets;
+```
+
+Componente Tweet: `src/tweet.js`:
+
+```javascript
+import React from "react";
+import { Card } from "react-bootstrap";
+
+function Tweet(props) {
+  return (
+    <Card style={{ width: "18rem" }}>
+      <Card.Body>
+        <Card.Title>{props.data.author}</Card.Title>
+        <Card.Text>{props.data.content}</Card.Text>
+      </Card.Body>
+    </Card>
+  );
+}
+
+export default Tweet;

@@ -62,7 +62,7 @@ http://www.slideshare.net/tmont/introduction-to-functional-programming-in-javasc
 
 * Los llamados a bases de datos (aunque las bases de datos sean locales) son _**asíncronos**_ . MongoDB maneja las promesas por nosotros (retornando promesas por cada llamado), pero aún así no deja de ser asíncrono.
 
-* Los llamados a eventos de usuario. Por ejemplo un click, ya que no sabemos cuando ocurrirá. Por esto en Javascript puro añadimos un eventListener y añadimos una función callback
+* Los llamados a eventos de usuario son _**asíncronos**_ . Por ejemplo un click, ya que no sabemos cuando ocurrirá. Por esto en Javascript puro añadimos un eventListener y añadimos una función callback
 ```
 document.getElementById('button').addEventListener('click', () => {
   //item clicked

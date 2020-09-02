@@ -43,6 +43,33 @@ La asincronía puede llegar a tener varios beneficios, como el desempeño de la 
 Para arreglar el anterior problema, existen 3 soluciones distintas. Por simplicidad, los llamaremos opción _**callback**_, opción _**Promise**_ y opción _**async/await**_.
 Las tres soluciones hacen exactamente lo mismo. Sin embargo, se han creado distintas notaciones para resolver el error del ejemplo anteriormente mencionado (Siendo callback el más viejo y async/await el más nuevo).
 
+# ¿Qué es asíncrono y qué no? 
+
+Antes de ver las opciones de cómo volver código asíncrono en código síncrono, veamos qué es síncrono en Javascript y qué no
+
+* Las funciones de alto nivel son _**síncronas**_ : Funciones que obtienen funciones como argumento y utilizan las funciones recibidas o retornan una función.
+Las funciones que son aceptadas como argumento son funciones _**callback**_.
+Funciones de alto nivel que ya deberían conocer: if, for, forEach, while, funciones sobre arrays (.map, .reduce, .sort, etc..). Para más información sobre funciones de alto nivel: http://web.archive.org/web/20120828191718/http://www.spheredev.org/wiki/Higher-order_programming_in_JavaScript
+
+```diff
+! Nota: Las funciones de alto nivel son un aspecto de programación funcional:
+http://www.slideshare.net/tmont/introduction-to-functional-programming-in-javascript
+```
+
+
+
+* Los llamados a servicios externos son _**asíncronos**_ (todos los llamados de peticiones HTTP como Ajax, fetch, módulo HTTP de angular, etc…)
+
+* Los llamados a bases de datos (aunque las bases de datos sean locales) son _**asíncronos**_ . MongoDB maneja las promesas por nosotros (retornando promesas por cada llamado), pero aún así no deja de ser asíncrono.
+
+* Los llamados a eventos de usuario. Por ejemplo un click, ya que no sabemos cuando ocurrirá. Por esto en Javascript puro añadimos un eventListener y añadimos una función callback
+```
+document.getElementById('button').addEventListener('click', () => {
+  //item clicked
+})
+```
+
+
 # Opción Callback
 
 En esta opción pasaremos una función como parámetro a otra función, para luego ser debidamente invocada dentro de la función externa para completar la rutina.
@@ -166,24 +193,5 @@ Con el ejercicio de la pasta
 ![Ejercicio pasta con async/await](https://imgur.com/zFnPOs0.png)
 
 
-# ¿Qué es asíncrono y qué no?
-
-* Las funciones de alto nivel son _**síncronas**_ : Funciones que obtienen funciones como argumento y utilizan las funciones recibidas o retornan una función.
-Las funciones que son aceptadas como argumento son funciones _**callback**_.
-Funciones de alto nivel que ya deberían conocer: if, for, forEach, while, funciones sobre arrays (.map, .reduce, .sort, etc..). Para más información sobre funciones de alto nivel: http://web.archive.org/web/20120828191718/http://www.spheredev.org/wiki/Higher-order_programming_in_JavaScript
-
-Las funciones de alto nivel son un aspecto de programación funcional:
-http://www.slideshare.net/tmont/introduction-to-functional-programming-in-javascript
-
-* Los llamados a servicios externos son _**asíncronos**_ (todos los llamados de peticiones HTTP como Ajax, fetch, módulo HTTP de angular, etc…)
-
-* Los llamados a bases de datos (aunque las bases de datos sean locales) son _**asíncronos**_ . MongoDB maneja las promesas por nosotros (retornando promesas por cada llamado), pero aún así no deja de ser asíncrono.
-
-* Los llamados a eventos de usuario. Por ejemplo un click, ya que no sabemos cuando ocurrirá. Por esto en Javascript puro añadimos un eventListener y añadimos una función callback
-```
-document.getElementById('button').addEventListener('click', () => {
-  //item clicked
-})
-```
 
 

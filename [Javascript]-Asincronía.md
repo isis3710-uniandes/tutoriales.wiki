@@ -1,4 +1,4 @@
-En Javascript, existen los llamados asíncronos. Esto significa que es posible que una parte del código se llame antes de se reciban los resultados de un llamado anteriormente hecho. Esto se conoce como programación asíncrona que permite que una unidad corra aparte del thread principal. Cuando el trabajo se termina, se le notifica al thread principal de que se terminó el trabajo.
+En Javascript, existen los llamados asíncronos. Esto significa que es posible que una parte del código se llame antes de se reciban los resultados de un llamado anteriormente hecho. Esto se conoce como programación asíncrona que permite que una unidad corra aparte del thread principal (esto no significa que Javascript sea multithread, ya que no lo es. Simplemente significa que se pueden hacer llamados largos sin bloquear el thread principal) . Cuando el trabajo se termina, se le notifica al thread principal de que se terminó el trabajo.
 
 ![Programación sincrónica, por threads y asincrónica](https://i.imgur.com/3JV5a6m.png)
 

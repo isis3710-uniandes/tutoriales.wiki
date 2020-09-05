@@ -33,9 +33,7 @@ let conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology
 conn.then( client => {
     client.db("Population")
       .collection("cities")
-      .insertOne({
-          name: 'Medellín',
-        })
+      .insertOne( { name: 'Medellín' } )
       .finally(() => client.close());
 });
 ```

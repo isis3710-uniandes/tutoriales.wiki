@@ -20,26 +20,24 @@ const MongoClient = require('mongodb').MongoClient;
 // De estar disponible, se toma el valor de la variable de entorno:
 const url = process.env.DB || 'mongodb://localhost:27017/';
 
-// Esta variable almacenará la conexión a la base de datos. Tengan presente que es una promesa.
+// Esta variable almacenará la conexión a MongoDB. Tengan presente que es una promesa.
 let conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology: true });
 ```
 
 ## Operaciones CRUD en MongoDB
 
-### Crear un documento en una colección
+### Crear un documento
 
 ```javascript
-conn.then(client=>{
-    client.db("Population").collection("cities").find({}).toArray((err, data)=>{
-        console.log(data);
-    });
+conn.then( client => {
+    client.db("Population").collection("cities").insert({ 'name': 'Medellín' });
 });
 ```
 
-### Consultar un documento en una colección
+### Consultar los documentos de una colección
 
 ```javascript
-conn.then(client=>{
+conn.then( client => {
     client.db("Population").collection("cities").find({}).toArray((err, data)=>{
         console.log(data);
     });

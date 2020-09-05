@@ -28,8 +28,8 @@ const conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopolo
 
 ```javascript
 conn.then( client => {
-    client.db("Population")
-      .collection("cities")
+    client.db('Population')
+      .collection('cities')
       .insertOne( { name: 'Medellín' } )
       .finally(() => client.close());
 });
@@ -39,8 +39,8 @@ conn.then( client => {
 
 ```javascript
 conn.then( client => {
-    client.db("Population")
-      .collection("cities")
+    client.db('Population')
+      .collection('cities')
       .find({}) // El JSON vacío indica que se están pidiendo todos los documentos
       .toArray((err, data) => {
         console.log(data);

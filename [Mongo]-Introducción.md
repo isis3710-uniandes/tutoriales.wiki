@@ -12,19 +12,22 @@ Desde una consola ingresar el siguiente comando:
 
 `mongoimport --db basededatos --collection coleccion --file .\archivo.json --jsonArray`
 
-### Conexión a la base de datos dede Node.js
+
+
+## MongoDB en Node.js:
+
+
+### Conexión a MongoDB
 
 ```javascript
 const MongoClient = require('mongodb').MongoClient;
 
-// De estar disponible, se toma el valor de la variable de entorno:
+// De estar disponible, se toma el valor de la URL variable de entorno:
 const url = process.env.DB || 'mongodb://localhost:27017/';
 
 // Esta variable almacenará la conexión a MongoDB. Tengan presente que es una promesa.
 let conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology: true });
 ```
-
-## Operaciones CRUD en MongoDB
 
 ### Crear un documento
 

@@ -17,13 +17,31 @@ Desde una consola ingresar el siguiente comando:
 ```javascript
 const MongoClient = require('mongodb').MongoClient;
 
-var conn = MongoClient.connect('mongodb://localhost:27017/',  {useNewUrlParser: true, useUnifiedTopology: true });
+// De estar disponible, se toma el valor de la variable de entorno:
+const url = process.env.DB || 'mongodb://localhost:27017/';
 
+// Esta variable almacenará la conexión a la base de datos. Tengan presente que es una promesa.
+let conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology: true });
+```
+
+## Operaciones CRUD en MongoDB
+
+### Crear un documento en una colección
+
+```javascript
 conn.then(client=>{
     client.db("Population").collection("cities").find({}).toArray((err, data)=>{
         console.log(data);
     });
 });
-
 ```
 
+### Consultar un documento en una colección
+
+```javascript
+conn.then(client=>{
+    client.db("Population").collection("cities").find({}).toArray((err, data)=>{
+        console.log(data);
+    });
+});
+```

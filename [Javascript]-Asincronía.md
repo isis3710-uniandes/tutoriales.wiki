@@ -79,9 +79,9 @@ En esta opción pasaremos una función como parámetro a otra función, para lue
 
 Se cambiaron varias partes del código, entonces veamos qué significa cada parte cambiada y la nueva función _**callback**_
 
-1. La función externa, en este caso _**start()**_, recibe un nuevo argumento(parámetro) llamado _**callback**_(este parámetro se puede llamar como se desee, pero por notación y simplicidad es mejor llamarlo así). 
+1. La función externa, en este caso _**start()**_, recibe un nuevo parámetro llamado _**callback**_(este parámetro se puede llamar como se desee, pero por notación y simplicidad es mejor llamarlo así). 
 2. La función _**callback**_ que pasamos como parámetro llama de vuelta el valor _**x**_
-3. Recibimos el llamado de la función como parámetro (en Javascript es posible que las funciones tengan funciones como argumentos y pueden ser retornadas por otra función). En este caso recibimos un solo parámetro del _**callback**_ del paso 2, que fue _**x**_ (ahora llamado _**res**_) e imprimimos el valor. 
+3. Recibimos el llamado de la función como parámetro (en Javascript es posible que las funciones tengan funciones como parámetros y pueden ser retornadas por otra función). En este caso recibimos un solo parámetro del _**callback**_ del paso 2, que fue _**x**_ (ahora llamado _**res**_) e imprimimos el valor. 
 
 Ahora bien, el _**console.log(“Terminado” , x)**_ sigue sin estar sincrónico, por lo cual este se imprimirá antes de  _**res**_ ¿Significa esto que está mal? **No**, nuestro objetivo es obtener la información del servicio externo y retornar ese valor. Ya que tenemos la información en _**res**_, podemos hacer lo que queramos con la información obtenida.
 
@@ -110,7 +110,7 @@ prepararPasta(pastaHecha => {
 
 # Opción promesas
 
-Para evitar el _**callback hell**_, se utilizan **promesas**. Esta opción es distinta en donde se **crea una promesa y se** **retorna una promesa** cuando todo el código termine, sin embargo, tiene la misma lógica del callback por dentro. La creación de una promesa recibe dos argumentos, _**resolve y reject**_, aunque estos dos nombres pueden variar lo importante es su significado. El primer parámetro sirve como _**callback**_ cuando la promesa fue cumplida satisfactoriamente y el segundo cuando ocurrió un error. Es decir, o recibimos un value o recibimos un error.
+Para evitar el _**callback hell**_, se utilizan **promesas**. Esta opción es distinta en donde se **crea una promesa y se** **retorna una promesa** cuando todo el código termine, sin embargo, tiene la misma lógica del callback por dentro. La creación de una promesa recibe dos parámetros, _**resolve y reject**_, aunque estos dos nombres pueden variar lo importante es su significado. El primer parámetro sirve como _**callback**_ cuando la promesa fue cumplida satisfactoriamente y el segundo cuando ocurrió un error. Es decir, o recibimos un value o recibimos un error.
 Para crear una promesa solo debemos tener la siguiente sintaxis
 
 ```
@@ -126,7 +126,7 @@ Lo que quede dentro del código de la promesa será devuelto una vez se haga el 
 ![Callback con promesas](https://imgur.com/wbGtWxK.png)
 
 
-1.	Creamos la promesa con sus dos argumentos y le asignamos una variable que será retornada después
+1.	Creamos la promesa con sus dos parámetros y le asignamos una variable que será retornada después
 2.	Realizamos un callback de resolve() con el valor que queremos o un reject si hubo un error en alguna parte de la operación
 3.	Retornamos la _**definición**_ de la promesa. En este caso **no devolvemos el valor de la promesa sino la promesa como tal**
 4.	Por último, obtenemos el valor de la promesa. Para esto utilizamos el _**.then()**_, utilizado cuando se completa una promesa y el valor que nos retornó la promesa como una función

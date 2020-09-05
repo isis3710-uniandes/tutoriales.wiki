@@ -12,10 +12,7 @@ Desde una consola ingresar el siguiente comando:
 
 `mongoimport --db basededatos --collection coleccion --file .\archivo.json --jsonArray`
 
-
-
-## MongoDB en Node.js:
-
+## Usando MongoDB desde Node.js:
 
 ### Conexión a MongoDB
 
@@ -38,13 +35,13 @@ conn.then( client => {
 });
 ```
 
-### Consultar los documentos de una colección
+### Obtener los documentos de una colección
 
 ```javascript
 conn.then( client => {
     client.db("Population")
       .collection("cities")
-      .find({})
+      .find({}) // El JSON vacío indica que se están pidiendo todos los documentos
       .toArray((err, data) => {
         console.log(data);
     });

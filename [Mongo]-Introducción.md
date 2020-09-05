@@ -2,7 +2,7 @@
 
 -Instalar el módulo mongodb con el comando `npm install mongodb --save`.
 
--Instalar MongoBD (https://www.mongodb.com/download-center/community).
+-Instalar MongoDB (https://www.mongodb.com/download-center/community).
 
 -Instalar Mongo Compass (https://www.mongodb.com/products/compass).
 
@@ -21,19 +21,22 @@ Desde una consola ingresar el siguiente comando:
 
 ```javascript
 const MongoClient = require('mongodb').MongoClient;
-
-// De estar disponible, se toma el valor de la URL variable de entorno:
-const url = process.env.DB || 'mongodb://localhost:27017/';
+const url = 'mongodb://localhost:27017/';
 
 // Esta variable almacenará la conexión a MongoDB. Tengan presente que es una promesa.
 let conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology: true });
 ```
 
-### Crear un documento
+### Insertar un documento
 
 ```javascript
 conn.then( client => {
-    client.db("Population").collection("cities").insert({ 'name': 'Medellín' });
+    client.db("Population")
+      .collection("cities")
+      .insertOne({
+          name: 'Medellín',
+        })
+      .finally(() => client.close());
 });
 ```
 
@@ -41,7 +44,10 @@ conn.then( client => {
 
 ```javascript
 conn.then( client => {
-    client.db("Population").collection("cities").find({}).toArray((err, data)=>{
+    client.db("Population")
+      .collection("cities")
+      .find({})
+      .toArray((err, data) => {
         console.log(data);
     });
 });

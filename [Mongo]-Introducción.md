@@ -12,16 +12,16 @@ Desde una consola ingresar el siguiente comando:
 
 `mongoimport --db basededatos --collection coleccion --file .\archivo.json --jsonArray`
 
-## Usando MongoDB desde Node.js:
+## Cómo usar MongoDB desde Node.js:
 
-### Conexión a MongoDB
+### Preparar la conexión
 
 ```javascript
 const MongoClient = require('mongodb').MongoClient;
 const url = 'mongodb://localhost:27017/';
 
 // Esta variable almacenará la conexión a MongoDB. Tengan presente que es una promesa.
-let conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology: true });
+const conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology: true });
 ```
 
 ### Insertar un documento

@@ -69,6 +69,21 @@ conn.then((client) =>
       .finally(() => client.close())
     );
 ```
-**Nota:** Si se usa updateOne con un filtro que haga match con más de un documento, MongoDB sólo modificará el primero. Para modificar varios documentos simultáneamente puede usar la función updateMany.
+Si se usa updateOne con un filtro que haga match con más de un documento, MongoDB sólo modificará el primero. Para modificar varios documentos simultáneamente puede usar la función updateMany.
 
-#### Eliminar 
+#### Eliminar un documento:
+
+```javascript
+const ObjectID = require("mongodb").ObjectID;
+
+// Elimina el primer documento que cumpla con tener entre 8.000.000 y 10.000.000 habitantes.
+conn.then((client) =>
+    client.db("Population")
+      .collection("cities")
+      .deleteOne(
+        { population: { $gt: 8000000, $lt: 10000000 } }
+      )
+      .finally(() => client.close())
+    );
+```
+Como observará, similar a como sucede con updateOne, esta función sólo eliminará el primer documento que cumpla la consulta indicada. Para eliminar varios documentos simultáneamente puede usar la función deleteMany.

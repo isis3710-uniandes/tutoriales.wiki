@@ -19,15 +19,15 @@ Desde una consola ingresar el siguiente comando:
 
 ### Preparar la conexión
 
-Una vez se haya instalado MongoDB en el proyecto de Node.js bajo sus dependencias (--save) el primer paso será preparar la conexión. Esta será necesaria para todas las demás operaciones. Para ello, se requiere un MongoClient y la URL en donde se encuentra su MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017, pero para MongoDBs desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URL allí especificada. Es buena práctica usar esta URL como una [variable de entorno](https://www.npmjs.com/package/dotenv) con el fin de evitar de que por error sea publicada en GitHub y que personas externas se aprovechen de esto.
+Una vez se haya instalado MongoDB en el proyecto de Node.js bajo sus dependencias (--save) el primer paso será preparar la conexión. Esta será necesaria para todas las demás operaciones. Para ello, se requiere un MongoClient y la URI de su MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017, pero para MongoDBs desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URI allí especificada. Es buena práctica almacenar dicha variable como una [variable de entorno](https://www.npmjs.com/package/dotenv), con el fin de evitar de que por error sea publicada en GitHub y que personas externas se aprovechen de esto.
 
 ```javascript
 const MongoClient = require('mongodb').MongoClient;
-const url = 'mongodb://localhost:27017/';
+const uri = 'mongodb://localhost:27017/';
 
 // Esta variable almacenará la conexión a MongoDB.
 // Tenga presente que es una promesa que deberá ser resuelta.
-const conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology: true });
+const conn = MongoClient.connect( uri,  {useNewUrlParser: true, useUnifiedTopology: true });
 ```
 ### Algunas operaciones CRUD:
 

@@ -90,6 +90,239 @@ conn.then((client) => {
 ```
 * De manera similar como sucede con updateOne, deleteOne sólo eliminará el primer documento que cumpla la consulta indicada. Para eliminar varios documentos simultáneamente puede usar la función [deleteMany()](https://docs.mongodb.com/drivers/node/usage-examples/deleteMany).
 
+# Aggregation framework
+
+Está basado en el concepto de procesar pipelines. Los documentos entran a etapas de múltiples pipelines que transforman el documento a un valor agregado.
+Las operaciones agregadas agrupan valores de múltiples documentos de manera conjunta, y pueden realizar varias operaciones en los datos agrupados para retornar un solo resultado.
+Existen varios tipos de operaciones agregadas, sin embargo las más usadas son $match, $group, .count(), .distinct(), $lookup, $project, $unwind y $sort.
+Para realizar un aggregate tenemos que hacerlo sobre una colección. Con uno de los ejemplos anteriores tendríamos
+
+```javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .aggregate([
+])	
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+});
+
+```
+
+Para cada pipeline del aggregate se necesita tener corchetes ({}) encerrando el pipeline y cada vez que se utiliza un pipeline también necesita estar encerrado en corchetes ({}). Por ejemplo
+```javascript
+{  $match: {}  }
+```
+Al final del aggregate necesitamos devolver el resultado como arreglo, haciendo .toArray() 
+
+## $Match
+
+El pipeline sirve para realizar lo mismo que un .find(). Sin embargo, ya que las busquedas de aggregate son más complejas nos permite hacer busquedas más complejas.
+
+```javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .aggregate([
+{ $match: { name: ‘Envigado’ } }
+])	
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+});
+```
+
+## $group
+
+Sirve para agrupar elementos que tengan un valor en común según campos dados. Así mismo, podemos utilizar $sum para contar cuantos documentos cumplen con el valor. $group siempre recibe un _id, sin embargo no tiene que ser obligatoriamente el _id del objeto, puede ser cualquier campo siendo este el campo por el que se va a agrupar.
+```javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .aggregate([
+{ $match: { departamento: ‘Antioquia’ } },
+{
+    $group : {
+       _id : { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
+       count: { $sum: 1 }
+    }
+  },
+
+ } }  
+])	
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+});
+```
+
+Primero, se puede ver que está el campo como $createdAt, ya que se refiere a un campo del documento. En este caso, agrupamos las ciudades que fueron creadas en la db cuyo formato en la base de datos está como **"createdAt" : ISODate("2014-03-01T08:00:00Z")** por un día específico, por ejemplo (2014-04-04
+). Este formato corresponde al formato de Date de Javascript. Para pasar una fecha a un formato específico pueden ver el siguiente enlace [https://docs.mongodb.com/manual/reference/operator/aggregation/dateToString/](https://docs.mongodb.com/manual/reference/operator/aggregation/dateToString/). Por último, contamos cuántas ciudades fueron creadas en una misma fecha con **$sum**.
+
+## .count() o $count
+
+Para contar el número de documentos existen varias maneras de realizar el procedimiento. La más sencilla es realizar un .count() después de un .find()
+
+```javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .count()
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+});
+
+```
+
+Sin embargo, en sharded clusters ([https://docs.mongodb.com/manual/sharding/](https://docs.mongodb.com/manual/sharding/)), no es posible realizar un .count(), por lo cual se recomienda utilizar el $count del aggregation framework.
+Utilizando $count tenemos (también es posible utilizar un $group por _id: null y contar los documentos con $sum)
+
+```javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .aggregate([
+{ $match: { name: ‘Envigado’ } },
+{ $count: ‘count’ },
+])	
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+});
+```
+
+## distinct()
+
+Para obtener documentos distintos después de un find se utiliza .distinct()
+
+```javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .distinct()
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+});
+```
+
+Sin embargo, en sharded clusters puede retornar orphaned documents. Por lo cual en este caso utilizamos $group para realizar un .distinct()
+
+```javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .aggregate([
+{
+    $group : {
+       {_id : null, uniqueValues: { $addToSet: “$description”} }  ,
+    }
+  },
+
+ } }  
+])	
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+});
+```
+
+En este caso utilizamos creamos un arreglo uniqueValues y agregamos cada valor al arreglo. **$addToSet** añade un valor a un arreglo a menos de que este ya esté repetido, en este caso si la descripción de la ciudad ya está añadida no se añade al arreglo **uniqueValues**.
+
+## $lookup
+
+Este pipeline permite realizer los joins que conocemos en bases de datos SQL
+
+```javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .aggregate([
+{
+    $lookup: {
+	from: ‘departments’, //colección de donde vamos a buscar los documentos que coincidan
+	localField: ‘deparment’, //como se llama nuestro campo en la colección actual
+	foreignField: ‘_id’, //como se llama el campo en la colección donde vamos a buscar
+	as: ‘dep’  //el nombre que va a tener en el resultado, si es el mismo que el localField se sobreescribe el campo por el resultado
+}	
+  },
+
+ } }  
+])	
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+});
+```
+
+Es necesario realizar un **$group** después de un lookup cuando nuestro **foreignField** es de tipo **arreglo de ObjectIds (o arreglo en general)**
+
+## $project
+
+Sirve para que cuando realizamos una búsqueda completa solo nos retorne ciertos campos, así evitamos vulnerabilidades en seguridad y tener elementos innecesarios
+
+```javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .aggregate([
+{ $match: { name: ‘Envigado’ } },
+{ $project: { description: 1, population:  0 } }
+])	
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+});
+```
+
+En este caso solo recibimos la descripción y decimos que no vamos a recibir el número de habitantes
+
+## $unwind
+
+Funciona como un foreach de los elementos de un arreglo y podemos realizar consultas o modificaciones de estos arreglos
+
+```javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("departments")
+      .aggregate([
+{ $unwind: { ‘$cities ’ }  },
+{ $project: { ‘cities.population’: { $add: [ 1 ] } } }
+])	
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+```
+
+
+El código suma uno a los habitantes de todas las ciudades y lo muestra.
+
+
+## $sort
+
+Realiza un ordenamiento según un campo específico
+
+
+``` javascript
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .aggregate([
+{
+{ $sort: {  createdAt: -1 }}
+}
+])	
+      .toArray((err, data) => {
+        console.log(data);
+    }).finally(() => client.close());
+});
+```
+
+En este caso organizamos las ciudades en orden descendente según su fecha de creación.
+
+
 ## Documentación adicional
 
 Esta wiki fue una breve introducción de lo que se puede realizar con el driver de MongoDB para Node.js. Para conocer la documentación oficial visite https://docs.mongodb.com/drivers/node/.

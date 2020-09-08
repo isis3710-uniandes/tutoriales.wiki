@@ -25,8 +25,9 @@ const url = 'mongodb://localhost:27017/';
 // Esta variable almacenará la conexión a MongoDB. Tengan presente que es una promesa.
 const conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology: true });
 ```
+### Algunos ejemplos de CRUD:
 
-### Insertar un documento
+#### Insertar un documento
 
 ```javascript
 conn.then((client) => {
@@ -37,10 +38,10 @@ conn.then((client) => {
 });
 ```
 
-### Obtener documentos de una colección
+#### Obtener documentos de una colección
 
-// Obtiene todos los documentos de la colección cities
 ```javascript
+// Obtiene todos los documentos de la colección cities
 conn.then((client) => {
     client.db("Population")
       .collection("cities")
@@ -51,7 +52,7 @@ conn.then((client) => {
 });
 ```
 
-### Actualizar un único documento
+#### Actualizar un único documento
 En este ejemplo se modifica un único documento: el que tiene el ID «idgenerico123». Para trabajar con IDs en MongoDB desde Node.js es necesario importar y usar «ObjectID». La documentación completa sobre filtros y cambios para la función updateOne la puede encontrar [aquí](https://docs.mongodb.com/drivers/node/fundamentals/crud/write-operations/change-a-document).
 
 ```javascript
@@ -69,3 +70,5 @@ conn.then((client) =>
     );
 ```
 **Nota:** Si se usa updateOne con un filtro que haga match con más de un documento, MongoDB sólo modificará el primero. Para modificar varios documentos simultáneamente puede usar la función updateMany.
+
+#### Eliminar 

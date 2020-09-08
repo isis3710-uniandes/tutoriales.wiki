@@ -63,7 +63,7 @@ En este ejemplo se modifica un único documento: el que tiene el ID «idgenerico
 const ObjectID = require("mongodb").ObjectID;
 
 // Modifica el atributo name de un documento específico
-conn.then((client) =>
+conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .updateOne(
@@ -71,7 +71,7 @@ conn.then((client) =>
         { $set: { name: "Envigado" } } // El cambio que se quiere realizar
       )
       .finally(() => client.close())
-    );
+    });
 ```
 * Si se usa updateOne con un filtro que haga match con más de un documento, MongoDB sólo modificará el primero. Para modificar varios documentos simultáneamente puede usar la función [updateMany()](https://docs.mongodb.com/drivers/node/usage-examples/updateMany).
 
@@ -79,14 +79,14 @@ conn.then((client) =>
 
 ```javascript
 // Elimina el primer documento que cumpla con tener entre 8.000.000 y 10.000.000 habitantes.
-conn.then((client) =>
+conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .deleteOne(
         { population: { $gt: 8000000, $lt: 10000000 } }
       )
       .finally(() => client.close())
-    );
+    });
 ```
 * De manera similar como sucede con updateOne, deleteOne sólo eliminará el primer documento que cumpla la consulta indicada. Para eliminar varios documentos simultáneamente puede usar la función [deleteMany()](https://docs.mongodb.com/drivers/node/usage-examples/deleteMany).
 

@@ -22,7 +22,8 @@ Una vez se haya instalado MongoDB en el proyecto de Node.js bajo sus dependencia
 const MongoClient = require('mongodb').MongoClient;
 const url = 'mongodb://localhost:27017/';
 
-// Esta variable almacenará la conexión a MongoDB. Tengan presente que es una [promesa](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) que deberá ser resuelta.
+// Esta variable almacenará la conexión a MongoDB.
+// Tenga presente que es una promesa que deberá ser resuelta.
 const conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology: true });
 ```
 ### Algunas operaciones CRUD:

@@ -16,7 +16,7 @@ Desde una consola ingresar el siguiente comando:
 
 ### Preparar la conexión
 
-Una vez se haya instalado MongoDB en el proyecto de Node.js, el primer paso es preparar la conexión. Esta se usará para todas las demás operaciones. Para ello, se requiere un MongoClient y la URL en donde se encuentra su MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017, pero para MongoDB desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URL allí especificada. Se recomienda tener dicha URL como una [variable de entorno](https://www.npmjs.com/package/dotenv), con el fin de evitar que sea publicada en GitHub por error y que otras personas tengan acceso a esta.
+Una vez se haya instalado MongoDB en el proyecto de Node.js bajo sus dependencias (--save), el primer paso es preparar la conexión. Esta se usará para todas las demás operaciones. Para ello, se requiere un MongoClient y la URL en donde se encuentra su MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017, pero para MongoDB desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URL allí especificada. Se recomienda tener dicha URL como una [variable de entorno](https://www.npmjs.com/package/dotenv), con el fin de evitar que sea publicada en GitHub por error y que otras personas tengan acceso a esta.
 
 ```javascript
 const MongoClient = require('mongodb').MongoClient;

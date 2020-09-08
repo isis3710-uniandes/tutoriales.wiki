@@ -88,4 +88,4 @@ conn.then((client) =>
 
 ## Documentación adicional
 
-Esta wiki fue una breve introducción de lo que se puede realizar con el driver de MongoDB para Node.js, para conocer la documentación oficial visite https://docs.mongodb.com/drivers/node/. 
+Esta wiki fue una breve introducción de lo que se puede realizar con el driver de MongoDB para Node.js. Para conocer la documentación oficial visite https://docs.mongodb.com/drivers/node/.

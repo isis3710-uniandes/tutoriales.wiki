@@ -1,4 +1,4 @@
-### Herramientas
+## Herramientas
 
 - Instalar el módulo mongodb con el comando `npm install mongodb --save`.
 
@@ -85,3 +85,7 @@ conn.then((client) =>
     );
 ```
 * De manera similar como sucede con updateOne, deleteOne sólo eliminará el primer documento que cumpla la consulta indicada. Para eliminar varios documentos simultáneamente puede usar la función [deleteMany()](https://docs.mongodb.com/drivers/node/usage-examples/deleteMany).
+
+## Documentación adicional
+
+Esta wiki fue una breve introducción de lo que se puede realizar con el driver de MongoDB para Node.js, para conocer la documentación oficial visite https://docs.mongodb.com/drivers/node/. 

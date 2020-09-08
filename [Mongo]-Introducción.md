@@ -78,12 +78,12 @@ conn.then((client) => {
 #### Eliminar un documento:
 
 ```javascript
-// Elimina el primer documento que cumpla con tener entre 8.000.000 y 10.000.000 habitantes.
+// Elimina un documento que cumpla con tener más de 8.000.000 de habitantes.
 conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .deleteOne(
-        { population: { $gt: 8000000, $lt: 10000000 } }
+        { population: { $gt: 8000000 } }
       )
       .finally(() => client.close())
     });

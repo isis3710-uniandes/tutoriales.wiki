@@ -1,10 +1,10 @@
 ### Herramientas
 
--Instalar el módulo mongodb con el comando `npm install mongodb --save`.
+- Instalar el módulo mongodb con el comando `npm install mongodb --save`.
 
--Instalar MongoDB (https://www.mongodb.com/download-center/community).
+- Instalar MongoDB (https://www.mongodb.com/download-center/community).
 
--Instalar Mongo Compass (https://www.mongodb.com/products/compass).
+- Instalar Mongo Compass (https://www.mongodb.com/products/compass).
 
 ### Importar un JSON a una colección
 
@@ -12,11 +12,11 @@ Desde una consola ingresar el siguiente comando:
 
 `mongoimport --db basededatos --collection coleccion --file .\archivo.json --jsonArray`
 
-## Cómo usar MongoDB desde Node.js:
+## Usando MongoDB desde Node.js:
 
 ### Preparar la conexión
 
-Una vez se haya instalado MongoDB en el proyecto, el primer paso es preparar la conexión. Para ello, se requiere un MongoClient y la URL de MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017. No obstante, para bases de datos MongoDB desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URL especificada allí. Adicionalmente, es buena práctica tener la URL de la base de datos como una [variable de entorno](https://www.npmjs.com/package/dotenv), esto con el fin de evitar que sea publicada en GitHub o simplemente que otras persona la vean.
+Una vez se haya instalado MongoDB en el proyecto de Node.js, el primer paso es preparar la conexión. Esta se usará para todas las demás operaciones. Para ello, se requiere un MongoClient y la URL en donde se encuentra su MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017, pero para MongoDB desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URL allí especificada. Se recomienda tener dicha URL como una [variable de entorno](https://www.npmjs.com/package/dotenv), con el fin de evitar que sea publicada en GitHub por error y que otras personas tengan acceso a esta.
 
 ```javascript
 const MongoClient = require('mongodb').MongoClient;
@@ -29,23 +29,43 @@ const conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopolo
 ### Insertar un documento
 
 ```javascript
-conn.then( client => {
-    client.db('Population')
-      .collection('cities')
-      .insertOne( { name: 'Medellín' } )
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
+      .insertOne({ name: "Medellín" }) // Si no se provee un ID, este será generado automáticamente
       .finally(() => client.close());
 });
 ```
 
-### Obtener los documentos de una colección
+### Obtener documentos de una colección
 
+// Obtiene todos los documentos de la colección cities
 ```javascript
-conn.then( client => {
-    client.db('Population')
-      .collection('cities')
+conn.then((client) => {
+    client.db("Population")
+      .collection("cities")
       .find({}) // El JSON vacío indica que se están pidiendo todos los documentos
       .toArray((err, data) => {
         console.log(data);
-    });
+    }).finally(() => client.close());
 });
 ```
+
+### Actualizar un único documento
+En este ejemplo se modifica un único documento: el que tiene el ID «idgenerico123». Para trabajar con IDs en MongoDB desde Node.js es necesario importar y usar «ObjectID». La documentación completa sobre filtros y cambios para la función updateOne la puede encontrar [aquí](https://docs.mongodb.com/drivers/node/fundamentals/crud/write-operations/change-a-document).
+
+```javascript
+const ObjectID = require("mongodb").ObjectID;
+
+// Modifica el atributo name de un documento específico
+conn.then((client) =>
+    client.db("Population")
+      .collection("cities")
+      .updateOne(
+        { _id: new ObjectID("idgenerico123") }, // Filtro al documento que queremos modificar
+        { $set: { name: "Envigado" } } // El cambio que se quiere realizar
+      )
+      .finally(() => client.close())
+    );
+```
+**Nota:** Si se usa updateOne con un filtro que haga match con más de un documento, MongoDB sólo modificará el primero. Para modificar varios documentos simultáneamente puede usar la función updateMany.

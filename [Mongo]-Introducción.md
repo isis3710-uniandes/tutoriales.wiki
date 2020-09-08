@@ -25,7 +25,7 @@ const url = 'mongodb://localhost:27017/';
 // Esta variable almacenará la conexión a MongoDB. Tengan presente que es una promesa.
 const conn = MongoClient.connect( url,  {useNewUrlParser: true, useUnifiedTopology: true });
 ```
-### Algunos ejemplos de CRUD:
+### Algunas operaciones CRUD:
 
 #### Insertar un documento
 

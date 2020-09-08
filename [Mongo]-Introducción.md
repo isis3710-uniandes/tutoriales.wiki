@@ -12,6 +12,9 @@ Desde una consola ingresar el siguiente comando:
 
 `mongoimport --db basededatos --collection coleccion --file .\archivo.json --jsonArray`
 
+## ¿Qué es MongoDB?
+[MongoDB](https://www.mongodb.com/) es una poderosa base de datos no SQL de propósito general orientada a documentos. Almacena sus documentos en un formato [BSON](https://www.mongodb.com/json-and-bson) que puede ser interpretado fácilmente como un JSON desde JavaScript. Una de las razones de [por qué MongoDB es tan popular](https://www.mongodb.com/blog/post/why-mongodb-popular) es gracias a su alta escalabilidad.
+
 ## Usando MongoDB desde Node.js:
 
 ### Preparar la conexión

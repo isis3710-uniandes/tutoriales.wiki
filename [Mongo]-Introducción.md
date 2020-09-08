@@ -69,7 +69,7 @@ conn.then((client) =>
       .finally(() => client.close())
     );
 ```
-Si se usa updateOne con un filtro que haga match con más de un documento, MongoDB sólo modificará el primero. Para modificar varios documentos simultáneamente puede usar la función [updateMany()](https://docs.mongodb.com/drivers/node/usage-examples/updateMany).
+* Si se usa updateOne con un filtro que haga match con más de un documento, MongoDB sólo modificará el primero. Para modificar varios documentos simultáneamente puede usar la función [updateMany()](https://docs.mongodb.com/drivers/node/usage-examples/updateMany).
 
 #### Eliminar un documento:
 
@@ -84,4 +84,4 @@ conn.then((client) =>
       .finally(() => client.close())
     );
 ```
-Como observará, de manera similar como sucede con updateOne, deleteOne sólo eliminará el primer documento que cumpla la consulta indicada. Para eliminar varios documentos simultáneamente puede usar la función [deleteMany()](https://docs.mongodb.com/drivers/node/usage-examples/deleteMany).
+* De manera similar como sucede con updateOne, deleteOne sólo eliminará el primer documento que cumpla la consulta indicada. Para eliminar varios documentos simultáneamente puede usar la función [deleteMany()](https://docs.mongodb.com/drivers/node/usage-examples/deleteMany).

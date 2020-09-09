@@ -32,11 +32,13 @@ exports.wsConnection = wsConnection;
 
 Modifique el archivo `bin/www` y agregue la referencia al nuevo archivo creado:
 
-`let ws = require("../wslib");`
+```javascript
+let ws = require("../wslib");
+```javascript
 
 En ese mismo archivo, después de haber definido el servidor, inlcuya esta nueva línea:
 
-```
+```javascript
 var server = http.createServer(app);
 ws.wsConnection(server);
 ```

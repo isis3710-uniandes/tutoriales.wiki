@@ -1,10 +1,35 @@
 Node.js habilita al desarrollador para crear aplicaciones del lado del servidor usando el lenguaje de programación JavaScript. Es un entorno de ejecución multiplataforma de código abierto y puede descargarse directamente desde la [página oficial](https://nodejs.org/es/download/).
 
-Similar a un proyecto frontend desarrollado en JavaScript, los archivos deben tener extensión `.js`. Cree una carpeta en cualquier ubicación de su computador y posteriormente copie y pegue el siguiente fragmento de código en un archivo llamado `server.js`.
+Para iniciar un proyecto en node, ubíquese en una carpeta y ejecute el comando `npm init -y`. 
+
+Luego, incluya un archivo .gitignore así: 
+
+`wget https://raw.githubusercontent.com/github/gitignore/master/Node.gitignore -O .gitignore`
+
+## Manipulación de archivos
+
+```javascript
+//Importa el módulo para la manipulación de archivos
+const fs = require("fs");
+
+//Lee un archivo del sistema de archivos
+fs.readFile("app.js", (err, data) => {
+  console.log(data);
+});
+
+//Crea un archivo en el sistema de archivos 
+fs.writeFile("file.txt", "contenido", "utf-8", (err) => {
+  if (err) console.log("Error writing file");
+});
+
+```
+
+
+## Creación de un servidor web que escucha peticiones en el puerto 8081
 
 ```javascript
 // Importa el módulo http para la creación del servidor
-var http = require('http');
+const http = require('http');
 
 // Crea una nueva instancia del servidor
 http.createServer(function (req, res) {
@@ -15,7 +40,7 @@ http.createServer(function (req, res) {
   // Contenido de la respuesta por defecto del servidor
   res.end('Hello World!');
 
-}).listen(8080); // Puerto que usará el servidor para escuchar las solicitudes
+}).listen(8081); // Puerto que usará el servidor para escuchar las solicitudes
 ```
 Este y todos los demás fragmentos de código se encuentran disponibles en el actual repositorio.
 

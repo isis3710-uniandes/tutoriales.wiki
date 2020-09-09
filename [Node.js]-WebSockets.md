@@ -40,6 +40,7 @@ En ese mismo archivo, después de haber definido el servidor, inlcuya esta nueva
 
 ```javascript
 var server = http.createServer(app);
+//después de haber definido server, incluya esta nueva línea
 ws.wsConnection(server);
 ```
 

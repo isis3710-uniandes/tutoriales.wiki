@@ -44,7 +44,7 @@ http.createServer(function (req, res) {
 ```
 Este y todos los demás fragmentos de código se encuentran disponibles en el actual repositorio.
 
-Para iniciar el servidor abra una nueva línea de comandos y diríjase a la carpeta que acaba de crear. Posteriormente, ejecute el siguiente comando: `node server.js`. Si no se muestra ningún error en la línea de comandos, podrá realizar una petición al servidor desde cualquier navegador mediante la URL [http://localhost:8080/](http://localhost:8080/).
+Para iniciar el servidor abra una nueva línea de comandos y diríjase a la carpeta que acaba de crear. Posteriormente, ejecute el siguiente comando: `node server.js`. Si no se muestra ningún error en la línea de comandos, podrá realizar una petición al servidor desde cualquier navegador mediante la URL [http://localhost:8081/](http://localhost:8081/).
 
 Este tutorial se divide en varias secciones en las cuales se describen y ejemplifican algunos de los elementos más importantes de Node.js. Al final de cada sección se plantea un pequeño reto el cuál deberá ser resuelto a partir de lo aprendido hasta el momento. Las secciones son:
 

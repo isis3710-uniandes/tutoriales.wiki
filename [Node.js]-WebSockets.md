@@ -19,15 +19,20 @@ const wsConnection = (server) => {
 
   wss.on("connection", (ws) => {
     clients.push(ws);
+    sendMessages();
+
     ws.on("message", (message) => {
       messages.push(message);
-      clients.forEach((ws) => ws.send(JSON.stringify(messages)));
+      sendMessages();
     });
   });
+
+  let sendMessages = () => {
+    clients.forEach((client) => client.send(JSON.stringify(messages)));
+  };
 };
 
 exports.wsConnection = wsConnection;
-
 ```
 
 Modifique el archivo `bin/www` y agregue la referencia al nuevo archivo creado:
@@ -47,12 +52,13 @@ ws.wsConnection(server);
 Modifique el archivo `public/index.html` así:
 
 ```html
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <title>Express</title>
-    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
   </head>
-
   <body>
     <h1>Chat</h1>
     <div id="messages"></div>
@@ -60,17 +66,17 @@ Modifique el archivo `public/index.html` así:
       <input type="text" id="message" />
       <input type="submit" value="submit" />
     </form>
-    <script src="./javascripts/app.js"></script>
+    <script src="./javascripts/script.js"></script>
   </body>
 </html>
 ```
 
-Cree un nuevo archivo `public/javascripts/app.js` con el siguiente contenido:
+Cree un nuevo archivo `public/javascripts/script.js` con el siguiente contenido:
 
 ```javascript
-ws = new WebSocket("ws://localhost:3000");
+const ws = new WebSocket("ws://localhost:3000");
 
-this.ws.onmessage = (msg) => {
+ws.onmessage = (msg) => {
   render(JSON.parse(msg.data));
 };
 
@@ -88,6 +94,7 @@ let handleSubmit = (evt) => {
 
 let form = document.getElementById("form");
 form.addEventListener("submit", handleSubmit);
+
 ```
 
 Desde una consola, ejecute `npm start`. Abra en dos navegadores la URL `http://localhost:3000/`.

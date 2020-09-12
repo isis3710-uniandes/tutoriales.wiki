@@ -27,7 +27,7 @@ const wsConnection = (server) => {
     });
   });
 
-  let sendMessages = () => {
+  const sendMessages = () => {
     clients.forEach((client) => client.send(JSON.stringify(messages)));
   };
 };
@@ -80,21 +80,20 @@ ws.onmessage = (msg) => {
   render(JSON.parse(msg.data));
 };
 
-let render = (data) => {
-  let html = data.map((item) => `<p>${item}</p>`).join(" ");
+const render = (data) => {
+  const html = data.map((item) => `<p>${item}</p>`).join(" ");
   document.getElementById("messages").innerHTML = html;
 };
 
-let handleSubmit = (evt) => {
+const handleSubmit = (evt) => {
   evt.preventDefault();
-  let message = document.getElementById("message");
+  const message = document.getElementById("message");
   ws.send(message.value);
   message.value = "";
 };
 
-let form = document.getElementById("form");
+const form = document.getElementById("form");
 form.addEventListener("submit", handleSubmit);
-
 ```
 
 Desde una consola, ejecute `npm start`. Abra en dos navegadores la URL `http://localhost:3000/`.

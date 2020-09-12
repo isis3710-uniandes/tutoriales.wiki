@@ -33,10 +33,10 @@ exports.wsConnection = wsConnection;
 Modifique el archivo `bin/www` y agregue la referencia al nuevo archivo creado:
 
 ```javascript
-let ws = require("../wslib");
+const ws = require("../wslib");
 ```
 
-En ese mismo archivo, después de haber definido el servidor, inlcuya esta nueva línea:
+En ese mismo archivo, después de haber definido el servidor, incluya esta nueva línea:
 
 ```javascript
 var server = http.createServer(app);
@@ -65,7 +65,7 @@ Modifique el archivo `public/index.html` así:
 </html>
 ```
 
-Cree un nuevo archivo `public/javasripts/app.js` con el siguiente contenido:
+Cree un nuevo archivo `public/javascripts/app.js` con el siguiente contenido:
 
 ```javascript
 ws = new WebSocket("ws://localhost:3000");

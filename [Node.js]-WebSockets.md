@@ -77,10 +77,10 @@ Cree un nuevo archivo `public/javascripts/script.js` con el siguiente contenido:
 const ws = new WebSocket("ws://localhost:3000");
 
 ws.onmessage = (msg) => {
-  render(JSON.parse(msg.data));
+  renderMessages(JSON.parse(msg.data));
 };
 
-const render = (data) => {
+const renderMessages = (data) => {
   const html = data.map((item) => `<p>${item}</p>`).join(" ");
   document.getElementById("messages").innerHTML = html;
 };

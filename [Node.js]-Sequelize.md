@@ -1,8 +1,22 @@
 ## Sequelize
 
-Instale sequelize y sqlite3
+[Sequelize](https://sequelize.org/) es un ORM de Node.js basado en promesas para Postgres, MySQL, MariaDB, SQLite y Microsoft SQL Server. 
+
+En este tutorial integraremos Sequelize y Express.
+
+Cree una nueva aplicación con express-generator: `express --no-view --git expressapi`.
+
+Ingrese a la carpeta `expressapi` e instale las dependencias: `npm install`
+
+Edite el archivo `package.json` y modifique la línea 6 así: `"start": "nodemon ./bin/www"`.
+
+Inicie la aplicación con `npm start`.
+
+Instale sequelize, sqlite3 y Joy
 
 ```
 npm install --save sequelize
 npm install --save sqlite3
+npm install --save joi
 ```
+

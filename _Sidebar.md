@@ -31,6 +31,7 @@
 - [Introducción](%5BNode.js%5D-Introducción)
 - [Funcionalidades Básicas](%5BNode.js%5D-Funcionalidades-Básicas)
 - [Servicios Web RESTful](%5BNode.js%5D-Servicios-Web-RESTful)
+- [Sequelize](%5BNode.js%5D-Sequelize)
 - [Persistencia](%5BNode.js%5D-Persistencia)
 - [WebSockets](%5BNode.js%5D-WebSockets)
 

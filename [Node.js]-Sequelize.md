@@ -20,3 +20,20 @@ npm install --save sqlite3
 npm install --save joi
 ```
 
+Cree un nuevo archivo `lib/sequelize.js` para configurar la conexión a la base de datos: 
+
+```javascript
+const { Sequelize } = require("sequelize");
+
+const sequelize = new Sequelize("database", "", "", {
+  dialect: "sqlite",
+  storage: "./database/database.sqlite",
+});
+
+sequelize.authenticate().then(() => {
+  console.log("Authenticated!");
+});
+
+module.exports = sequelize;
+```
+

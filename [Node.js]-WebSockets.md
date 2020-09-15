@@ -2,6 +2,8 @@
 
 En este ejercio se construirá un chat usando el concepto de WebSockets para establecer comunicación bidireccional entre cliente y servidor.
 
+Instale express generator: `npm install -g express-generator`
+
 Cree un nuevo proyecto de express `express --no-view --git chat`
 
 Instale la librería ws: `npm install ws -save`.

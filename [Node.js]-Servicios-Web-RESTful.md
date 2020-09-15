@@ -47,69 +47,87 @@ app.listen(3000, ()=>{
 
 Con este código de base, usted estará en la capacidad de desarrollar todos los recursos que requiera con acceso incluso mediante todos los métodos previamente mencionados. Automáticamente, `express` realiza el enrutamiento entre URIs y funcionalidades.
 
-El siguiente fragmento de código habilita el acceso a un recurso `estudiantes` a través de los métodos GET, POST, PUT y DELETE. Hasta este punto no se incluyen aspectos de persistencia de la información.
+El siguiente fragmento de código habilita el acceso a un recurso `clients` a través de los métodos GET, POST, PUT y DELETE. Hasta este punto no se incluyen aspectos de persistencia de la información.
 
 ```javascript
-// Importa los módulos que usará la aplicación
-const express = require('express');
+const express = require("express");
+const Joi = require("joi");
 
-// Crea una instancia del servidor
 const app = express();
 
-// Habilita el acceso al recurso ubicado en la raíz del servidor
-app.get('/', function (req, res) {
-	
-  // Similar al módulo http, establece el contenido de la respuesta del servicio
-  res.send('Hello World');
-   
+app.use(express.json());
+
+const clients = [
+  { id: 1, name: "Nestle" },
+  { id: 2, name: "IBM" },
+  { id: 3, name: "Apple" },
+];
+
+app.get("/api/clients", (req, res) => {
+  res.send(clients);
 });
 
-// Habilita el acceso mediante GET al recurso estudiante con id enviado como parámetro
-app.get('/estudiantes/:id', function (req, res) {
-  
-  // Permite obtener el parámetro indicado en el path
-  const id = req.params.id;
-  
-  // Establece el contenido de la respuesta del servicio
-  res.send('Lectura del estudiante con id ' + id);
-   
+app.get("/api/clients/:id", (req, res) => {
+  const client = clients.find((c) => c.id === parseInt(req.params.id));
+  if (!client)
+    return res.status(404).send("The client with the given id was not found.");
+  res.send(client);
 });
 
-// Habilita el acceso mediante POST al recurso estudiante
-app.post('/estudiantes', function (req, res) {
+app.post("/api/clients", (req, res) => {
+  const schema = Joi.object({
+    name: Joi.string().min(3).required(),
+  });
 
-  // Construye la URI del recurso que se está creando
-  const uri = req.originalUrl + '2';
-  
-  // Establece el contenido de la respuesta del servicio
-  res.send('Creación de un nuevo estudiante con URI ' + uri);
-   
+  const { error } = schema.validate(req.body);
+
+  if (error) {
+    return res.status(400).send(error);
+  }
+
+  const client = {
+    id: clients.length + 1,
+    name: req.body.name,
+  };
+
+  clients.push(client);
+  res.send(client);
 });
 
-// Habilita el acceso mediante PUT al recurso estudiante con id enviado como parámetro
-app.put('/estudiantes/:id', function (req, res) {
-  
-  // Permite obtener el parámetro indicado en el path
-  const id = req.params.id;
-  
-  // Similar al módulo http, establece el contenido de la respuesta del servicio
-  res.send('Modifica el estudiante con id ' + id);
-   
+app.put("/api/clients/:id", (req, res) => {
+  const client = clients.find((c) => c.id === parseInt(req.params.id));
+  if (!client)
+    return res.status(404).send("The client with the given id was not found.");
+
+  const schema = Joi.object({
+    name: Joi.string().min(3).required(),
+  });
+
+  const { error } = schema.validate(req.body);
+
+  if (error) {
+    return res.status(400).send(error);
+  }
+
+  client.name = req.body.name;
+
+  res.send(client);
 });
 
-// Habilita el acceso mdiante DELETE al recurso estudiante con id enviado como parámetro
-app.delete('/estudiantes/:id', function (req, res) {
-  
-  // Permite obtener el parámetro indicado en el path
-  const id = req.params.id;
-  
-  // Similar al módulo http, establece el contenido de la respuesta del servicio
-  res.send('Elimina el estudiante con id ' + id);
-   
+app.delete("/api/clients/:id", (req, res) => {
+  const client = clients.find((c) => c.id === parseInt(req.params.id));
+  if (!client)
+    return res.status(404).send("The client with the given id was not found.");
+
+  const index = clients.indexOf(client);
+  clients.splice(index, 1);
+
+  res.send(client);
 });
 
-// Establece el puerto por el cuál escuchará el servidor
-app.listen(3000);
+app.listen(3000, () => {
+  console.log("Listening on port 3000");
+});
 ```
 
 ## Reto 1

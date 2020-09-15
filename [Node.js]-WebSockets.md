@@ -6,6 +6,8 @@ Instale express generator: `npm install -g express-generator`
 
 Cree un nuevo proyecto de express `express --no-view --git chat`
 
+Ingrese a la carpeta chat e instale las dependencias: `npm install`
+
 Instale la librería ws: `npm install ws -save`.
 
 En la raiz cree un nuevo archivo `wslib.js` con el siguiente código:

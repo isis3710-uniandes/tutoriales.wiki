@@ -33,6 +33,8 @@ Ahora en nuestra carpeta del proyecto (en root) creamos un archivo denominado **
 
 Aunque se pueden añadir varias configuraciones, una configuración recomendada es la siguiente:
 
+### Configuración ESLint recomendada
+
 ```
 {
 	  "env": {

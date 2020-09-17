@@ -59,7 +59,12 @@ Aunque se pueden añadir varias configuraciones, una configuración recomendada 
 	    "semi": ["error", "always"],
 	    "no-console": "warn",
 	    "no-var":"error",
-	    "no-undef": 0
+	    "no-undef": 0,
+            "no-alert": "error",
+            "curly": "error",
+            "space-before-blocks": ["warn", "always"],
+            "no-loop-func": "error",
+            "key-spacing": ["warn", {"beforeColon": false, "afterColon": true}]
 }
 
 ```

@@ -4,11 +4,13 @@
 
 En este tutorial integraremos Sequelize y Express.
 
+Instale globalmente el paquete express-generator `npm install -g express-generator`.
+
 Cree una nueva aplicación con express-generator: `express --no-view --git expressapi`.
 
 Ingrese a la carpeta `expressapi` e instale las dependencias: `npm install`
 
-Edite el archivo `package.json` y modifique la línea 6 así: `"start": "nodemon ./bin/www"`.
+Edite el archivo `package.json` y modifique la línea 6 así: `"start": "nodemon ./bin/www"`. (Asegurese de tener instalado globalmente nodemon `npm i -g nodemon`)
 
 Inicie la aplicación con `npm start`.
 

@@ -25,6 +25,7 @@ Si piensa usar MongoDB de manera local, debe además de lo anterior:
 
 - Instalar Mongo Compass (https://www.mongodb.com/products/compass).
 
+* Tenga presente que para el desarrollo local, debe estar corriendo el driver de Mongo.
 
 ## Importar un JSON a una colección
 
@@ -41,7 +42,7 @@ El primer paso para acceder a MongoDB desde Express es realizando la conexión. 
 
 Cree un nuevo archivo `lib/utils/dbUtils.js` para configurar la conexión a la base de datos. Dentro de este archivo se administrará todo lo relacionado con la base de datos.
 
-Para realizar la conexión se requiere un MongoClient y la URI de su MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017, pero para MongoDBs desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URI allí especificada.
+Para realizar la conexión se requiere un MongoClient y la URI de su MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017, pero para MongoDBs desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URI allí especificada. Si desea conocer cómo generar dicha URI, puede basarse en [Connect to MongoDB](https://docs.mongodb.com/guides/server/drivers/), bajo la pestaña Cloud.
 
 Es buena práctica almacenar dicha variable como una [variable de entorno](https://www.npmjs.com/package/dotenv), con el fin de evitar de que por error sea publicada en GitHub y que personas externas se aprovechen de esto.
 

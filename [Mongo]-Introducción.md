@@ -96,7 +96,7 @@ function MongoUtils() {
 #### Insertar un documento
 
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .insertOne({ name: "Medellín" }) // Si no se provee un ID, este será generado automáticamente
@@ -108,7 +108,7 @@ conn.then((client) => {
 
 ```javascript
 // Obtiene todos los documentos de la colección cities
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .find({}) // El JSON vacío indica que se están pidiendo todos los documentos
@@ -125,7 +125,7 @@ En este ejemplo se modifica un único documento: el que tiene el ID «idgenerico
 const ObjectID = require("mongodb").ObjectID;
 
 // Modifica el atributo name de un documento específico
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .updateOne(
@@ -141,7 +141,7 @@ conn.then((client) => {
 
 ```javascript
 // Elimina un documento que cumpla con tener más de 8.000.000 de habitantes.
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .deleteOne(
@@ -160,7 +160,7 @@ Existen varios tipos de operaciones agregadas, sin embargo las más usadas son $
 Para realizar un aggregate tenemos que hacerlo sobre una colección. Con uno de los ejemplos anteriores tendríamos
 
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
@@ -183,7 +183,7 @@ Al final del aggregate necesitamos devolver el resultado como arreglo, haciendo 
 El pipeline sirve para realizar lo mismo que un .find(). Sin embargo, ya que las busquedas de aggregate son más complejas nos permite hacer busquedas más complejas.
 
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
@@ -199,7 +199,7 @@ conn.then((client) => {
 
 Sirve para agrupar elementos que tengan un valor en común según campos dados. Así mismo, podemos utilizar $sum para contar cuantos documentos cumplen con el valor. $group siempre recibe un _id, sin embargo no tiene que ser obligatoriamente el _id del objeto, puede ser cualquier campo siendo este el campo por el que se va a agrupar.
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
@@ -227,7 +227,7 @@ Primero, se puede ver que está el campo como $createdAt, ya que se refiere a un
 Para contar el número de documentos existen varias maneras de realizar el procedimiento. La más sencilla es realizar un .count() después de un .find()
 
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .count()
@@ -242,7 +242,7 @@ Sin embargo, en sharded clusters ([https://docs.mongodb.com/manual/sharding/](ht
 Utilizando $count tenemos (también es posible utilizar un $group por _id: null y contar los documentos con $sum)
 
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
@@ -260,7 +260,7 @@ conn.then((client) => {
 Para obtener documentos distintos después de un find se utiliza .distinct()
 
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .distinct()
@@ -273,7 +273,7 @@ conn.then((client) => {
 Sin embargo, en sharded clusters puede retornar orphaned documents. Por lo cual en este caso utilizamos $group para realizar un .distinct()
 
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
@@ -298,7 +298,7 @@ En este caso utilizamos creamos un arreglo uniqueValues y agregamos cada valor a
 Este pipeline permite realizer los joins que conocemos en bases de datos SQL
 
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
@@ -326,7 +326,7 @@ Es necesario realizar un **$group** después de un lookup cuando nuestro **forei
 Sirve para que cuando realizamos una búsqueda completa solo nos retorne ciertos campos, así evitamos vulnerabilidades en seguridad y tener elementos innecesarios
 
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
@@ -346,7 +346,7 @@ En este caso solo recibimos la descripción y decimos que no vamos a recibir el 
 Funciona como un foreach de los elementos de un arreglo y podemos realizar consultas o modificaciones de estos arreglos
 
 ```javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("departments")
       .aggregate([
@@ -368,7 +368,7 @@ Realiza un ordenamiento según un campo específico
 
 
 ``` javascript
-conn.then((client) => {
+mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([

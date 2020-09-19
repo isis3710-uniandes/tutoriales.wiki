@@ -1,21 +1,37 @@
-## Herramientas
+## MongoDB
+[MongoDB](https://www.mongodb.com/) es una poderosa base de datos no SQL de propósito general orientada a documentos. Almacena sus documentos en un formato [BSON](https://www.mongodb.com/json-and-bson) que puede ser interpretado fácilmente como un JSON desde JavaScript. Una de las razones de [por qué MongoDB es tan popular](https://www.mongodb.com/blog/post/why-mongodb-popular) es gracias a su alta escalabilidad.
+
+En este tutorial integraremos MongoDB y Express.
+
+## Primeros pasos
+
+- Instale globalmente el paquete express-generator `npm install -g express-generator`.
+
+- Cree una nueva aplicación con express-generator: `express --no-view --git expressapi`.
+
+- Ingrese a la carpeta `expressapi` e instale las dependencias: `npm install`
+
+- Edite el archivo `package.json` y modifique la línea 6 así: `"start": "nodemon ./bin/www"`. (Asegurese de tener instalado globalmente nodemon `npm i -g nodemon`)
 
 - Instalar el módulo mongodb con el comando `npm install mongodb --save`.
+
+### Para desarrollo local:
+
+Si piensa usar MongoDB de manera local, debe hacer adicionalmente a lo anterior:
 
 - Instalar MongoDB (https://www.mongodb.com/download-center/community).
 
 - Instalar Mongo Compass (https://www.mongodb.com/products/compass).
 
-### Importar un JSON a una colección
 
-Desde una consola ingresar el siguiente comando:
+## Importar un JSON a una colección
+
+Si está usando MongoDB local, puede importar un archivo JSON desde una consola ingresando el siguiente comando:
 
 `mongoimport --db basededatos --collection coleccion --file .\archivo.json --jsonArray`
 
-## ¿Qué es MongoDB?
-[MongoDB](https://www.mongodb.com/) es una poderosa base de datos no SQL de propósito general orientada a documentos. Almacena sus documentos en un formato [BSON](https://www.mongodb.com/json-and-bson) que puede ser interpretado fácilmente como un JSON desde JavaScript. Una de las razones de [por qué MongoDB es tan popular](https://www.mongodb.com/blog/post/why-mongodb-popular) es gracias a su alta escalabilidad.
 
-## Usando MongoDB desde Node.js:
+## Usando MongoDB desde Express:
 
 ### Preparar la conexión
 

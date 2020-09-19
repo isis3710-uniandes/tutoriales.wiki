@@ -44,8 +44,6 @@ Cree un nuevo archivo `lib/utils/MongoUtils.js` para configurar la conexión a l
 Asegúrese de crear un objeto del que se pueda exportar todas las funciones que haremos en este tutorial. Se debería ver algo como esto:
 
 ```javascript
-// En dbUtils.js
-
 function MongoUtils() {
   const mu = {};
   
@@ -55,6 +53,12 @@ function MongoUtils() {
 }
 
 module.exports = MongoUtils();
+```
+
+De esta manera, si en futuro requiere realizar operaciones desde Express con la base de datos, bastará con importar el módulo que acabamos de crear:
+
+```javascript
+mu = require('lib/utils/MongoUtils.js');
 ```
 
 ### Preparar la conexión

@@ -33,11 +33,11 @@ Si está usando MongoDB local, puede importar un archivo JSON desde una consola 
 
 `mongoimport --db basededatos --collection coleccion --file .\archivo.json --jsonArray`
 
-## Integrando MongoDB con Express:
+## Integrando MongoDB con Express
 
-## Garantizar el acceso a dbUtils desde otros módulos:
+### Crear y modularizar MongoUtils
 
-Un paso importante para garantizar la modularidad de nuestro código en Express, es separar todo lo relacionado a la base de datos en un módulo independiente.
+Un paso importante para garantizar la integridad de Mongo con Express es modularizar todo lo relacionado a la base de datos en un archivo independiente.
 
 Cree un nuevo archivo `lib/utils/MongoUtils.js` para configurar la conexión a la base de datos.
 

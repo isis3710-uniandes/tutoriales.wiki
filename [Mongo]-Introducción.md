@@ -13,11 +13,11 @@ En este tutorial integraremos MongoDB y Express.
 
 - Edite el archivo `package.json` y modifique la línea 6 así: `"start": "nodemon ./bin/www"`. (Asegurese de tener instalado globalmente nodemon `npm i -g nodemon`)
 
-- Instalar el módulo mongodb con el comando `npm install mongodb --save`.
+- Instale el módulo mongodb con el comando `npm install mongodb --save`.
 
 ### Para desarrollo local:
 
-Si piensa usar MongoDB de manera local, debe hacer adicionalmente a lo anterior:
+Si piensa usar MongoDB de manera local, debe además de lo anterior:
 
 - Instalar MongoDB (https://www.mongodb.com/download-center/community).
 
@@ -31,11 +31,17 @@ Si está usando MongoDB local, puede importar un archivo JSON desde una consola 
 `mongoimport --db basededatos --collection coleccion --file .\archivo.json --jsonArray`
 
 
-## Usando MongoDB desde Express:
+## Integrando MongoDB a Express:
 
 ### Preparar la conexión
 
-Una vez se haya instalado MongoDB en el proyecto de Node.js bajo sus dependencias (--save) el primer paso será preparar la conexión. Esta será necesaria para todas las demás operaciones. Para ello, se requiere un MongoClient y la URI de su MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017, pero para MongoDBs desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URI allí especificada. Es buena práctica almacenar dicha variable como una [variable de entorno](https://www.npmjs.com/package/dotenv), con el fin de evitar de que por error sea publicada en GitHub y que personas externas se aprovechen de esto.
+El primer paso para acceder a MongoDB desde Express es realizando la conexión. Tenga presente que esta será necesaria para todas las demás operaciones.
+
+Cree un nuevo archivo `lib/utils/dbUtils.js` para configurar la conexión a la base de datos. Dentro de este archivo se administrará todo lo relacionado con la base de datos.
+
+Para realizar la conexión se requiere un MongoClient y la URI de su MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017, pero para MongoDBs desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URI allí especificada.
+
+Es buena práctica almacenar dicha variable como una [variable de entorno](https://www.npmjs.com/package/dotenv), con el fin de evitar de que por error sea publicada en GitHub y que personas externas se aprovechen de esto.
 
 ```javascript
 const MongoClient = require('mongodb').MongoClient;

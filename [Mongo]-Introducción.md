@@ -25,7 +25,7 @@ Si piensa usar MongoDB de manera local, debe además de lo anterior:
 
 - Instalar Mongo Compass (https://www.mongodb.com/products/compass).
 
-* Tenga presente que para el desarrollo local, debe estar corriendo el driver de Mongo.
+Tenga presente que para el desarrollo local, debe estar corriendo el driver de Mongo.
 
 ## Importar un JSON a una colección
 
@@ -33,27 +33,60 @@ Si está usando MongoDB local, puede importar un archivo JSON desde una consola 
 
 `mongoimport --db basededatos --collection coleccion --file .\archivo.json --jsonArray`
 
+## Integrando MongoDB con Express:
 
-## Integrando MongoDB a Express:
+## Garantizar el acceso a dbUtils desde otros módulos:
+
+Un paso importante para garantizar la modularidad de nuestro código en Express, es separar todo lo relacionado a la base de datos en un módulo independiente.
+
+Cree un nuevo archivo `lib/utils/MongoUtils.js` para configurar la conexión a la base de datos.
+
+Asegúrese de crear un objeto del que se pueda exportar todas las funciones que haremos en este tutorial. Se debería ver algo como esto:
+
+```javascript
+// En dbUtils.js
+
+function MongoUtils() {
+  const mu = {};
+  
+  // ...
+  
+  return mu;
+}
+
+module.exports = MongoUtils();
+```
 
 ### Preparar la conexión
 
 El primer paso para acceder a MongoDB desde Express es realizando la conexión. Tenga presente que esta será necesaria para todas las demás operaciones.
 
-Cree un nuevo archivo `lib/utils/dbUtils.js` para configurar la conexión a la base de datos. Dentro de este archivo se administrará todo lo relacionado con la base de datos.
-
 Para realizar la conexión se requiere un MongoClient y la URI de su MongoDB. Para el desarrollo local, MongoDB usa por defecto el puerto 27017, pero para MongoDBs desplegadas en la nube ([Mongo Atlas](https://www.mongodb.com/cloud/atlas)) se debe usar la URI allí especificada. Si desea conocer cómo generar dicha URI, puede basarse en [Connect to MongoDB](https://docs.mongodb.com/guides/server/drivers/), bajo la pestaña Cloud.
 
 Es buena práctica almacenar dicha variable como una [variable de entorno](https://www.npmjs.com/package/dotenv), con el fin de evitar de que por error sea publicada en GitHub y que personas externas se aprovechen de esto.
 
+En MongoUtils.js importe los siguientes elementos:
+
 ```javascript
 const MongoClient = require('mongodb').MongoClient;
 const uri = 'mongodb://localhost:27017/';
-
-// Esta variable almacenará la conexión a MongoDB.
-// Tenga presente que es una promesa que deberá ser resuelta.
-const conn = MongoClient.connect( uri,  {useNewUrlParser: true, useUnifiedTopology: true });
 ```
+
+Ahora dentro de function MongoUtils() podemos comenzar a crear funciones para la variable mu:
+
+```javascript
+// ..
+
+function MongoUtils() {
+  const mu = {};
+
+  // Esta variable almacenará la conexión a MongoDB.
+  // Tenga presente que es una promesa que deberá ser resuelta.
+  mu.conn = MongoClient.connect( uri,  {useNewUrlParser: true, useUnifiedTopology: true });
+  
+  // ...
+```
+
 ### Algunas operaciones CRUD:
 
 #### Insertar un documento
@@ -346,7 +379,6 @@ conn.then((client) => {
 ```
 
 En este caso organizamos las ciudades en orden descendente según su fecha de creación.
-
 
 ## Documentación adicional
 

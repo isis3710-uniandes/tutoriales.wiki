@@ -35,32 +35,6 @@ Si está usando MongoDB local, puede importar un archivo JSON desde una consola 
 
 ## Integrando MongoDB con Express
 
-### Crear y modularizar MongoUtils
-
-Un paso importante para garantizar la integridad de Mongo con Express es modularizar todo lo relacionado a la base de datos en un archivo independiente.
-
-Cree un nuevo archivo `lib/utils/MongoUtils.js` para configurar la conexión a la base de datos.
-
-Asegúrese de crear un objeto del que se pueda exportar todas las funciones que haremos en este tutorial. Se debería ver algo como esto:
-
-```javascript
-function MongoUtils() {
-  const mu = {};
-  
-  // ...
-  
-  return mu;
-}
-
-module.exports = MongoUtils();
-```
-
-De esta manera, si en futuro requiere realizar operaciones desde Express con la base de datos, bastará con importar el módulo que acabamos de crear:
-
-```javascript
-mu = require('lib/utils/MongoUtils.js');
-```
-
 ### Preparar la conexión
 
 El primer paso para acceder a MongoDB desde Express es realizando la conexión. Tenga presente que esta será necesaria para todas las demás operaciones.
@@ -69,17 +43,19 @@ Para realizar la conexión se requiere un MongoClient y la URI de su MongoDB. Pa
 
 Es buena práctica almacenar dicha variable como una [variable de entorno](https://www.npmjs.com/package/dotenv), con el fin de evitar de que por error sea publicada en GitHub y que personas externas se aprovechen de esto.
 
-En MongoUtils.js importe los siguientes elementos:
+Un paso importante para garantizar la integridad de Mongo con Express es modularizar todo lo relacionado a la base de datos en un archivo independiente. Cree un nuevo archivo `lib/utils/mongo.js` para configurar la conexión a la base de datos  e importe los siguientes elementos:
 
 ```javascript
 const MongoClient = require('mongodb').MongoClient;
 const uri = 'mongodb://localhost:27017/';
 ```
 
-Ahora dentro de function MongoUtils() podemos comenzar a crear funciones para la variable mu:
+Ahora cree function llamada MongoUtils() para comenzar a crear conexión a la base de datos:
 
 ```javascript
 // ..
+const MongoClient = require('mongodb').MongoClient;
+const uri = 'mongodb://localhost:27017/';
 
 function MongoUtils() {
   const mu = {};
@@ -87,8 +63,93 @@ function MongoUtils() {
   // Esta variable almacenará la conexión a MongoDB.
   // Tenga presente que es una promesa que deberá ser resuelta.
   mu.conn = MongoClient.connect( uri,  {useNewUrlParser: true, useUnifiedTopology: true });
-  
+  }
+module.exports = MongoUtils();
   // ...
+```
+
+
+De esta manera, si en futuro requiere realizar operaciones desde Express con la base de datos, bastará con importar el módulo que acabamos de crear:
+
+```javascript
+mu = require('lib/utils/mongo.js');
+```
+### Creación de API 
+
+Se desea crear un API Rest para el recurso producto. Se espera crear un servicio para obtener los productos y otro para insertar un nuevo producto a la base de datos de Mongo.
+
+[GET] http://localhost:3000/products
+[POST] http://localhost:3000/products
+
+Para esto cree el archivo controllers/product.js el cual contendrá toda la lógica entre el cliente de Mongo y la base de datos. Tenga en cuenta que hemos importado el archivo mongo.js el cual exporta un objeto con la conexión. 
+```javascript
+const mdbconn = require('../lib/utils/mongo.js');
+
+function getProducts() {
+  return mdbconn.conn.then((client) => {
+    return client.db('isis3710').collection('productos').find({}).toArray();
+  });
+}
+
+function insertProduct(product) {
+  return mdbconn.conn.then((client) => {
+    return client.db('isis3710').collection('productos').insertOne(product); // Si no se provee un ID, este será generado automáticamente
+  });
+}
+
+module.exports = [getProducts, insertProduct];
+```
+
+Cree el archivo products.js el cual se encargará de manejar las rutas para el recurso producto.
+
+```javascript
+var express = require('express');
+var router = express.Router();
+var [getProducts, insertProduct] = require('../controllers/product');
+
+/* GET product listing. */
+router.get('/', async function (req, res, next) {
+  const products = await getProducts();
+  console.warn('products->', products);
+  res.send(products);
+});
+/**
+ * POST product
+ */
+router.post('/', async function (req, res, next) {
+  const newProduct = await insertProduct(req.body);
+  console.warn('insert products->', newProduct);
+  res.send(newProduct);
+});
+
+module.exports = router;
+```
+
+Finalmente, adicione el nuevo router al archivo app.js. 
+
+```javascript
+var express = require('express');
+var path = require('path');
+var cookieParser = require('cookie-parser');
+var logger = require('morgan');
+
+var indexRouter = require('./routes/index');
+var usersRouter = require('./routes/users');
+var productsRouter = require('./routes/products');
+
+var app = express();
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use('/', indexRouter);
+app.use('/users', usersRouter);
+app.use('/products', productsRouter);
+
+module.exports = app;
 ```
 
 ### Algunas operaciones CRUD:

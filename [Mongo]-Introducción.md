@@ -176,9 +176,8 @@ mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .find({}) // El JSON vacío indica que se están pidiendo todos los documentos
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 });
 ```
 

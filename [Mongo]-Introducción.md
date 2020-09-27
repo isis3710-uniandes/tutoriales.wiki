@@ -228,9 +228,8 @@ mu.conn.then((client) => {
       .collection("cities")
       .aggregate([
 ])	
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 });
 
 ```
@@ -252,9 +251,8 @@ mu.conn.then((client) => {
       .aggregate([
 { $match: { name: ‘Envigado’ } }
 ])	
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data)
+      .finally(() => client.close());
 });
 ```
 
@@ -276,9 +274,8 @@ mu.conn.then((client) => {
 
  } }  
 ])	
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 });
 ```
 
@@ -294,9 +291,8 @@ mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .count()
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 });
 
 ```
@@ -312,9 +308,8 @@ mu.conn.then((client) => {
 { $match: { name: ‘Envigado’ } },
 { $count: ‘count’ },
 ])	
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 });
 ```
 
@@ -327,9 +322,8 @@ mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .distinct()
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 });
 ```
 
@@ -348,9 +342,8 @@ mu.conn.then((client) => {
 
  } }  
 ])	
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 });
 ```
 
@@ -376,9 +369,8 @@ mu.conn.then((client) => {
 
  } }  
 ])	
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 });
 ```
 
@@ -396,9 +388,8 @@ mu.conn.then((client) => {
 { $match: { name: ‘Envigado’ } },
 { $project: { description: 1, population:  0 } }
 ])	
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 });
 ```
 
@@ -416,9 +407,8 @@ mu.conn.then((client) => {
 { $unwind: { ‘$cities ’ }  },
 { $project: { ‘cities.population’: { $add: [ 1 ] } } }
 ])	
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 ```
 
 
@@ -439,9 +429,8 @@ mu.conn.then((client) => {
 { $sort: {  createdAt: -1 }}
 }
 ])	
-      .toArray((err, data) => {
-        console.log(data);
-    }).finally(() => client.close());
+      .toArray((err, data) => console.log(data))
+      .finally(() => client.close());
 });
 ```
 

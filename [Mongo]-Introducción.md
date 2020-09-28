@@ -239,10 +239,15 @@ Para realizar un aggregate tenemos que hacerlo sobre una colección. Con uno de 
 mu.conn().then((client) => {
     client.db("Population")
       .collection("cities")
-      .aggregate([
-])	
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .aggregate([ ])	
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 });
 
 ```
@@ -262,10 +267,16 @@ mu.conn().then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
-{ $match: { name: ‘Envigado’ } }
-])	
-      .toArray((err, data) => console.log(data)
-      .finally(() => client.close());
+         { $match: { name: ‘Envigado’ } }
+      ])	
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 });
 ```
 
@@ -277,16 +288,14 @@ mu.conn().then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
-{ $match: { departamento: ‘Antioquia’ } },
-{
-    $group : {
-       _id : { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
-       count: { $sum: 1 }
-    }
-  },
-
- } }  
-])	
+         { $match: { departamento: ‘Antioquia’ } },
+         {
+            $group : {
+                       _id : { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } },
+                       count: { $sum: 1 }
+                     }
+          },
+       ])	
       .toArray((err, data) => {
           if (err) {
             console.log("Error: ", err); // Si hay un error se muestra

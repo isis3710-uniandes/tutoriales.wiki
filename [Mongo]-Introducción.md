@@ -167,7 +167,7 @@ module.exports = app;
 #### Insertar un documento
 
 ```javascript
-mu.conn.then((client) => {
+mu.conn().then((client) => {
     client.db("Population")
       .collection("cities")
       .insertOne({ name: "Medellín" }) // Si no se provee un ID, este será generado automáticamente.

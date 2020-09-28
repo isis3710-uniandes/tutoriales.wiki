@@ -11,7 +11,7 @@ Importe la colección a Mongo
 
 `mongoimport --db seriesdb --collection series --file series.json --jsonArray`
 
-Cree un archivo de configuración ``lib/mongoUtils` con el siguiente contenido:
+Cree un archivo de configuración `lib/mongoUtils` con el siguiente contenido:
 
 ```javascript
 const { MongoClient } = require("mongodb");

@@ -5,7 +5,7 @@ Después de crear una aplicación con express, instale mongo
 
 Descargue un json de ejemplo
 
-``wget https://gist.githubusercontent.com/josejbocanegra/8490b48961a69dcd2bfd8a360256d0db/raw/34ff30dbc32392a69eb0e08453a3fc975a3890f0/series.json`
+`wget https://gist.githubusercontent.com/josejbocanegra/8490b48961a69dcd2bfd8a360256d0db/raw/34ff30dbc32392a69eb0e08453a3fc975a3890f0/series.json`
 
 Importe la colección a Mongo
 

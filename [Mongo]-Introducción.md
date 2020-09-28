@@ -95,13 +95,13 @@ Para esto cree el archivo controllers/product.js el cual contendrá toda la lóg
 const mdbconn = require('../lib/utils/mongo.js');
 
 function getProducts() {
-  return mdbconn.conn.then((client) => {
+  return mdbconn.conn().then((client) => {
     return client.db('isis3710').collection('productos').find({}).toArray();
   });
 }
 
 function insertProduct(product) {
-  return mdbconn.conn.then((client) => {
+  return mdbconn.conn().then((client) => {
     return client.db('isis3710').collection('productos').insertOne(product); // Si no se provee un ID, este será generado automáticamente
   });
 }
@@ -170,8 +170,8 @@ module.exports = app;
 mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
-      .insertOne({ name: "Medellín" }) // Si no se provee un ID, este será generado automáticamente
-      .finally(() => client.close()); // Es buena práctica de seguridad cerrar la conexión al final de cada operación
+      .insertOne({ name: "Medellín" }) // Si no se provee un ID, este será generado automáticamente.
+      .finally(() => client.close()); // Es buena práctica de seguridad cerrar la conexión al final de la inserción.
 });
 ```
 
@@ -179,12 +179,18 @@ mu.conn.then((client) => {
 
 ```javascript
 // Obtiene todos los documentos de la colección cities
-mu.conn.then((client) => {
+mu.conn().then((client) => {
     client.db("Population")
       .collection("cities")
-      .find({}) // El JSON vacío indica que se están pidiendo todos los documentos
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .find({}) // El JSON vacío indica que se están pidiendo todos los documentos.
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra en consola.
+          } else {
+            console.log(data);
+          }
+          client.close(); // El cierre de la conexión se realiza una vez se obtuvo respuesta.
+        })
 });
 ```
 
@@ -195,7 +201,7 @@ En este ejemplo se modifica un único documento: el que tiene el ID «idgenerico
 const ObjectID = require("mongodb").ObjectID;
 
 // Modifica el atributo name de un documento específico
-mu.conn.then((client) => {
+mu.conn().then((client) => {
     client.db("Population")
       .collection("cities")
       .updateOne(
@@ -230,7 +236,7 @@ Existen varios tipos de operaciones agregadas, sin embargo las más usadas son $
 Para realizar un aggregate tenemos que hacerlo sobre una colección. Con uno de los ejemplos anteriores tendríamos
 
 ```javascript
-mu.conn.then((client) => {
+mu.conn().then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
@@ -252,7 +258,7 @@ Al final del aggregate necesitamos devolver el resultado como arreglo, haciendo 
 El pipeline sirve para realizar lo mismo que un .find(). Sin embargo, ya que las busquedas de aggregate son más complejas nos permite hacer busquedas más complejas.
 
 ```javascript
-mu.conn.then((client) => {
+mu.conn().then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
@@ -267,7 +273,7 @@ mu.conn.then((client) => {
 
 Sirve para agrupar elementos que tengan un valor en común según campos dados. Así mismo, podemos utilizar $sum para contar cuantos documentos cumplen con el valor. $group siempre recibe un _id, sin embargo no tiene que ser obligatoriamente el _id del objeto, puede ser cualquier campo siendo este el campo por el que se va a agrupar.
 ```javascript
-mu.conn.then((client) => {
+mu.conn().then((client) => {
     client.db("Population")
       .collection("cities")
       .aggregate([
@@ -281,8 +287,14 @@ mu.conn.then((client) => {
 
  } }  
 ])	
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 });
 ```
 
@@ -298,8 +310,14 @@ mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .count()
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 });
 
 ```
@@ -315,8 +333,14 @@ mu.conn.then((client) => {
 { $match: { name: ‘Envigado’ } },
 { $count: ‘count’ },
 ])	
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 });
 ```
 
@@ -329,8 +353,14 @@ mu.conn.then((client) => {
     client.db("Population")
       .collection("cities")
       .distinct()
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 });
 ```
 
@@ -349,8 +379,14 @@ mu.conn.then((client) => {
 
  } }  
 ])	
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 });
 ```
 
@@ -376,8 +412,14 @@ mu.conn.then((client) => {
 
  } }  
 ])	
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 });
 ```
 
@@ -395,8 +437,14 @@ mu.conn.then((client) => {
 { $match: { name: ‘Envigado’ } },
 { $project: { description: 1, population:  0 } }
 ])	
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 });
 ```
 
@@ -414,8 +462,14 @@ mu.conn.then((client) => {
 { $unwind: { ‘$cities ’ }  },
 { $project: { ‘cities.population’: { $add: [ 1 ] } } }
 ])	
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 ```
 
 
@@ -436,8 +490,14 @@ mu.conn.then((client) => {
 { $sort: {  createdAt: -1 }}
 }
 ])	
-      .toArray((err, data) => console.log(data))
-      .finally(() => client.close());
+      .toArray((err, data) => {
+          if (err) {
+            console.log("Error: ", err); // Si hay un error se muestra
+          } else {
+            client.close(); // Es buena práctica cerrar la conexión a la base de datos
+            console.log(data);
+          }
+        });
 });
 ```
 

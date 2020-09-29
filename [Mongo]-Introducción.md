@@ -69,7 +69,7 @@ function MongoUtils() {
     });
     return client.connect();
   };
- 
+  return mu;
 }
 module.exports = MongoUtils();
   // ...
@@ -171,7 +171,6 @@ mu.conn().then((client) => {
     client.db("Population")
       .collection("cities")
       .insertOne({ name: "Medellín" }) // Si no se provee un ID, este será generado automáticamente.
-      .finally(() => client.close()); // Es buena práctica de seguridad cerrar la conexión al final de la inserción.
 });
 ```
 
@@ -208,7 +207,6 @@ mu.conn().then((client) => {
         { _id: new ObjectID("idgenerico123") }, // Filtro al documento que queremos modificar
         { $set: { name: "Envigado" } } // El cambio que se quiere realizar
       )
-      .finally(() => client.close())
     });
 ```
 * Si se usa updateOne con un filtro que haga match con más de un documento, MongoDB sólo modificará el primero. Para modificar varios documentos simultáneamente puede usar la función [updateMany()](https://docs.mongodb.com/drivers/node/usage-examples/updateMany).
@@ -223,7 +221,6 @@ mu.conn.then((client) => {
       .deleteOne(
         { population: { $gt: 8000000 } }
       )
-      .finally(() => client.close())
     });
 ```
 * De manera similar como sucede con updateOne, deleteOne sólo eliminará el primer documento que cumpla la consulta indicada. Para eliminar varios documentos simultáneamente puede usar la función [deleteMany()](https://docs.mongodb.com/drivers/node/usage-examples/deleteMany).

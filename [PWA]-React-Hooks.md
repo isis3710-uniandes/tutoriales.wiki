@@ -1,12 +1,12 @@
 ### Herramientas
 
-En este tutorial se creará una versión inicial de una PWA en react. Para ello se necesita tener previamente instalado un servidor web (`npm install -g http-server`).
+En este tutorial se creará una versión inicial de una PWA en react. Para ello se necesita tener previamente instalado un servidor web, por ejemplo: `npm install -g http-server`.
 
 Las pruebas se harán con las herramientas de desarrollo de Google Chrome. 
 
 ### Inicio
 
-Cree un nuevo proyecto en React con `npx create-react-app jokesapp`.
+Cree un nuevo proyecto en React con `npx create-react-app jokesapp --template cra-template-pwa`.
 
 Ingrese a la carpeta `jokesapp` y compile la aplicación para un entorno de producción con el comando `npm run build`. Esto debe crear una nueva carpeta denominada `build/`.
 
@@ -18,10 +18,9 @@ Abra las herramientas de desarrollo de su navegador y verifique en la pestaña A
 
 Para comprobarlo, marque la casilla _Offline_, y deberá ver el _Downsaur_.
 
-
 ### Agregando soporte para PWA
 
-Vaya al archivo `src/index.js` y cambie la línea 12 por `serviceWorker.register();` 
+Vaya al archivo `src/index.js` y cambie la línea 18 por `serviceWorkerRegistration.register();` 
 
 Recompile la aplicación para un entorno de producción, inicie el servidor web y mire el comportamiento en las herramientas de desarrollo. Debe ver que ya existe un Service Worker, y si pone el navegador fuera de línea, la applicación continúa apareciendo en el cache de navegador.
 
@@ -29,21 +28,21 @@ Recompile la aplicación para un entorno de producción, inicie el servidor web 
 
 Modifique el archivo `public/index.html`, por ejemplo, cambiando el título de la página.
 
-Recompile la aplicación para un entorno de producción, inicie el servidor web y es posible que la página no se actualice a la nueva versión. Por tanto es necesario forzar la limpieza del cache y hacer un _hard reload_ de la página. Para esto, haga click derecho en el ícono de actualización que está en la parte izquierda de la barra de direcciones. 
+Recompile la aplicación para un entorno de producción, inicie el servidor web y es posible que la página no se actualice a la nueva versión. Por tanto es necesario forzar la limpieza del cache y hacer un _hard reload_ de la página. Para esto, haga click derecho en el ícono de actualización que está en la parte izquierda de la barra de direcciones y seleccione `Empty Cache and Hard Reload`. 
 
 ### Agregando funcionalidades adicionales
 
 Tomando como referencia lo visto en las clases anteriores, realice lo siguiente:
 
-* Cree un nuevo componente denominado `joke`
-* En el estado del componente, cree un atributo denominado `joke: ""`
-* En el método componentDidMount del componente, haga un fetch al endpoint: https://api.chucknorris.io/jokes/random, el cual retorna un objeto que contiene un chiste aleatorio sobre Chuck Norris
+* Cree un nuevo componente denominado `Joke`
+* Cree un hook de estado para un atributo denominado `joke`
+* En un hook de efecto haga un fetch al endpoint: https://api.chucknorris.io/jokes/random, el cual retorna un objeto que contiene un chiste aleatorio sobre Chuck Norris
 * Cambie el estado del componente, asignando al atributo `joke` lo retornado por _fetch_ en el atributo `value`.
-* En la vista del componente incluya un encabezado de primer nivel en que se muestre el valor del atributo `joke` del estado. 
+* En la vista del componente incluya un encabezado de primer nivel con el texto Joke, y un párrafo en el que se muestre el valor del atributo `joke` del estado. 
 
 Modifique el archivo `public/index.html` y agregue está línea en el encabezado:
 
-```
+```html
 <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
 ```
 
@@ -75,32 +74,31 @@ code {
 ```
 Recompile la aplicación para un entorno de producción y visualice los resultados.
 
-Para garantizar que siempre se puede visualizar algo en la página así se pierda conexión, modifique el método componentDidMount del componente así:
+Para garantizar que siempre se puede visualizar algo en la página así se pierda conexión, modifique el hook de efecto del componente así:
 
 ```javascript
-componentDidMount() {
-  if (!navigator.onLine) {
-      if (localStorage.getItem('joke') === null)
-          this.setState({ joke: "loading..." })
-      else
-          this.setState({ joke: localStorage.getItem('joke') });
-  }
-
-  fetch("https://api.chucknorris.io/jokes/random")
-    .then(res => {
-        return res.json();
-    }).then(res => {
-        this.setState({ joke: res.value });
-        localStorage.setItem('joke', res.value);
-    });
-}
+useEffect(()=>{
+        if(!navigator.onLine){
+            if(localStorage.getItem("joke") === null) {
+                setJoke("Loading...")
+            } else {
+                setJoke(localStorage.getItem("joke"));
+            }
+        } else {
+            const URL = "https://api.chucknorris.io/jokes/random";
+            fetch(URL).then(res=>res.json()).then(res=>{
+                setJoke(res.value);
+                localStorage.setItem("joke", res.value);
+            })
+        }
+    }, []);
 ```
 
 Recompile la aplicación para un entorno de producción y visualice los resultados.
 
 ### Reto
 
-Usando el api de Marvel (https://developer.marvel.com/) desarrolle una aplicación en React que mueste información sobre los personajes de marvel (https://gateway.marvel.com:443/v1/public/characters?).
+Usando el api de Marvel (https://developer.marvel.com/) desarrolle una PWA en React que mueste información sobre los personajes de marvel (https://gateway.marvel.com:443/v1/public/characters?).
 
 Recuerde que en la URL del endpoint debe pasar 3 parámetros:
 

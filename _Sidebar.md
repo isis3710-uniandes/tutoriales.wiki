@@ -92,6 +92,7 @@
 
 - [PWA con Angular](%5BPWA%5D-Angular)
 - [PWA con React](%5BPWA%5D-React)
+- [PWA con React Hooks](%5BPWA%5D-React-Hooks)
 
 ---
 

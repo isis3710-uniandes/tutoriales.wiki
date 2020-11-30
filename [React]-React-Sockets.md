@@ -29,5 +29,18 @@ app.use('/api/movies', moviesRouter);
 module.exports = app;
 ```
 
+Borre los archivos de la carpeta `routes` y cree uno denominado `movies` con el siguiente contenido:
+
+```
+var express = require('express');
+var router = express.Router();
+
+/* GET home page. */
+router.get('/', function(req, res, next) {
+    res.send([{name: "Casablanca"}, {name: "Citizen Kane"}])
+});
+
+module.exports = router;
+```
 
 

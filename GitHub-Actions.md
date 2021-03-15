@@ -67,6 +67,7 @@ jobs:
   simple_deployment_pipeline:
     runs-on: ubuntu-18.04
     steps:
+      - uses: actions/checkout@v2
       - uses: actions/setup-node@v1
         with:
           node-version: '12.x'
@@ -76,7 +77,7 @@ jobs:
         run: npm run eslint
 ```
 
-* Verifique para que sirve la expresión `uses: actions/setup-node@v1` en la documentación.
+* Verifique para que sirve las expresiones `uses: actions/setup-node@v1` y `- uses: actions/checkout@v2` en la documentación.
 * Al ir a la pestaña de actions en Github debería aparecer varios errores en el linter y la ejecución del job debe ser fallida.
 * Realice la corrección de todos los errores en la aplicación para obtener una ejecución exitosa. 
 

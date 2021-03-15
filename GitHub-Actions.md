@@ -41,7 +41,11 @@ jobs:
 
 * Identificar y entender cada una de las lineas del archivo `hello.yml`. Para esto puede ir a la [documentación](https://docs.github.com/en/actions/reference/events-that-trigger-workflows) 
 
-* Realizar commit y push de la workflow `hello.yml`. Luego, ir a la pestaña de Actions del repositorio forkeado y revisar que se haya ejecutado el job definido en el workflow. 
+* Realizar commit y push de la workflow `hello.yml`. Luego, ir a la pestaña de Actions del repositorio forkeado y revisar que se haya ejecutado el job definido en el workflow.
+
+* Agregue un nuevo paso (step) al job para obtener la fecha actual por consola. Recuerda que el ambiente es Ubuntu. [Documentación date](https://man7.org/linux/man-pages/man1/date.1.html)
+
+
 
 
 

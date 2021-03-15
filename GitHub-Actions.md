@@ -81,6 +81,20 @@ jobs:
 * Al ir a la pestaña de actions en Github debería aparecer varios errores en el linter y la ejecución del job debe ser fallida.
 * Realice la corrección de todos los errores en la aplicación para obtener una ejecución exitosa. 
 
+### Build
+* Agregue el siguiente paso para realizar la construcción de la carpeta `build`. Esta carpeta contiene todos los js minificados y optimizados para despliegues a producción. 
+
+```yml
+  - name: Build
+    run: npm run build
+```
+* Verifique la correcta construcción en la pestaña Actions del repositorio después de hacer commit y push de los cambios.
+
+
+
+
+
+
 
 
 

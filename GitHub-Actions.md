@@ -16,7 +16,7 @@
 * Verifique el funcionamiento de la aplicación de pokemons en la siguiente url : **http://localhost:3000**
 
 
-## Configuración inicial de Github Actions
+## Ejemplo básico de Github Actions
 
 * Cree un workflow para el repositorio forkeado. Para esto cree un directorio en la raíz del repositorio con el nombre `.github/workflows`, dentro de este directorio cree el archivo `hello.yml `. El archivo `hello.yml` sólo ejecutará la impresión por consola de "Hello ISIS3710", tal como se muestra en el siguiente archivo:
 
@@ -44,6 +44,41 @@ jobs:
 * Realizar commit y push de la workflow `hello.yml`. Luego, ir a la pestaña de Actions del repositorio forkeado y revisar que se haya ejecutado el job definido en el workflow.
 
 * Agregue un nuevo paso (step) al job para obtener la fecha actual por consola. Recuerda que el ambiente es Ubuntu. [Documentación date](https://man7.org/linux/man-pages/man1/date.1.html)
+
+* Realice el commit y push y verifique la ejecución del job en GitHub.
+
+
+## Ejecución proyecto React con Github Actions
+
+En esta sección, se espera configurar un workflow para instalar las dependecias del proyecto de React y ejecutar ESLint para verficar el estilo de código de la aplicación.
+
+* Cree un nuevo archivo en el directorio `.github/workflows` con el nombre de `pipeline.yml`. Este archivo se encargará de configurar el job con los distintos pasos para hacer la instalación de dependencias y la ejecución del linter. Copie las siguientes lineas de código en el archvo pipeline.yml y realice commit y push.
+
+```yml
+
+name: Pipeline React
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  simple_deployment_pipeline:
+    runs-on: ubuntu-18.04
+    steps:
+      - uses: actions/setup-node@v1
+        with:
+          node-version: '12.x'
+      - name: npm install 
+        run: npm install  
+      - name: lint
+        run: npm run eslint
+```
+
+* Verifique para que sirve la expresión `uses: actions/setup-node@v1` en la documentación.
+* Al ir a la pestaña de actions en Github debería aparecer varios errores en el linter y la ejecución del job debe ser fallida.
+* Realice la corrección de todos los errores en la aplicación para obtener una ejecución exitosa. 
 
 
 

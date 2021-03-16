@@ -140,7 +140,7 @@ Para más información y opciones en el despliegue a Heroku usando la acción `a
 
 * Realice el commit y el push y verifique la correcta construcción y despliegue en Heroku. 
 
-* Si nos damos cuenta, cada vez que se cree un nuevo PR GitHub Actions despliegará esta versión en Heroku. Investigue como hacer para desplegar a Heroku solamente cuando se realice push a master y no cuando se cree o se actualice un PR.
+* Si nos damos cuenta, cada vez que se cree un nuevo PR GitHub Actions desplegará esta versión en Heroku. Investigue como hacer para desplegar a Heroku solamente cuando se realice push a master y no cuando se cree o se actualice un PR.
 
 
 Suba a BS el link del repositorio con todas las indicaciones anteriores.

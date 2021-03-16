@@ -90,6 +90,28 @@ jobs:
 ```
 * Verifique la correcta construcción en la pestaña Actions del repositorio después de hacer commit y push de los cambios.
 
+## Trabajando con Pull Request
+
+Una parte intersante de GitHub Actions es que permite hacer builds de las aplicaciones no sólo cuando se hacen push a las ramas sino también cuando se abren o se actualizan nuevos Pull Request(PR). Esto permite establecer unas condiciones mínimas para aprobar o no un PR, como por ejemplo, el 100% de las pruebas existentes deben ser satisfactorias o la cobertura de pruebas no debe ser inferior a un porcentaje establecido. 
+En el proyecto fork, realice los siguientes cambios para configurar el trigger del workflow cuando se abra un nuevo PR o se actualice.
+
+```yml
+  on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
+  ...
+```
+* Cree una nueva rama a partir de master que se llame `feature/update-readme`. En esta rama, agregue su nombre, código y correo electrónico al finalizar el readme. Cree un pull request de esta rama hacia master y verifique que el workflow empieza a ejecutar el job establecido anteriormente. 
+
+* Una vez finalizado el job, el PR deberá tener un nuevo label donde muestre el resultado del job (Para este caso debe ser exitoso).
+
+* Realice algún cambio en el PR que rompa la construcción (ESLint rules) suba los cambios y verifique el resultado.
+  
+Suba a BS el link del repositorio con todas las indicaciones anteriores.
 
 
 

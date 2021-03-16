@@ -110,6 +110,8 @@ En el proyecto fork, realice los siguientes cambios para configurar el trigger d
 * Una vez finalizado el job, el PR deberá tener un nuevo label donde muestre el resultado del job (Para este caso debe ser exitoso).
 
 * Realice algún cambio en el PR que rompa la construcción (ESLint rules) suba los cambios y verifique el resultado.
+
+
   
 Suba a BS el link del repositorio con todas las indicaciones anteriores.
 

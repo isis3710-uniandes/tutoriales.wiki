@@ -92,7 +92,7 @@ jobs:
 
 ## Trabajando con Pull Request
 
-Una parte intersante de GitHub Actions es que permite hacer builds de las aplicaciones no sólo cuando se hacen push a las ramas sino también cuando se abren o se actualizan nuevos Pull Request(PR). Esto permite establecer unas condiciones mínimas para aprobar o no un PR, como por ejemplo, el 100% de las pruebas existentes deben ser satisfactorias o la cobertura de pruebas no debe ser inferior a un porcentaje establecido. 
+Una parte interesante de GitHub Actions es que permite hacer builds de las aplicaciones no sólo cuando se hacen push a las ramas sino también cuando se abren o se actualizan nuevos Pull Request(PR). Esto permite establecer unas condiciones mínimas para aprobar o no un PR, como por ejemplo, el 100% de las pruebas existentes deben ser satisfactorias o la cobertura de pruebas no debe ser inferior a un porcentaje establecido. 
 En el proyecto fork, realice los siguientes cambios para configurar el trigger del workflow cuando se abra un nuevo PR o se actualice.
 
 ```yml
@@ -108,11 +108,41 @@ En el proyecto fork, realice los siguientes cambios para configurar el trigger d
 * Cree una nueva rama a partir de master que se llame `feature/update-readme`. En esta rama, agregue su nombre, código y correo electrónico al finalizar el readme. Cree un pull request de esta rama hacia master y verifique que el workflow empieza a ejecutar el job establecido anteriormente. 
 
 * Una vez finalizado el job, el PR deberá tener un nuevo label donde muestre el resultado del job (Para este caso debe ser exitoso).
-
 * Realice algún cambio en el PR que rompa la construcción (ESLint rules) suba los cambios y verifique el resultado.
 
 
-  
+### Despliegue a Heroku
+En esta sección, vamos a establecer un nuevo paso (step) para realizar el despliegue a [Heroku](https://dashboard.heroku.com/).
+
+#### Pre requisitos
+* Tener una cuenta en [Heroku](https://dashboard.heroku.com/).
+* Tener instalado [heroku-cli](https://devcenter.heroku.com/articles/heroku-cli) o en su defecto [heroku-npm](https://www.npmjs.com/package/heroku)
+
+#### Configuración de Heroku
+* Realice la autenticación usando heroku-cli, para esto ejecutar `heroku login`
+* Cree una nueva aplicación usando el siguiente comando `heroku create --region eu {your_app_name}`
+* Ahora cree un token de acceso a la aplicación de heroku creada, para esto ejecute en la consola `heroku authorizations:create`. Al finalizar este comando arrojará el token. Este token debe ser guardado en Github. Para esto ingrese al repositorio forkeado en la opción settings -> secrets. Allí cree un nuevo secreto con el nombre HEROKU_API_KEY y en el valor coloque el token.
+* Adicione el archivo `procfile` en el root del repositorio (junto a package.json) con la siguiente línea `web: node app.js`.
+
+
+### Github Actions 
+Ahora adicione las siguientes líneas para indicarle a GitHub actions cómo hacer un despliegue a Heroku.
+
+```yml
+- uses: akhileshns/heroku-deploy@v3.12.12 # This is the action
+    with:
+      heroku_api_key: ${{secrets.HEROKU_API_KEY}}
+      heroku_app_name: "{your_app_name}" #Must be unique in Heroku
+      heroku_email: "{your_email}"
+```
+
+Para más información y opciones en el despliegue a Heroku usando la acción `akhilenhns` puede ir a la [Documentación](https://github.com/AkhileshNS/heroku-deploy)
+
+* Realice el commit y el push y verifique la correcta construcción y despliegue en Heroku. 
+
+* Si nos damos cuenta, cada vez que se cree un nuevo PR GitHub Actions despliegará esta versión en Heroku. Investigue como hacer para desplegar a Heroku solamente cuando se realice push a master y no cuando se cree o se actualice un PR.
+
+
 Suba a BS el link del repositorio con todas las indicaciones anteriores.
 
 

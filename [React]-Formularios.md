@@ -115,3 +115,28 @@ export default Signup;
 
 ```
 
+Capture los valores del formulario. Para esto, modifique el hook así:
+
+``` javascript
+import { useState } from "react";
+
+const useSignUpForm = (schema) => {
+  const [inputs, setInputs] = useState({});
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    console.log("Form submitted");
+  };
+
+  const handleInputChange = (event) => {
+    setInputs({ ...inputs, [event.target.name]: event.target.value });
+  };
+
+  return { handleSubmit, handleInputChange };
+};
+
+export default useSignUpForm;
+```
+
+En el hook anterior se incluye una función que maneja el evento onChange de los campos del formulario. Cada vez que se modifica un campo, el nuevo valor se guarda en un hook de estado en la variable inputs. 
+

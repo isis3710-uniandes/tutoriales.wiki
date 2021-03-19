@@ -47,6 +47,7 @@
 
 - [Introducción](%5BReact%5D-Introducción)
 - [Hooks](%5BReact%5D-Hooks)
+- [Formularios](%5BReact%5D-Formularios)
 - [Node.js, Express y React](%5BReact%5D-Integración-Front-Back)
 - [Uso de MongoDB en React](%5BReact%5D-Uso-de-MongoDB)
 - [WebSockets con React](%5BReact%5D-React-Sockets)

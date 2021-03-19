@@ -44,3 +44,20 @@ function Signup() {
 
 export default Signup;
 ```
+
+Cree un hook para manejar el evento submit del formulario. Para esto, cree el archivo customHooks.js con el siguiente contenido:
+
+``` javascript
+
+const useSignUpForm = (schema) => {
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    console.log("Form submitted");
+  };
+
+  return { handleSubmit };
+};
+
+export default useSignUpForm;
+```

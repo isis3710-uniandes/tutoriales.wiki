@@ -39,7 +39,7 @@ var port = normalizePort(process.env.PORT || '3001');
 ```javascript
 import React from 'react';
 
-export const Job = () {
+export const Job = () => {
     return (
       <div>
         This is a job offer.
@@ -93,24 +93,22 @@ state = {
 renderOffer(){
   return (
     <div>
-      <h2>{this.state.name}</h2>
-      <h3>{this.state.company}</h3>
-      <h4>{this.state.salary}</h4>
-      <h5>{this.state.city}</h5>
+      <h2>{state.name}</h2>
+      <h3>{state.company}</h3>
+      <h4>{state.salary}</h4>
+      <h5>{state.city}</h5>
     </div>
   );
 }
 ```
-- Modifique el método `render` para hacer el llamado al método `renderOffer`
+- Modifique el return del componente para hacer el llamado al método `renderOffer`
 
 ```javascript
-render() {
   return (
     <div>
-      {this.renderOffer()}
+      {renderOffer()}
     </div>
-  );
-}
+  )
 ```
 
 Dentro de la carpeta front ejecute nuevamente `npm run build`, y en el navegador vaya a `http://locahost:3001`. 
@@ -146,7 +144,7 @@ export const JobsList = () => {
 
   return (
   	  <div>
-  	    {this.state.offers.map( (e,i) => <Job key={i}/>)}
+  	    {state.offers.map( (e,i) => <Job key={i}/>)}
           </div>
   );
 }
@@ -166,13 +164,11 @@ ReactDOM.render(<Jobs/>, document.getElementById("root"));
 - En este momento, se deberá estar mostrando en el front dos ofertas. Sin embargo ambas tienen la misma información. Lo ideal es que la información de las ofertas detalladas en el objeto `state` del archivo `Jobs.js` sea la que se muestre en el front. Para ello, modifique el método `render` en `Jobs.js` así:
 
 ```javascript
-render() {
   return (
     <div>
-	  {this.state.offers.map( (e,i) => <Job key={i} offer={e}/>)}
+	  {state.offers.map( (e,i) => <Job key={i} offer={e}/>)}
     </div>
-  );
-}
+  )
 ```
 
 - De este modo, al componente `Job` se le está definiendo una propiedad denominada `offer`, que tiene como valor un objeto en el array `offers` de `state`.
@@ -181,7 +177,7 @@ render() {
 
 ```javascript
 state = {
-  "offer": this.props.offer
+  "offer": props.offer
 };
 
 //
@@ -189,16 +185,16 @@ state = {
 renderOffer() {
   return (
     <div>
-      <h2>{this.state.offer.name}</h2>
-      <h3>{this.state.offer.company}</h3>
-      <h4>{this.state.offer.salary}</h4>
-      <h5>{this.state.offer.city}</h5>
+      <h2>{state.offer.name}</h2>
+      <h3>{state.offer.company}</h3>
+      <h4>{state.offer.salary}</h4>
+      <h5>{state.offer.city}</h5>
     </div>
   );
 }
 ```
 
-- En este caso, los valores para cada uno de los atributos del objeto `state`, se traen de la propiedad `offer` (`this.props.offer`). 
+- En este caso, los valores para cada uno de los atributos del objeto `state`, se traen de la propiedad `offer` (`props.offer`). 
 
 ## Conexión con una base de datos Mongo
 
@@ -274,31 +270,27 @@ app.use('/offers', offersRouter);
 - Ahora vaya al front y modifique el archivo `Jobs.js` así:
 
 ```javascript
-import React from 'react';
+import React, {useState} from 'react';
 import Job from "./Job";
 
-export default class Jobs extends React.Component {
+export const Jobs = () => {
 
-  componentDidMount() {
+  const [state, setState] = useState([]);
+
+  useEffect(() => {
     const url = "/offers";
     fetch(url)
       .then(res => {
         return res.json();
       }).then(offers => {
-        this.setState({ offers })
-      })
-  }
+        setState({ offers })
+      });
+  },[])
 
-  state = {
-    "offers": []
-  };
-
-  render() {
     return (
       <div>
-        {this.state.offers.map((e, i) => <Job key={i} offer={e} />)}
+        {state.offers.map((e, i) => <Job key={i} offer={e} />)}
       </div>
     );
-  }
 }
 ```

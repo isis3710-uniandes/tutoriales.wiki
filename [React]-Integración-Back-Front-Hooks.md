@@ -294,3 +294,9 @@ export const Jobs = () => {
     );
 }
 ```
+
+## Reto
+Cree un formulario en el front para guardar nuevos Jobs. Puede seguir el tutorial de creación de formularios de la wiki [Ir al tutorial de formularios](https://github.com/isis3710-uniandes/tutoriales/wiki/%5BReact%5D-Formularios). En el back usted debe crear un servicio(endpoint) en express con la lógica pertinente para guardar la información del Job en Mongo.
+
+
+

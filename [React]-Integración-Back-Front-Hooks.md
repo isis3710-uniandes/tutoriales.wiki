@@ -39,14 +39,12 @@ var port = normalizePort(process.env.PORT || '3001');
 ```javascript
 import React from 'react';
 
-export default class Job extends React.Component {
-  render() {
+export const Job = () {
     return (
       <div>
         This is a job offer.
       </div>
     );
-  }
 }
 
 ```
@@ -127,7 +125,7 @@ De ahora en adelante, cada vez que haga un cambio en el front, debe ejecutar `np
 import React from 'react';
 import Job from "./Job";
 
-export default class JobsList extends React.Component {
+export const JobsList = () => {
 
   state = { 
   	"offers": [
@@ -146,13 +144,11 @@ export default class JobsList extends React.Component {
     ]
   };
 
-  render() {
-  	return (
+  return (
   	  <div>
   	    {this.state.offers.map( (e,i) => <Job key={i}/>)}
-      </div>
-    );
-  }
+          </div>
+  );
 }
 ```
 

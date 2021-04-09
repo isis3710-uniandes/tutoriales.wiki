@@ -196,6 +196,19 @@ renderOffer() {
 
 - En este caso, los valores para cada uno de los atributos del objeto `state`, se traen de la propiedad `offer` (`props.offer`). 
 
+
+## Configuración variables de entorno
+- En el directorio raíz del proyecto ejectute : npm install dotenv
+- Luego cree un archivo .env, en el directorio raíz, que contenga la siguiente linea:
+
+   mongourl=<URL de su base de datos>
+
+- Por último vaya a al archivo app.js he incluya la siguiente linea 
+
+```javascript
+require('dotenv').config()
+```
+
 ## Conexión con una base de datos Mongo
 
 - El objetivo es modificar el archivo `Jobs.js`, para traer la lista de ofertas desde una colección en una base de datos MongoDB. 
@@ -206,7 +219,7 @@ renderOffer() {
 const MongoClient = require('mongodb').MongoClient;
 const assert = require('assert');
 
-const url = 'mongodb://localhost:27017';
+const url = process.env.mongourl;
 
 const dbName = 'job';
 

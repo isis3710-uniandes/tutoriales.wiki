@@ -270,7 +270,7 @@ app.use('/offers', offersRouter);
 - Ahora vaya al front y modifique el archivo `Jobs.js` así:
 
 ```javascript
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import Job from "./Job";
 
 export const Jobs = () => {

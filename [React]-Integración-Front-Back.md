@@ -204,17 +204,7 @@ renderOffer() {
 
 - En este caso, los valores para cada uno de los atributos del objeto `state`, se traen de la propiedad `offer` (`this.props.offer`). 
 
-## Configuración variables de entorno
-- En el directorio raíz del proyecto ejectute : npm install dotenv
-- Luego cree un archivo .env, en el directorio raíz, que contenga la siguiente linea:
 
-mongourl=mongodb+srv://admin:Pass1234@cluster0.75hhg.mongodb.net/myFirstDatabase?retryWrites=true&w=majority
-
-- Por último vaya a al archivo app.js he incluya la siguiente linea 
-
-```javascript
-require('dotenv').config()
-```
 
 ## Conexión con una base de datos Mongo
 

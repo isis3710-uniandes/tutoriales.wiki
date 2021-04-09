@@ -201,7 +201,7 @@ renderOffer() {
 - En el directorio raíz del proyecto ejectute : npm install dotenv
 - Luego cree un archivo .env, en el directorio raíz, que contenga la siguiente linea:
 
-   mongourl=<URL de su base de datos>
+   mongourl= URL de su base de datos
 
 - Por último vaya a al archivo app.js he incluya la siguiente linea 
 

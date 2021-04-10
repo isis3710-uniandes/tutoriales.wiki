@@ -39,13 +39,14 @@ var port = normalizePort(process.env.PORT || '3001');
 ```javascript
 import React from 'react';
 
-export const Job = () => {
+const Job = () => {
     return (
       <div>
         This is a job offer.
       </div>
     );
 }
+export default Job;
 
 ```
 
@@ -176,6 +177,9 @@ ReactDOM.render(<Jobs/>, document.getElementById("root"));
 - Modifique el objeto state en el archivo `Job.js` y el método `renderOffer`, así:
 
 ```javascript
+
+
+const Job = (props) => {
 state = {
   "offer": props.offer
 };
@@ -192,6 +196,10 @@ renderOffer() {
     </div>
   );
 }
+
+
+}
+
 ```
 
 - En este caso, los valores para cada uno de los atributos del objeto `state`, se traen de la propiedad `offer` (`props.offer`). 

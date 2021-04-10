@@ -124,7 +124,7 @@ De ahora en adelante, cada vez que haga un cambio en el front, debe ejecutar `np
 import React from 'react';
 import Job from "./Job";
 
-export const JobsList = () => {
+const JobsList = () => {
 
   state = { 
   	"offers": [
@@ -149,6 +149,7 @@ export const JobsList = () => {
           </div>
   );
 }
+export default JobList;
 ```
 
 - Modifique el archivo `front/src/index.js` así:
@@ -177,7 +178,7 @@ ReactDOM.render(<Jobs/>, document.getElementById("root"));
 - Modifique el objeto state en el archivo `Job.js` y el método `renderOffer`, así:
 
 ```javascript
-
+import React, { useState } from "react";
 
 const Job = (props) => {
 const [offer] = useState({

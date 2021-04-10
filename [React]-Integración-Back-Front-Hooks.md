@@ -91,7 +91,7 @@ state = {
 - Incluya un método `renderOffer` para que se encargue de formatear los valores de cada uno de los atributos del objeto `state`.
 
 ```javascript
-renderOffer(){
+const renderOffer = () => {
   return (
     <div>
       <h2>{state.name}</h2>

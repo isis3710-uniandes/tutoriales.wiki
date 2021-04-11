@@ -29,7 +29,7 @@ En esta prueba se pueden identificar varios elementos:
 
 * La suite de pruebas que se declara con el método describe
 * La espeficación de la prueba declarada con el método it
-* La expectativa, declarada con el método expect, que en este caso es que el llamado a l método sum con los parámetros 1 y 2 de como resultado 3.
+* La expectativa, declarada con el método expect, que en este caso es que el llamado al método _sum_ con los parámetros 1 y 2 de como resultado 3.
 
 
 ## Prueba de un componente en React

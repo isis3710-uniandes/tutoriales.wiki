@@ -302,7 +302,7 @@ import Job from "./Job";
 
 export const Jobs = () => {
 
-  const [state, setState] = useState([]);
+  const [state, setState] = useState({offers:[]});
 
   useEffect(() => {
     const url = "/offers";

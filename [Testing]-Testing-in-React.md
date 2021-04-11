@@ -6,7 +6,7 @@ Dentro de la carpeta `src` cree una nueva carpeta denominada `components`.
 
 Cree un nuevo archivo denominado `sum.js` con el siguiente contenido:
 
-```
+```javascript
 const sum = (value1, value2) => value1 + value2;
 
 export default sum;
@@ -27,10 +27,9 @@ Para ejecutar la prueba corra el comando `npm test`.
 
 En esta prueba se pueden identificar varios elementos:
 
-* La suite de pruebas que se declara con el método describe
-* La espeficación de la prueba declarada con el método it
-* La expectativa, declarada con el método expect, que en este caso es que el llamado al método _sum_ con los parámetros 1 y 2 de como resultado 3.
-
+* La suite de pruebas que se declara con el método _describe_.
+* La espeficación de la prueba declarada con el método _it_.
+* La expectativa, declarada con el método _expect_, que en este caso es que el llamado al método _sum_ con los parámetros 1 y 2 de como resultado 3.
 
 ## Prueba de un componente en React
 
@@ -38,68 +37,51 @@ Dentro de la carpeta `src/components` cree un nuevo archivo denominado `checkbox
 
 El componente tiene el siguiente contenido:
 
-```
-import React, { Component } from "react";
+```javascript
+import React, { useState } from "react";
 
-class Checkbox extends Component {
-  state = {
-    isChecked: false,
+function Checkbox(props) {
+  const [status, setStatus] = useState({ isChecked: false });
+
+  const onChange = () => {
+    setStatus({ isChecked: !status.isChecked });
   };
 
-  onChange = () => {
-    this.setState({ isChecked: !this.state.isChecked });
-  };
-  render() {
-    return (
-      <div>
-        <label>
-          <input
-            type="checkbox"
-            checked={this.state.checked}
-            onChange={this.onChange}
-          />
-          {this.state.isChecked
-            ? this.props.labelActive
-            : this.props.labelInactive}
-        </label>
-      </div>
-    );
-  }
+  return (
+    <div>
+      <label>
+        <input type="checkbox" checked={status.isChecked} onChange={onChange} />
+        {status.isChecked ? props.labelActive : props.labelInactive}
+      </label>
+    </div>
+  );
 }
 
 export default Checkbox;
-
 ```
 
 Modifique el archivo `src/index.js` para que el nuevo componente sea el principal, así: 
 
-```
+```javascript
 import React from "react";
 import ReactDOM from "react-dom";
-import "./index.css";
-import * as serviceWorker from "./serviceWorker";
 import Checkbox from "./components/checkbox";
 
 ReactDOM.render(
   <Checkbox labelActive="Active" labelInactive="Inactive" />,
   document.getElementById("root")
 );
-
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://bit.ly/CRA-PWA
-serviceWorker.unregister();
 ```
 
 Cree un nuevo archivo de pruebas denominado `__tests__/checkbox.test.js`.
 
 En esa prueba vamos a testear, que cuando el componente se renderiza, el contenido del label, será por defecto, "Inactive". 
 
-Nótese que antes de cada prueba (`beforeEach`), se asocia el componente a un nuevo `div`. Luego de cada prueba (`afterEach`) el componente se retira del DOM.
+Nótese que antes de cada prueba (ver método `beforeEach`), se asocia el componente a un nuevo `div`. Luego de cada prueba (ver método `afterEach`) el componente se retira del DOM.
 
 El método `act` se encarga de renderizar el componente.
 
-```
+```javascript
 import React from "react";
 import ReactDOM from "react-dom";
 import { act } from "react-dom/test-utils";
@@ -124,12 +106,10 @@ afterEach(() => {
 });
 
 describe("Testing Checkbox component", () => {
-
-	it("Defaults to Inactive label", () => {
-	  const label = container.querySelector("label");
-	  expect(label.textContent).toBe("Inactive");
-	});
-
+  it("Defaults to Inactive label", () => {
+    const label = container.querySelector("label");
+    expect(label.textContent).toBe("Inactive");
+  });
 });
 
 ```

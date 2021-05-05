@@ -49,7 +49,7 @@ Luego modifique la celda de la tabla en la que se muestra la fecha:
 
 1. Agregue a la tabla una nueva columna que represente el número de visitas a la oferta. Localice el formato de ese número para aparezcan los separadores de miles, por ejemplo `134` o `1,250`.
 
-2. Incluya la palabra `millions` en los valores que representan el salario. Tenga en cuenta la pluralización según el caso `2.5 millions, 1 million`.
+2. Incluya la palabra `million` en los valores que representan el salario.
 
 
 ## Localizando otras cadenas de texto

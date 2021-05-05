@@ -33,7 +33,7 @@ Lo primer cadena que se localizará será la que representa la fecha de publicac
 
 Luego modifique la celda de la tabla en la que se muestra la fecha:
 
-```
+```jsx
 <td>
   <FormattedDate
     value={new Date(this.props.offer.date)}
@@ -60,7 +60,7 @@ Para nuestro caso se van a soportar 2 idiomas: español e inglés.
 
 Cree una carpeta denominada ```src/locales```. Incluya 2 archivos `en.json` y `es.json`. Este es el ejemplo del contenido del archivo `es.json`:
 
-```
+```json
 {
 	"Position": "Nombre del cargo",
 	"Company": "Empresa",
@@ -74,13 +74,13 @@ Este archivo contiene las traducciones en español las cadenas que representan l
 
 Modifique el archivo `index.js` así:
 
-```
+```javascript
 import localeEsMessages from "./locales/es";
 ```
 
 Cambie el formato de localización por defecto e incluye el atributo ```messages``` en el componente ```IntlProvider```:
 
-```
+```jsx
 ReactDOM.render(
 	<IntlProvider locale="es-ES" messages= {localeEsMessages}>
 		<JobsList/>
@@ -93,7 +93,7 @@ Para cambiar una cadena en particular use el componente `<FormattedMessage>` pas
 
 En este ejemplo, se cambia el encabezado de la columna Position (archivo jobsList.js).
 
-```
+```jsx
 <th scope="col">
     <FormattedMessage id="Position"/>
 </th>

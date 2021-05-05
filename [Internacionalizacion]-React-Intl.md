@@ -105,7 +105,7 @@ En este ejemplo, se cambia el encabezado de la columna Position (archivo jobsLis
 
 2. Reemplaze todas las cadenas estáticas por componentes FormattedMessage.
 
-3. Modifique las cadena million y millions por millón y millones respectivamente cuando el idioma del navegador sea español   
+3. Modifique la cadena million por millón y millones respectivamente cuando el idioma del navegador sea español   
 
 4. Cambie el color de fondo del encabezado de la tabla (light para español y dark para inglés) 
 

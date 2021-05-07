@@ -1,6 +1,6 @@
 En este tutorial se creará una página web internacionalizabe usando el módulo [React Intl](https://github.com/yahoo/react-intl).
 
-Para comenzar, ingrese a su cuenta de git y [haga un _fork_ a este repositorio](https://github.com/isis3710-uniandes/internationalization).
+Para comenzar, ingrese a su cuenta de git y [haga un _fork_ a este repositorio](https://github.com/isis3710-uniandes/i18n).
 
 Clone su repositorio bifurcado, instale las dependencias con `npm install` y ejectute el proyecto con `npm start`.
 

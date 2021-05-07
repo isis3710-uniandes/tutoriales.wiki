@@ -1,6 +1,6 @@
-En este tutorial se creará una página web internacionalizabe usando el módulo [React Intl](https://github.com/yahoo/react-intl).
+En este tutorial se creará una página web internacionalizabe usando el módulo [React Intl](https://formatjs.io/docs/getting-started/installation/).
 
-Para comenzar, ingrese a su cuenta de git y [haga un _fork_ a este repositorio](https://github.com/isis3710-uniandes/i18n).
+Para comenzar [haga un _fork_ a este repositorio](https://github.com/isis3710-uniandes/i18n).
 
 Clone su repositorio bifurcado, instale las dependencias con `npm install` y ejectute el proyecto con `npm start`.
 
@@ -27,7 +27,7 @@ ReactDOM.render(
 ```
 Esto indica que se usará el formato de localización en inglés, que es el formato por defecto.
 
-Lo primer cadena que se localizará será la que representa la fecha de publicación de la oferta. Modifique el archivo `src/components/job.js` para importar la librería `FormattedDate` así:
+Lo primera cadena que se localizará será la que representa la fecha de publicación de la oferta. Modifique el archivo `src/components/job.js` para importar la librería `FormattedDate` así:
 
 ```import {FormattedDate} from 'react-intl';```
 
@@ -36,7 +36,7 @@ Luego modifique la celda de la tabla en la que se muestra la fecha:
 ```jsx
 <td>
   <FormattedDate
-    value={new Date(this.props.offer.date)}
+    value={new Date(props.offer.date)}
     year='numeric'
     month='long'
     day='numeric'
@@ -50,7 +50,6 @@ Luego modifique la celda de la tabla en la que se muestra la fecha:
 1. Agregue a la tabla una nueva columna que represente el número de visitas a la oferta. Localice el formato de ese número para aparezcan los separadores de miles, por ejemplo `134` o `1,250`.
 
 2. Incluya la palabra `million` en los valores que representan el salario.
-
 
 ## Localizando otras cadenas de texto
 
@@ -66,8 +65,8 @@ Cree una carpeta denominada ```src/locales```. Incluya 2 archivos `en.json` y `e
 	"Company": "Empresa",
 	"Salary": "Salario",
 	"City": "Ciudad",
-	"PulibicationDate": "Fecha de publicación",
-	"Views": "No. Visitas"
+	"PublicationDate": "Fecha de publicación",
+	"Views": "No. de visitas"
 }
 ```
 Este archivo contiene las traducciones en español las cadenas que representan los encabezados de las columnas.

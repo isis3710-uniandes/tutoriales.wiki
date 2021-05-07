@@ -107,5 +107,3 @@ En este ejemplo, se cambia el encabezado de la columna Position (archivo jobsLis
 3. Modifique la cadena million por millón y millones respectivamente cuando el idioma del navegador sea español   
 
 4. Cambie el color de fondo del encabezado de la tabla (light para español y dark para inglés) 
-
-Cuando solucione los retos propuestos, haga commit y push a sus cambios, haga un release en su repositorio y envíe el zip como respuesta a la actividad de Sicua.

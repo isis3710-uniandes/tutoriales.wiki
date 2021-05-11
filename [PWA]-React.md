@@ -6,7 +6,7 @@ Las pruebas se harán con las herramientas de desarrollo de Google Chrome.
 
 ### Inicio
 
-Cree un nuevo proyecto en React con `npx create-react-app jokesapp`.
+Cree un nuevo proyecto en React con `npx create-react-app jokesapp --template cra-template-pwa`.
 
 Ingrese a la carpeta `jokesapp` y compile la aplicación para un entorno de producción con el comando `npm run build`. Esto debe crear una nueva carpeta denominada `build/`.
 

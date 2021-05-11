@@ -35,9 +35,9 @@ Recompile la aplicación para un entorno de producción, inicie el servidor web 
 
 Tomando como referencia lo visto en las clases anteriores, realice lo siguiente:
 
-* Cree un nuevo componente denominado `joke`
-* En el estado del componente, cree un atributo denominado `joke: ""`
-* En el método componentDidMount del componente, haga un fetch al endpoint: https://api.chucknorris.io/jokes/random, el cual retorna un objeto que contiene un chiste aleatorio sobre Chuck Norris
+* Cree un nuevo componente denominado `joke`.
+* Cree un hook de estado para la una variable denominada `joke`. 
+* Agrege un hook de efecto y en él haga un fetch al endpoint: https://api.chucknorris.io/jokes/random, el cual retorna un objeto que contiene un chiste aleatorio sobre Chuck Norris.
 * Cambie el estado del componente, asignando al atributo `joke` lo retornado por _fetch_ en el atributo `value`.
 * En la vista del componente incluya un encabezado de primer nivel en que se muestre el valor del atributo `joke` del estado. 
 
@@ -47,7 +47,7 @@ Modifique el archivo `public/index.html` y agregue está línea en el encabezado
 <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
 ```
 
-Incluya el siguiente código en el archivo `styles.css`:
+Incluya el siguiente código en el archivo `index.css`:
 
 ```css
 body {
@@ -75,25 +75,23 @@ code {
 ```
 Recompile la aplicación para un entorno de producción y visualice los resultados.
 
-Para garantizar que siempre se puede visualizar algo en la página así se pierda conexión, modifique el método componentDidMount del componente así:
+Para garantizar que siempre se puede visualizar algo en la página así se pierda conexión, modifique el hook de efecto del componente así:
 
 ```javascript
-componentDidMount() {
-  if (!navigator.onLine) {
-      if (localStorage.getItem('joke') === null)
-          this.setState({ joke: "loading..." })
-      else
-          this.setState({ joke: localStorage.getItem('joke') });
-  }
+useEffect(() => {
+    if (!navigator.onLine) {
+      if (localStorage.getItem("joke") === null) setJoke("Loading...");
+      else setJoke(localStorage.getItem("joke"));
+    }
 
-  fetch("https://api.chucknorris.io/jokes/random")
-    .then(res => {
-        return res.json();
-    }).then(res => {
-        this.setState({ joke: res.value });
-        localStorage.setItem('joke', res.value);
-    });
-}
+    fetch("https://api.chucknorris.io/jokes/random")
+      .then((res) => res.json())
+      .then((res) => {
+        setJoke(res.value);
+        localStorage.setItem("joke", res.value);
+        console.log("Response", res);
+      });
+  }, []);
 ```
 
 Recompile la aplicación para un entorno de producción y visualice los resultados.
@@ -107,10 +105,3 @@ Recuerde que en la URL del endpoint debe pasar 3 parámetros:
 * ts: una cadena de texto
 * hash: el hash md5 de la concatenación del ts, la llave privada y la llave pública. hash = md5 (ts + private key + public key)
 * apikey: la llave pública
-
-
-
-
-
-
-

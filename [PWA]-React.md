@@ -21,7 +21,7 @@ Para comprobarlo, marque la casilla _Offline_, y deberá ver el _Downsaur_.
 
 ### Agregando soporte para PWA
 
-Vaya al archivo `src/index.js` y cambie la línea 12 por `serviceWorker.register();` 
+Vaya al archivo `src/index.js` y registre el Service Worker: `serviceWorker.register();` 
 
 Recompile la aplicación para un entorno de producción, inicie el servidor web y mire el comportamiento en las herramientas de desarrollo. Debe ver que ya existe un Service Worker, y si pone el navegador fuera de línea, la applicación continúa apareciendo en el cache de navegador.
 

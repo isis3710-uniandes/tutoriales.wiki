@@ -25,6 +25,22 @@ El siguiente tutorial tiene como finalidad acercar al desarrollador web al uso b
 3. Abra el archivo que acaba de descargar desde Figma usando la cuenta previamente creada. A este punto usted deberá tener una copia del proyecto Frencie asociado a su cuenta.
 4. Es importante reconocer las distintas zonas de trabajo de Figma.
 
+**Menú principal:** Ofrece la mayoría de las funcionalidades de Figma, entre otras permite:
+
+* Mover y escalar diseños
+* Crear Frames y exportar zonas en nuestro diseño. El uso de marcos es casi obligatorio, los usaremos para crear mesas de trabajo o artboards y zonas “inteligentes” que le darán vida a nuestros diseños. 
+* Crear formas de Figma (Rectángulos, Líneas, Fechas, Ellipse, Stars)
+* Dibujar vectores 
+* Herramientas de edición de texto
+* Herramienta de mano. Permite movernos entre todo el canvas para hacer foco en zonas específicas del diseño. 
+* Comentarios. Permite dejar comentarios en el prototipo. 
+
+![menu principal](https://i.imgur.com/7uXjispl.png)
+
+
+
+ 
+
 
 
 

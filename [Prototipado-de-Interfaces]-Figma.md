@@ -38,7 +38,9 @@ El siguiente tutorial tiene como finalidad acercar al desarrollador web al uso b
 ![menu principal](https://i.imgur.com/7uXjispl.png)
 
 
-**Menú lateral izquierdo**: Este menú ofrece una estructura de árbol de todos los elementos del prototipo. Cada vez que se agrega un nuevo elemento al prototipo este se verá reflejado en este menú. Como ejercicio, cree un nuevo elemento rectángulo (Menú principal) e identifique su posición en el prototipo general. 
+**Menú lateral izquierdo**: Este menú ofrece una estructura de árbol de todos los elementos del prototipo y las páginas asociadas al mismo. Cada vez que se agrega un nuevo elemento al prototipo este se verá reflejado en este menú. Como ejercicio, cree un nuevo elemento rectángulo (Menú principal) e identifique su posición en el prototipo general. 
+
+En nuestro proyocto de ejemplo tenemos tres páginas. La primera es **UI** la cual tiene los diseños referentes a la interfaz final de usuario, la segunda es **Design System** la cual contiene todos los componentes y material reutilizable de los diseños y por último, la página Thumbnail hace referencia a la vista previa del proyecto.
 
 aqui imagen
 
@@ -55,7 +57,25 @@ A manera de ejercicio, seleccione el botón "Hacer pedido" e identifique las dis
 
 5. Creación de componentes: En este apartado vamos a identificar los componentes definidos en el prototipo.
 
- 
+Los componentes son la agrupación de uno o varios elementos de la interfaz que pueden ser reutilizados en diferentes situaciones y pueden ser modificados automáticamente si se modifica el componente principal.
+
+En la página **Design System** identifique todos los elementos reutilizables. Entre estos encontrará la tipografía, algunas imágenes y los componentes. Realice un cambio en el color del componente llamado **button/primary** observe como todos los elementos que son instancia del button/primary cambian también de color. 
+
+Para crear un componente en su diseño sólo basta con seleccionar todos los elementos que van a conformar el componente y pulsar el botón en la barra superior “Create Component”. Lo que se obtiene es un Componente principal, el cual usted puede copiar las veces que necesite y por convención se debe colocar en la página **Design System*.
+
+### Desafío
+1. Tendiendo en cuenta la vista de escritorio del proyecto base, proponga un diseño para dispositivos móviles y para tablets. Estos diseños deben contener toda la información que aparece en el vista de escritorio.
+
+
+
+
+
+
+
+
+
+
+
 
 
 

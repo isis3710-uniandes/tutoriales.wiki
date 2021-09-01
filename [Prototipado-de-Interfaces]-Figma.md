@@ -52,7 +52,7 @@ En nuestro proyecto de ejemplo tenemos tres páginas. La primera es **UI** la cu
 
 ![menu derecho](https://i.imgur.com/qgLFnCul.png)
 
-A manera de ejercicio, seleccione el botón "Hacer pedido" e identifique las distancias en pixeles con el menú principal del diseño, con los bordes derecho y superior y finalmente con la imágen "The Frenchie".
+A manera de ejercicio, seleccione el botón "Hacer pedido" e identifique las distancias en pixeles con el menú principal del diseño, con los bordes derecho y superior y finalmente con la imágen "The Frenchie". La siguiente imagen muestra como deben aparecer las mediciones en pixeles de un elemento respecto a los otros.
 
 ![inpect](https://i.imgur.com/Pystm9Il.png)
 
@@ -60,11 +60,12 @@ A manera de ejercicio, seleccione el botón "Hacer pedido" e identifique las dis
 
 Los componentes son la agrupación de uno o varios elementos de la interfaz que pueden ser reutilizados en diferentes situaciones y pueden ser modificados automáticamente si se modifica el componente principal.
 
-En la página **Design System** identifique todos los elementos reutilizables. Entre estos encontrará la tipografía, algunas imágenes y los componentes. Realice un cambio en el color del componente llamado **button/primary** observe como todos los elementos que son instancia del button/primary cambian también de color. 
+En la página **Design System** identifique todos los elementos reutilizables. Entre estos encontrará la tipografía, algunas imágenes y los componentes. Realice un cambio en el color del componente llamado **button/primary** observe como todos los elementos que son instancia del button/primary cambian también de color. La siguiente imagen muestra la página **Design System**
+
+![design system](https://i.imgur.com/7SHhTP2l.png)
 
 Para crear un componente en su diseño sólo basta con seleccionar todos los elementos que van a conformar el componente y pulsar el botón en la barra superior “Create Component”. Lo que se obtiene es un Componente principal, el cual usted puede copiar las veces que necesite y por convención se debe colocar en la página **Design System*.
 
-![gift compo](https://i.imgur.com/BopYZXal.gif)
 
 ### Desafío
 1. Tendiendo en cuenta la vista de escritorio del proyecto base, proponga un diseño para dispositivos móviles y para tablets. Estos diseños deben contener toda la información que aparece en el vista de escritorio.

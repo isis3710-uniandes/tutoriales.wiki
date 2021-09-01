@@ -40,9 +40,9 @@ El siguiente tutorial tiene como finalidad acercar al desarrollador web al uso b
 
 **Menú lateral izquierdo**: Este menú ofrece una estructura de árbol de todos los elementos del prototipo y las páginas asociadas al mismo. Cada vez que se agrega un nuevo elemento al prototipo este se verá reflejado en este menú. Como ejercicio, cree un nuevo elemento rectángulo (Menú principal) e identifique su posición en el prototipo general. 
 
-En nuestro proyocto de ejemplo tenemos tres páginas. La primera es **UI** la cual tiene los diseños referentes a la interfaz final de usuario, la segunda es **Design System** la cual contiene todos los componentes y material reutilizable de los diseños y por último, la página Thumbnail hace referencia a la vista previa del proyecto.
+En nuestro proyecto de ejemplo tenemos tres páginas. La primera es **UI** la cual tiene los diseños referentes a la interfaz final de usuario, la segunda es **Design System** la cual contiene todos los componentes y material reutilizable de los diseños y por último, la página Thumbnail hace referencia a la vista previa del proyecto.
 
-aqui imagen
+![menu izquierdo](https://i.imgur.com/pGjlOYol.png)
 
 **Menú lateral derecho**: Este menú ofrece una vista detallada del elemento seleccionado. De acuerdo al elemento, Figma ofrece distintas opciones de configuración. Dentro de las opciones de configuración más comunes tenemos:
 
@@ -50,10 +50,11 @@ aqui imagen
 * Prototipo: Sin lugar a dudas, esta opción permite crear diseños navegables y muy cercanos al producto final. Esta opción permite generar eventos de click, cambio de página o scroll a los elementos de diseño.
 * Inspeccionar: En esta opción la posibilidad de ver un CSS propuesto por Figma del elemento seleccionado y a su vez permite ver las distancias en pixeles del elemento seleccionado con los demás elementos circundantes. 
 
-aqui imagen
-
+![menu derecho](https://i.imgur.com/qgLFnCul.png)
 
 A manera de ejercicio, seleccione el botón "Hacer pedido" e identifique las distancias en pixeles con el menú principal del diseño, con los bordes derecho y superior y finalmente con la imágen "The Frenchie".
+
+![inpect](https://i.imgur.com/Pystm9Il.png)
 
 5. Creación de componentes: En este apartado vamos a identificar los componentes definidos en el prototipo.
 
@@ -62,6 +63,8 @@ Los componentes son la agrupación de uno o varios elementos de la interfaz que 
 En la página **Design System** identifique todos los elementos reutilizables. Entre estos encontrará la tipografía, algunas imágenes y los componentes. Realice un cambio en el color del componente llamado **button/primary** observe como todos los elementos que son instancia del button/primary cambian también de color. 
 
 Para crear un componente en su diseño sólo basta con seleccionar todos los elementos que van a conformar el componente y pulsar el botón en la barra superior “Create Component”. Lo que se obtiene es un Componente principal, el cual usted puede copiar las veces que necesite y por convención se debe colocar en la página **Design System*.
+
+![gift compo](https://i.imgur.com/BopYZXal.gif)
 
 ### Desafío
 1. Tendiendo en cuenta la vista de escritorio del proyecto base, proponga un diseño para dispositivos móviles y para tablets. Estos diseños deben contener toda la información que aparece en el vista de escritorio.

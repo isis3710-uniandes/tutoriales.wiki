@@ -98,13 +98,26 @@ Recompile la aplicación para un entorno de producción y visualice los resultad
 
 ### Reto
 
-Usando el api de Marvel (https://developer.marvel.com/) desarrolle una PWA en React que mueste información sobre los personajes de marvel (https://gateway.marvel.com:443/v1/public/characters?).
+Usando el api de Marvel (https://developer.marvel.com/) desarrolle una PWA en React que mueste información sobre los personajes de marvel. 
+ 
+En primer lugar debe registrarse en la [página de Marvel](https://www.marvel.com/signin?referer=https%3A%2F%2Fdeveloper.marvel.com%2F) para poder obtener una llave pública y una llave privada. Una vez haya ingresado con sus credenciales, ingrese a la [documentación del api](https://developer.marvel.com/docs) para conocer los endpoints disponibles y su funcionamiento. En este caso debe utilizar el endpoint que sirve la información de los personajes (https://gateway.marvel.com:443/v1/public/characters...).
 
 Recuerde que en la URL del endpoint debe pasar 3 parámetros:
 
-* ts: una cadena de texto
+* ts: una cadena de texto larga, por lo general se refiere a un *timestamp* u otra cadena que puede cambiar con el tiempo
 * hash: el hash md5 de la concatenación del ts, la llave privada y la llave pública. hash = md5 (ts + private key + public key)
-* apikey: la llave pública
+* apikey: la llave pública que le fue asignada
+
+Para obtener información más detallada de la autorización del api de Marvel revisar esta [documentación](https://developer.marvel.com/documentation/authorization).  
+Para conocer el funcionamiento de las imágenes del api de Marvel revisar esta [documentación](https://developer.marvel.com/documentation/images).
+
+![API Marvel Request](https://i.ibb.co/2kgW0w4/apimarvel.png)
+
+
+
+
+
+
 
 
 

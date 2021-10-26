@@ -111,6 +111,8 @@ Recuerde que en la URL del endpoint debe pasar 3 parámetros:
 Para obtener información más detallada de la autorización del api de Marvel revisar esta [documentación](https://developer.marvel.com/documentation/authorization).  
 Para conocer el funcionamiento de las imágenes del api de Marvel revisar esta [documentación](https://developer.marvel.com/documentation/images).
 
+El funcionamiento de un request (probado en Postman) se ve así:
+
 ![API Marvel Request](https://i.ibb.co/2kgW0w4/apimarvel.png)
 
 

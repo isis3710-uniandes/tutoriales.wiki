@@ -110,3 +110,7 @@
 
 - [Visualization](%5BVisualization%5D-D3)
 - [Animaciones](%5BVisualization%5D-Animacion)
+
+---
+
+### Despliegue página estática en GitHub Pages (%5BDespliegue%5D-GitHub-Pages)

@@ -23,6 +23,10 @@
 
 - [Prototipado de interfaces en Figma](%5BPrototipado-de-Interfaces%5D-Figma)
 
+#### Historias de usuario
+
+- [Historias de usuario](HistoriasUsuario)
+
 ---
 
 #### Javascript

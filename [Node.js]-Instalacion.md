@@ -65,6 +65,7 @@ Aunque se pueden añadir varias configuraciones, una configuración recomendada 
             "space-before-blocks": ["warn", "always"],
             "no-loop-func": "error",
             "key-spacing": ["warn", {"beforeColon": false, "afterColon": true}]
+          }
 }
 
 ```

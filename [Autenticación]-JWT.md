@@ -179,4 +179,4 @@ Adicionalmente, durante el llamado al método jwt.sign(), en el archivo handlege
 ### Reto
 Modifique la aplicación desarrollada en los tutoriales anteriores para que involucre autenticación usando JWT. Para esto debe:
 - Modificar el servidor / backend para conectarse con una base de datos (tipo SQL o MongoDB) la cual contiene los usuarios y contraseñas de la aplicación. Implemente un mecanismo adicional para no tener que almacenar las contraseñas como texto plano ya que es considerada una mala práctica en el diseño de sistemas de autenticación.
-- Cree un total de 3 roles en la aplicación dentro de un esquema de autorización adecuado para el acceso de diferentes niveles de información. Al menos 1 de los roles debe estar en la capacidad de modificar información y persistirla para el consumo por parte de los demás roles.
+- Cree un total de 2 roles en la aplicación dentro de un esquema de autorización adecuado para el acceso de diferentes niveles de información. El primer rol tendrá acceso de lectura a todos los enpoints mientras que el segundo rol tendrá acceso de escritura a todos los enpoints.

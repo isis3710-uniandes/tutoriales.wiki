@@ -1,8 +1,10 @@
+## Presentación
+
+En este tutorial aprenderemos cómo realizar pruebas en React. Iniciaremos con la prueba de una función y luego con la prueba de un componente. 
+
 ## Prueba de una función
 
-Cree una nueva aplicacion con `npx create-react-app`
-
-Dentro de la carpeta `src` cree una nueva carpeta denominada `components`.
+Cree una nueva aplicación con el comando `npx create-react-app`. Dentro de la carpeta `src` cree una nueva carpeta denominada `components`.
 
 Cree un nuevo archivo denominado `sum.js` con el siguiente contenido:
 
@@ -12,7 +14,9 @@ const sum = (value1, value2) => value1 + value2;
 export default sum;
 ```
 
-Dentro de la carpeta `components` cree una nueva carpeta denominada `__tests__` y agregue un archivo denominado `sum.test.js` con el siguiente contenido:
+La función `sum` toma como parámetro dos valores y retorna su suma.
+
+Ahora vamos a probar el correcto funcionamiento de esa función. Para esto, dentro de la carpeta `components` cree una nueva carpeta denominada `__tests__` y agregue un archivo denominado `sum.test.js` con el siguiente contenido:
 
 ```
 import sum from "../sum";
@@ -23,12 +27,13 @@ describe("sum", function () {
   });
 });
 ```
+
 Para ejecutar la prueba corra el comando `npm test`.
 
 En esta prueba se pueden identificar varios elementos:
 
 * La suite de pruebas que se declara con el método _describe_.
-* La espeficación de la prueba declarada con el método _it_.
+* La especificación de la prueba declarada con el método _it_.
 * La expectativa, declarada con el método _expect_, que en este caso es que el llamado al método _sum_ con los parámetros 1 y 2 de como resultado 3.
 
 ## Prueba de un componente en React

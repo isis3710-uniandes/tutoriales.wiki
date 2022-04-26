@@ -82,41 +82,14 @@ Cree un nuevo archivo de pruebas denominado `__tests__/checkbox.test.js`.
 
 En esa prueba vamos a testear, que cuando el componente se renderiza, el contenido del label, será por defecto, "Inactive". 
 
-Nótese que antes de cada prueba (ver método `beforeEach`), se asocia el componente a un nuevo `div`. Luego de cada prueba (ver método `afterEach`) el componente se retira del DOM.
-
-El método `act` se encarga de renderizar el componente.
-
 ```javascript
-import React from "react";
-import ReactDOM from "react-dom";
-import { act } from "react-dom/test-utils";
+import { render, screen } from "@testing-library/react"
 import Checkbox from "../checkbox";
 
-let container;
-
-beforeEach(() => {
-  container = document.createElement("div");
-  document.body.appendChild(container);
-  act(() => {
-    ReactDOM.render(
-      <Checkbox labelActive="Active" labelInactive="Inactive" />,
-      container
-    );
-  });
-});
-
-afterEach(() => {
-  document.body.removeChild(container);
-  container = null;
-});
-
-describe("Testing Checkbox component", () => {
-  it("Defaults to Inactive label", () => {
-    const label = container.querySelector("label");
-    expect(label.textContent).toBe("Inactive");
-  });
-});
-
+test("Defaults to Inactive label", ()=>{
+    render(<Checkbox labelActive="Active" labelInactive="Inactive"/>);
+    expect(screen.getByLabelText("Inactive")).toBeInTheDocument();
+})
 ```
 
 Ejecute la prueba con `npm test`.
@@ -125,9 +98,11 @@ La siguiente prueba verifica que el checkbox esté desmarcado por defecto:
 
 ```
 //...
-it("Checkbox inactive by default", () => {
-  const checkbox = container.querySelector("input");
-  expect(checkbox.checked).toBe(false);
+test("Checkbox inactive by default", () => {
+    render(<Checkbox labelActive="Active" labelInactive="Inactive"/>);
+    const cb = screen.getByTestId("cb");
+    expect(cb).toBeInTheDocument();
+    expect(cb).not.toBeChecked();
 });
 ```
 

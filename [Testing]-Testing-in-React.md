@@ -68,14 +68,12 @@ export default Checkbox;
 Modifique el archivo `src/index.js` para que el nuevo componente sea el principal, así: 
 
 ```javascript
-import React from "react";
-import ReactDOM from "react-dom";
-import Checkbox from "./components/checkbox";
+import { createRoot } from 'react-dom/client';
+import Checkbox from './components/checkbox';
 
-ReactDOM.render(
-  <Checkbox labelActive="Active" labelInactive="Inactive" />,
-  document.getElementById("root")
-);
+const container = document.getElementById("root");
+const root = createRoot(container);
+root.render(<Checkbox labelActive="Active" labelInactive="Inactive" />)
 ```
 
 Cree un nuevo archivo de pruebas denominado `__tests__/checkbox.test.js`.
@@ -83,7 +81,7 @@ Cree un nuevo archivo de pruebas denominado `__tests__/checkbox.test.js`.
 En esa prueba vamos a testear, que cuando el componente se renderiza, el contenido del label, será por defecto, "Inactive". 
 
 ```javascript
-import { render, screen } from "@testing-library/react"
+import { render, screen, fireEvent } from "@testing-library/react"
 import Checkbox from "../checkbox";
 
 test("Defaults to Inactive label", ()=>{
@@ -94,7 +92,7 @@ test("Defaults to Inactive label", ()=>{
 
 Ejecute la prueba con `npm test`.
 
-La siguiente prueba verifica que el checkbox esté desmarcado por defecto:
+La siguiente prueba verifica que el _checkbox_ esté desmarcado por defecto:
 
 ```
 //...
@@ -108,18 +106,19 @@ test("Checkbox inactive by default", () => {
 
 ## Probar eventos
 
-El siguiente código se encarga de probar que cuando se hace click en el label, el estado del checkbox y del texto del label también cambian:
+El siguiente código se encarga de probar que cuando se hace clic en el _label_, el estado del _checkbox_ y del texto del _label_ también cambian:
 
 ```
-it("Checkbox status and label changes when clicked", () => {
-  const checkbox = container.querySelector("input");
-  const label = container.querySelector("label");
-  act(() => {
-    checkbox.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+test("Checkbox status and label changes when clicked", () => {
+    render(<Checkbox labelActive="Active" labelInactive="Inactive"/>);
+    fireEvent.click(screen.getByLabelText("Inactive"))
+
+    expect(screen.getByLabelText("Active")).toBeInTheDocument();
+
+    const cb = screen.getByTestId("cb");
+    expect(cb).toBeInTheDocument();
+    expect(cb).toBeChecked();
   });
-  expect(label.textContent).toBe("Active");
-  expect(checkbox.checked).toBe(true);
-});
 ```
 
 ## Reto

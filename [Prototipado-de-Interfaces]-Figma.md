@@ -67,10 +67,6 @@ En la página **Design System** identifique todos los elementos reutilizables. E
 Para crear un componente en su diseño sólo basta con seleccionar todos los elementos que van a conformar el componente y pulsar el botón en la barra superior “Create Component”. Lo que se obtiene es un Componente principal, el cual usted puede copiar las veces que necesite y por convención se debe colocar en la página **Design System*.
 
 
-### Desafío
-1. Tendiendo en cuenta la vista de escritorio del proyecto base, proponga un diseño para dispositivos móviles y para tablets. Estos diseños deben contener toda la información que aparece en el vista de escritorio.
-
-
 
 
 

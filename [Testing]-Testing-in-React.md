@@ -128,38 +128,34 @@ Probar el comportamiento de un componente denominado Like. Este componente está
 Este es el código del componente:
 
 ```
-import React, { Component } from "react";
+import { useState } from "react";
 
-class Like extends Component {
-  state = {
-    likes: 0,
-  };
+function Like(){
+    const [likes, setLikes] = useState(0);
+    const handleIncrement = () => {
+        setLikes(likes + 1)
+    };
+    
+    const handleDecrement = () => {
+        setLikes(likes - 1)
+    };
 
-  handleIncrement = () => {
-    this.setState({ likes: this.state.likes + 1 });
-  };
-
-  handleDecrement = () => {
-    this.setState({ likes: this.state.likes - 1 });
-  };
-
-  render() {
     return (
-      <div>
-        <p>Likes: {this.state.likes}</p>
-        <button id="increment" onClick={this.handleIncrement}>
-          Like
-        </button>
-        <button id="decrement" onClick={this.handleDecrement}>
-          {" "}
-          Dislike
-        </button>
-      </div>
-    );
-  }
+        <div>
+          <p>Likes: {this.state.likes}</p>
+          <button id="increment" onClick={handleIncrement}>
+            Like
+          </button>
+          <button id="decrement" onClick={handleDecrement}>
+            {" "}
+            Dislike
+          </button>
+        </div>
+      );
 }
 
 export default Like;
+
 ```
 
 ### Pruebas a desarrollar
